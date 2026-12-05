@@ -42,7 +42,7 @@ function loadSpotify(){if(spLoading)return;spLoading=true;
  spTimer=setTimeout(()=>{if(!sp.ready)failSpotify();},10000);}
 /* blocked by an ad blocker, offline, or Spotify changed its API: offer a plain link instead */
 function failSpotify(){dock.classList.add('failed');const s=sp.want||cur();$('#dockfb').href='https://open.spotify.com/track/'+s.id;spLoading=false;}
-function playSong(s){dock.classList.add('open');$('#dockt').textContent=s.t;$('#docka').textContent=A.find(a=>a.songs.includes(s)).name;
+function playSong(s){if(!dock.classList.contains('open')){place(corner);requestAnimationFrame(()=>dock.classList.add('open'));}$('#dockt').textContent=s.t;$('#docka').textContent=A.find(a=>a.songs.includes(s)).name;
  $('#dockfb').href='https://open.spotify.com/track/'+s.id;
  if(!sp.ready){sp.want=s;loadSpotify();return;}
  if(sp.cur!==s){sp.cur=s;sp.ctrl.loadUri('spotify:track:'+s.id,false,sp.preview?0:s.start);setTimeout(()=>{sp.ctrl.play();},350);
@@ -52,6 +52,28 @@ function playSong(s){dock.classList.add('open');$('#dockt').textContent=s.t;$('#
 function clipTime(){if(!sp.cur||sp.paused)return null;return sp.pos+(performance.now()-sp.stamp)/1000-(sp.preview?0:sp.cur.start);}
 sbtn.addEventListener('click',e=>{e.stopPropagation();if(sp.ready&&!sp.paused){sp.ctrl.pause();}else playSong(cur());});
 $('#dockx').addEventListener('click',()=>{if(sp.ready)sp.ctrl.pause();dock.classList.remove('open');});
+/* drag the player anywhere; on release it glides to the nearest corner, which is remembered for the next visit */
+const M=16,store={get(){try{return JSON.parse(localStorage.getItem('afterglow-dock')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('afterglow-dock',JSON.stringify(v))}catch(e){}}};
+let corner=store.get().corner||'bl';
+if(store.get().mini)setMini(true);
+function cornerXY(c){const w=dock.offsetWidth,h=dock.offsetHeight,x=c[1]=='l'?M:innerWidth-w-M,y=c[0]=='t'?76:innerHeight-h-(c[1]=='r'&&innerWidth>600?72:20);return[x,y];}
+function place(c){const[x,y]=cornerXY(c);dock.style.setProperty('--x',x+'px');dock.style.setProperty('--y',y+'px');}
+function setMini(on){dock.classList.toggle('mini',on);const b=$('#dockmin');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Make the player bigger':'Make the player smaller');
+ setTimeout(()=>place(corner),20);setTimeout(()=>place(corner),720);store.set({corner,mini:on});}
+$('#dockmin').addEventListener('click',e=>{e.stopPropagation();setMini(!dock.classList.contains('mini'));});
+const grip=$('#dockgrip');let drag=null;
+grip.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=dock.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};dock.classList.add('drag');grip.setPointerCapture(e.pointerId);});
+grip.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;const x=Math.min(innerWidth-dock.offsetWidth-4,Math.max(4,e.clientX-drag.dx)),y=Math.min(innerHeight-dock.offsetHeight-4,Math.max(4,e.clientY-drag.dy));dock.style.setProperty('--x',x+'px');dock.style.setProperty('--y',y+'px');});
+const drop=e=>{if(!drag)return;const r=dock.getBoundingClientRect();dock.classList.remove('drag');
+ if(drag.moved){corner=(r.top+r.height/2<innerHeight/2?'t':'b')+(r.left+r.width/2<innerWidth/2?'l':'r');store.set({corner,mini:dock.classList.contains('mini')});}
+ drag=null;place(corner);};
+grip.addEventListener('pointerup',drop);grip.addEventListener('pointercancel',drop);
+grip.addEventListener('dblclick',e=>{if(!e.target.closest('button'))setMini(!dock.classList.contains('mini'));});
+/* keyboard: arrow keys on the bar move it between corners */
+grip.tabIndex=0;grip.setAttribute('role','group');grip.setAttribute('aria-label','Player position: use arrow keys to move it');
+grip.addEventListener('keydown',e=>{const m={ArrowUp:['t',0],ArrowDown:['b',0],ArrowLeft:[0,'l'],ArrowRight:[0,'r']}[e.key];if(!m)return;e.preventDefault();corner=(m[0]||corner[0])+(m[1]||corner[1]);place(corner);store.set({corner,mini:dock.classList.contains('mini')});});
+addEventListener('resize',()=>place(corner));
+place(corner);
 
 /* ===== state ===== */
 const st=A.map(()=>0),t0=A.map(()=>performance.now());let active=1;
