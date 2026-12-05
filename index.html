@@ -7,6 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Afterglow</title>
 <meta name="description" content="Afterglow: the songs I keep playing. Each song changes the room's colour, typeface and tempo.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -15,15 +16,15 @@
 <div id="loader" aria-hidden="true">
   <svg id="lsvg"><path id="lpath"/></svg>
   <div class="lt">
-    <h3><span class="lw">Afterglow</span></h3>
+    <div class="lmark"><span class="lw"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><mask id="mk2"><rect width="32" height="32" fill="#fff"/><rect x="0" y="17" width="32" height="1.6" fill="#000"/><rect x="0" y="20.6" width="32" height="1.4" fill="#000"/><rect x="0" y="23.8" width="32" height="20" fill="#000"/></mask></defs><circle class="sun" cx="16" cy="17" r="11" mask="url(#mk2)"/><rect class="hz" x="2" y="25.4" width="28" height="1.6" rx=".8"/></svg></span></div><h3><span class="lw">Afterglow</span></h3>
     <p><span class="lw">&copy; Songs on repeat 2026</span></p>
-    <span class="corner l"><span class="lw">v0.2</span></span>
+    <span class="corner l"><span class="lw">v1.0</span></span>
     <span class="corner r"><span class="lw" data-i="loading">Loading…</span></span>
   </div>
 </div>
 
 <header class="px" id="hdr">
-  <a class="logo" href="#top">Afterglow</a>
+  <a class="logo" href="#top" aria-label="Afterglow, back to top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><mask id="mk"><rect width="32" height="32" fill="#fff"/><rect x="0" y="17" width="32" height="1.6" fill="#000"/><rect x="0" y="20.6" width="32" height="1.4" fill="#000"/><rect x="0" y="23.8" width="32" height="20" fill="#000"/></mask></defs><circle class="sun" cx="16" cy="17" r="11" mask="url(#mk)"/><rect class="hz" x="2" y="25.4" width="28" height="1.6" rx=".8"/></svg><span>Afterglow</span></a>
   <nav><a href="#artists" data-i="nav1">Artists</a><a href="#wall" data-i="nav2">Songs</a><a href="#tempo" data-i="nav3">Tempo</a><a href="#notes" data-i="nav4">Credits</a></nav>
   <div class="hright">
     <button class="sound" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl" data-i="play">Play</span></button>

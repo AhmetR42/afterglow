@@ -1,5 +1,7 @@
 # Afterglow
 
+<img src="assets/logo.svg" width="56" alt="Afterglow logo: a setting sun on a horizon">
+
 **The songs I keep playing.** A personal music page where every song takes over the room: its colour, its typeface, the way its words arrive and the tempo everything pulses to.
 
 **Live:** https://ahmetr42.github.io/afterglow/
@@ -13,6 +15,7 @@
 - **The room follows the song.** The background colour, the light, the font and the entrance animation all change per song. The pulse runs at the song's BPM and is locked to the player's position.
 - **Sections:** an intro loader, a hero stage of artist columns, a pinned sideways gallery, a scrolling song wall, a tempo map (every song placed by BPM, each dot pulsing at its own speed), liner notes and an outro that fills with colour.
 - **EN / NL** language toggle.
+- **Logo:** a sun setting on a horizon. It takes the colour of the song that is playing and pulses on its beat.
 
 ## Tech
 

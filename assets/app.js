@@ -26,14 +26,17 @@ function lineAt(s,t){let k=-1;for(let n=0;n<s.lyr.length;n++){if(s.lyr[n].t<=t)k
  if(k<0)return{k:s.lyr.length-1,rest:true};return{k,rest:t>s.lyr[k].e+1.2};}
 
 /* ===== audio: Spotify's official embedded player (iFrame API). No music files are hosted here. ===== */
-const sp={ctrl:null,ready:false,cur:null,pos:0,paused:true,stamp:0,want:null};
+const sp={ctrl:null,ready:false,cur:null,pos:0,paused:true,stamp:0,want:null,preview:false};
 const dock=$('#dock'),sbtn=$('#sound');
 function setBtn(){const on=!sp.paused;sbtn.setAttribute('aria-pressed',on);const l=sbtn.querySelector('.lbl');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];}
 /* the player loads only after the visitor presses play, so nothing from Spotify (or its cookies) reaches visitors who never listen */
 let spLoading=false,spTimer;
 function loadSpotify(){if(spLoading)return;spLoading=true;
  window.onSpotifyIframeApiReady=API=>{API.createController($('#spot'),{width:'100%',height:80,uri:'spotify:track:'+(sp.want||cur()).id},c=>{sp.ctrl=c;sp.ready=true;clearTimeout(spTimer);dock.classList.remove('failed');
-  c.addListener('playback_update',e=>{const d=e.data;sp.pos=d.position/1000;sp.paused=d.isPaused;sp.stamp=performance.now();dock.classList.toggle('live',!d.isPaused);setBtn();});
+  c.addListener('playback_update',e=>{const d=e.data;
+   /* logged out, Spotify serves only its own 30-second preview: a start time past it ends playback at once, so play the preview from 0 */
+   if(d.duration>0&&d.duration<=31000&&!sp.preview){sp.preview=true;if(sp.cur){const s=sp.cur;sp.cur=null;playSong(s);}return;}
+   sp.pos=d.position/1000;sp.paused=d.isPaused;sp.stamp=performance.now();dock.classList.toggle('live',!d.isPaused);setBtn();});
   if(sp.want){const w=sp.want;sp.want=null;playSong(w);}});};
  const t=document.createElement('script');t.src='https://open.spotify.com/embed/iframe-api/v1';t.async=true;t.onerror=failSpotify;document.head.appendChild(t);
  spTimer=setTimeout(()=>{if(!sp.ready)failSpotify();},10000);}
@@ -42,11 +45,11 @@ function failSpotify(){dock.classList.add('failed');const s=sp.want||cur();$('#d
 function playSong(s){dock.classList.add('open');$('#dockt').textContent=s.t;$('#docka').textContent=A.find(a=>a.songs.includes(s)).name;
  $('#dockfb').href='https://open.spotify.com/track/'+s.id;
  if(!sp.ready){sp.want=s;loadSpotify();return;}
- if(sp.cur!==s){sp.cur=s;sp.ctrl.loadUri('spotify:track:'+s.id,false,s.start);setTimeout(()=>{sp.ctrl.play();},350);
-  setTimeout(()=>{if(sp.cur===s&&sp.pos<s.start-2)sp.ctrl.seek(s.start);},2500);}
+ if(sp.cur!==s){sp.cur=s;sp.ctrl.loadUri('spotify:track:'+s.id,false,sp.preview?0:s.start);setTimeout(()=>{sp.ctrl.play();},350);
+  setTimeout(()=>{if(!sp.preview&&sp.cur===s&&sp.pos<s.start-2)sp.ctrl.seek(s.start);},2500);}
  else sp.ctrl.resume();}
 /* seconds since the best part began, while this song plays; null when paused */
-function clipTime(){if(!sp.cur||sp.paused)return null;return sp.pos+(performance.now()-sp.stamp)/1000-sp.cur.start;}
+function clipTime(){if(!sp.cur||sp.paused)return null;return sp.pos+(performance.now()-sp.stamp)/1000-(sp.preview?0:sp.cur.start);}
 sbtn.addEventListener('click',e=>{e.stopPropagation();if(sp.ready&&!sp.paused){sp.ctrl.pause();}else playSong(cur());});
 $('#dockx').addEventListener('click',()=>{if(sp.ready)sp.ctrl.pause();dock.classList.remove('open');});
 
@@ -120,6 +123,7 @@ function frame(now){
   const ph=live?((at*s.bpm/60)%1+1)%1:(el%beat)/beat;
   const p=reduce?0:Math.exp(-ph*5)*(live?1:(i==active?.55:.25));
   const tt=live?((at%s.dur)+s.dur)%s.dur:(el/1000)%s.dur;
+  if(i==active)document.documentElement.style.setProperty('--lp',p.toFixed(3));
   c.style.setProperty('--p',p);if(!reduce)c.style.setProperty('--r',(el/400%360)+'deg');
   c.querySelectorAll('.meter i').forEach((x,k)=>x.style.setProperty('--h',Math.abs(Math.sin(Math.floor(el/beat)*1.7+k*1.3))*p));
   const L=lineAt(s,tt),key=s.id+'-'+L.k+(L.rest?'r':'');

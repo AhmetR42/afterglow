@@ -28,7 +28,15 @@ button{font-family:inherit}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;transition:background-color .4s,backdrop-filter .4s}
 header.scrolled{background:rgba(14,14,14,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.logo{font-weight:600;font-size:19px;letter-spacing:-.01em}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
+.mark{width:28px;height:28px;flex:none;overflow:visible}
+.mark .sun{fill:var(--song);transform-origin:16px 25px;transform:scale(calc(1 + var(--lp,0)*.08));filter:drop-shadow(0 0 calc(2px + var(--lp,0)*6px) var(--song));transition:fill 1.2s var(--glide)}
+.mark .hz{fill:var(--ink)}
+.logo:hover .mark .sun{transform:translateY(-1.5px) scale(1.04);transition:transform .6s var(--glide),fill 1.2s}
+#loader .lmark{overflow:clip;margin-bottom:14px;line-height:0;width:64px;height:64px;flex:none}
+#loader .lmark .mark{width:64px;height:64px;display:block}
+#loader .lmark .lw{display:block}
+@media(prefers-reduced-motion:reduce){.mark .sun{transform:none;filter:none}}
 nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}
 nav a{color:var(--muted);transition:color .4s}
 nav a:hover{color:var(--ink)}
