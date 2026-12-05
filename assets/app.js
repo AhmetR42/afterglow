@@ -217,7 +217,7 @@ function paths(){const w=innerWidth,h=innerHeight,m=w<600?.15:w<900?.2:.3,ch=h+h
 if(!window.gsap||reduce){loader.style.display='none';}
 else{
  gsap.registerPlugin(ScrollTrigger);
- function hideHero(){gsap.set('#hdr',{yPercent:-100});gsap.set('.name .ch',{yPercent:120});gsap.set('#who .ch',{yPercent:120});gsap.set('#arrow',{xPercent:-100});gsap.set('.btnwrap .btn',{yPercent:-100});gsap.set('#onrot',{opacity:0,y:20});gsap.set('#ov',{yPercent:0,display:'block'});gsap.set('#stage',{scale:.9});}
+ function hideHero(){gsap.set('#hdr',{yPercent:-100});gsap.set('.name .ch',{yPercent:190});gsap.set('#who .ch',{yPercent:120});gsap.set('#arrow',{xPercent:-100});gsap.set('.btnwrap .btn',{yPercent:-100});gsap.set('#onrot',{opacity:0,y:20});gsap.set('#ov',{yPercent:0,display:'block'});gsap.set('#stage',{scale:.9});}
  function heroIn(){const e='power4.inOut';
   gsap.to('#hdr',{yPercent:0,duration:1.5,ease:e});gsap.to('.name .ch',{yPercent:0,delay:.2,duration:1.5,ease:e,stagger:.01});
   gsap.to('#ov',{yPercent:100,delay:.2,duration:1.5,ease:e,onComplete:()=>gsap.set('#ov',{display:'none'})});gsap.to('#stage',{scale:1,delay:.4,duration:1.5,ease:e});
@@ -257,7 +257,7 @@ else{
    and glide into the next song's colours. No flashes. */
 {
 const cv=$('#viz'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
-let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.4,speed=0,clock=0,bsm=0,drawn=false;
+let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.4,speed=0,clock=0,bsm=0,drawn=false,lastEcho='',echo=1,lastE=1;const nameEl=$('.name');
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
 const col={deep:[0,0,0],mid:[0,0,0],hi:[0,0,0],tint:[0,0,0]};
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
@@ -285,6 +285,10 @@ function viz(now){
  /* colours glide to the new song over about two seconds */
  const k=1-Math.exp(-dt/(reduce?1:650)),tg={deep:rgb(s.c[0]),mid:rgb(s.c[1]),hi:rgb(s.c[2]),tint:rgb(s.tint)};
  let moved=0;for(const n in col)for(let i=0;i<3;i++){const d=tg[n][i]-col[n][i];col[n][i]+=d*k;moved=Math.max(moved,Math.abs(d));}
+ const ec=`${col.mid[0]|0} ${col.mid[1]|0} ${col.mid[2]|0}`;if(ec!==lastEcho){lastEcho=ec;document.documentElement.style.setProperty('--echo',ec);}
+ /* the title's echoes breathe once every two beats while a song plays, and rest fully extended when it stops */
+ const at2=clipTime(),eT=live&&!reduce?.78+.22*Math.cos(Math.PI*2*at2*s.bpm/120):1;echo+=(eT-echo)*(1-Math.exp(-dt/(live?90:500)));
+ if(Math.abs(echo-lastE)>.004){lastE=echo;nameEl.style.setProperty('--e',echo.toFixed(3));}
  /* still when nothing plays: the waves settle and stop, and only move again with the music */
  level+=((live?1:.4)-level)*(1-Math.exp(-dt/(live?1800:1100)));
  speed+=((reduce?0:live?.6+s.bpm/150:0)-speed)*(1-Math.exp(-dt/(live?1200:600)));
@@ -293,7 +297,7 @@ function viz(now){
  const breathe=1;
  bsm+=((bass.live?(bass.disp[0]+bass.disp[1])/2:0)-bsm)*(1-Math.exp(-dt/240));
  /* nothing changing (no music, colours arrived): skip the redraw */
- const idle=!live&&speed<.002&&moved<.5&&Math.abs(level-.4)<.006&&bsm<.002&&settle===1;
+ const idle=!live&&speed<.002&&moved<.5&&Math.abs(echo-1)<.004&&Math.abs(level-.4)<.006&&bsm<.002&&settle===1;
  if(idle&&drawn){requestAnimationFrame(viz);return;}
  drawn=idle;
  const hz=Math.round(Hh*.66),amp=Hh*.34*level*settle*breathe*(1+.16*bsm);

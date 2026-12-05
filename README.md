@@ -18,7 +18,7 @@
 - **Logo:** a vinyl record setting on the horizon like a sun, its afterglow reflected below. The label takes the colour of the song that is playing, the reflection pulses on the beat and a light glint circles the grooves.
 - **Background:** slow waves of light over a horizon, drawn on a canvas in the colours of the current song, with a striped reflection like the logo. They only move while a song plays, settle and stop when it ends (the canvas stops redrawing) and glide into the next song's colours. Spotify gives web pages no access to its audio, so the background breathes with the music instead of pretending to be a beat meter.
 - **Bass meter:** the meters follow the low end. With the visitor's OK ("Sync to the bass", Chrome/Edge desktop), the tab's own sound is captured with `getDisplayMedia` and five bands between 35 and 250 Hz are read with the Web Audio `AnalyserNode`, on the device only. Without it, a kick pattern from the song's tempo stands in.
-- **Title:** a slow wave of the song colour drifts through the letters, and letters near the pointer lift a little.
+- **Title:** an afterimage. Three echoes of each letter trail below in the song colour and breathe once every two beats while a song plays; a slow colour wave drifts through, and letters near the pointer lift a little.
 - **Player:** floats over the page, can be dragged to any corner or made compact, and a thin light slowly circles its edge while a song plays.
 
 ## Tech

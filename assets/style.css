@@ -69,10 +69,12 @@ nav a:hover{color:var(--ink)}
 .hero-sec{margin-bottom:-100svh}
 #hero{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:84px;padding-bottom:36px;transform-origin:50% 30%}
 .name{margin:0;font-weight:600;font-size:20.4vw;line-height:.8;letter-spacing:-.045em;white-space:nowrap}
-.name .word{padding-bottom:.22em;margin-bottom:-.18em}
-/* title: a slow wave of the song colour drifts through the letters, and letters near the pointer lift a little (top, because GSAP owns transform/translate) */
-.name .ch{position:relative;top:calc(var(--lift,0)*-.045em);transition:top .7s var(--glide);animation:namewave 10s ease-in-out calc(3s + var(--i,0)*.16s) infinite}
-@keyframes namewave{0%,60%,100%{color:var(--ink);text-shadow:0 0 .2em transparent}74%{color:color-mix(in srgb,var(--ink) 50%,var(--song));text-shadow:0 0 .2em color-mix(in srgb,var(--song) 40%,transparent)}}
+.name .word{padding-bottom:.5em;margin-bottom:-.46em}
+/* title: an afterimage. Three echoes of each letter trail below in the song colour (text-shadow, so it follows the split letters);
+   they breathe with the tempo only while a song plays (--e from app.js). A slow colour wave drifts through, and letters near the pointer lift (top, because GSAP owns transform/translate) */
+.name .ch{position:relative;top:calc(var(--lift,0)*-.045em);transition:top .7s var(--glide);
+ text-shadow:0 calc(.07em*var(--e,1)) 0 rgb(var(--echo,180 140 255)/.55),0 calc(.14em*var(--e,1)) 0 rgb(var(--echo,180 140 255)/.28),0 calc(.21em*var(--e,1)) 0 rgb(var(--echo,180 140 255)/.12);animation:namewave 10s ease-in-out calc(3s + var(--i,0)*.16s) infinite}
+@keyframes namewave{0%,60%,100%{color:var(--ink)}74%{color:color-mix(in srgb,var(--ink) 65%,var(--song))}}
 @media(prefers-reduced-motion:reduce){.name .ch{animation:none;top:0}}
 .hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:32px;align-items:end}
 .intro{grid-column:span 4;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
