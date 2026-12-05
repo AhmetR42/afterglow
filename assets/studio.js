@@ -1,0 +1,159 @@
+/* ===== Studio (beta): make your own Afterglow =====
+   Everything is edited in this browser and kept in localStorage until the visitor shares the link.
+   The link itself carries the page (see portfolio.js), so nothing is uploaded anywhere. */
+"use strict";
+(()=>{
+const S={
+ en:{kick:'Studio',beta:'Beta',title:'Make your own Afterglow',sub:'Your artists, your songs, your colours. It all stays in this browser until you share the link.',close:'Close the studio',
+  name:'Your name',bio:'One line about your taste',accent:'Your colour',startq:'How do you want to start?',startfrom:'Start from {o}’s page',startempty:'Start empty',
+  artist:'Artist',mood:'Mood, one word',delart:'Remove this artist',addart:'Add an artist',paste:'Paste a Spotify song link',add:'Add song',
+  play:'Play',pause:'Pause',songtitle:'Song title',nobpm:'no tempo yet',edit:'Edit',done:'Done',up:'Move up',delsong:'Remove this song',
+  best:'Best part starts at (m:ss)',tempo:'Tempo (BPM)',tap:'Tap',colour:'Colour',style:'Typeface and entrance',album:'Album (optional)',credit:'Credit (optional)',creditph:'Artist ft. someone',
+  notes:'Three short notes in your own words (no lyrics)',note1:'What it sounds like',note2:'When you play it',note3:'The moment you wait for',
+  taphelp:'Press play, then tap along with the beat a few times. That sets the tempo and locks the meters to it.',
+  copy:'Copy link',share:'Share',qr:'QR code',view:'Open my page',copied:'Link copied. Anyone who opens it sees your page.',needsong:'Add at least one song first.',
+  badlink:'That is not a Spotify song link. In Spotify, use Share, then Copy song link.',other:'Only song links work here, not {x} links.',dup:'That song is already on your page.',
+  removed:'Removed.',undo:'Undo',tapping:'Playing. Now tap along with the beat.',tapped:'Tempo set to {b} BPM.',qrlong:'Your page is too big for a QR code. Share the link instead.',
+  qrhelp:'Scan with a phone camera to open your page.',untitled:'Untitled',more:'Up to 6 artists with 6 songs each.',
+  legal:'Only add songs that are on Spotify. Your name, line and notes appear on your page for anyone with the link, so keep them in your own words.'},
+ nl:{kick:'Studio',beta:'Bèta',title:'Maak je eigen Afterglow',sub:'Jouw artiesten, jouw nummers, jouw kleuren. Alles blijft in deze browser tot je de link deelt.',close:'Sluit de studio',
+  name:'Je naam',bio:'Eén regel over je smaak',accent:'Jouw kleur',startq:'Hoe wil je beginnen?',startfrom:'Begin met de pagina van {o}',startempty:'Begin leeg',
+  artist:'Artiest',mood:'Sfeer, één woord',delart:'Verwijder deze artiest',addart:'Artiest toevoegen',paste:'Plak een Spotify-link van een nummer',add:'Toevoegen',
+  play:'Afspelen',pause:'Pauze',songtitle:'Titel',nobpm:'nog geen tempo',edit:'Bewerk',done:'Klaar',up:'Omhoog',delsong:'Verwijder dit nummer',
+  best:'Mooiste stuk begint op (m:ss)',tempo:'Tempo (BPM)',tap:'Tik',colour:'Kleur',style:'Lettertype en entree',album:'Album (optioneel)',credit:'Credit (optioneel)',creditph:'Artiest ft. iemand',
+  notes:'Drie korte notities in je eigen woorden (geen songteksten)',note1:'Hoe het klinkt',note2:'Wanneer je het draait',note3:'Het moment waar je op wacht',
+  taphelp:'Druk op afspelen en tik een paar keer mee op de beat. Zo zet je het tempo en lopen de meters ermee gelijk.',
+  copy:'Kopieer link',share:'Delen',qr:'QR-code',view:'Open mijn pagina',copied:'Link gekopieerd. Iedereen die hem opent, ziet je pagina.',needsong:'Voeg eerst minstens één nummer toe.',
+  badlink:'Dat is geen Spotify-link van een nummer. Kies in Spotify Delen en dan Link naar nummer kopiëren.',other:'Alleen links naar nummers werken hier, geen {x}-links.',dup:'Dat nummer staat al op je pagina.',
+  removed:'Verwijderd.',undo:'Ongedaan maken',tapping:'Speelt af. Tik nu mee op de beat.',tapped:'Tempo staat op {b} BPM.',qrlong:'Je pagina is te groot voor een QR-code. Deel de link.',
+  qrhelp:'Scan met een telefooncamera om je pagina te openen.',untitled:'Zonder titel',more:'Tot 6 artiesten met elk 6 nummers.',
+  legal:'Voeg alleen nummers toe die op Spotify staan. Je naam, regel en notities zijn zichtbaar voor iedereen met de link, dus houd ze in je eigen woorden.'}};
+const KEY='afterglow-mine',root=document.getElementById('studio');if(!root||!window.AG)return;
+const app=()=>window.AGAPP,lang=()=>(app()&&app().lang)||'en',t=(k,o)=>{let v=(S[lang()]||S.en)[k]||'';if(o)for(const x in o)v=v.replace('{'+x+'}',o[x]);return v;};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const {STYLES,LIM}=AG;
+/* the draft: same shape as a shared portfolio, except an artist may have no songs yet */
+const store={get(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return Array.isArray(v)&&Array.isArray(v[1])?v:null;}catch(e){return null;}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}};
+let D=store.get(),open=false,back=null,pv=null,openRow='',undo=null,taps=[],saveT=0,msgT=0;
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{store.set(D);match();},250);};
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const secs=v=>{v=String(v).trim();const m=v.match(/^(\d{1,3})(?::([0-5]?\d))?$/);if(!m)return null;return m[2]==null?+m[1]:+m[1]*60+ +m[2];};
+const fontOf=f=>{const s=STYLES[f]||STYLES[0];return `font-family:${s.font};font-weight:${s.w};font-style:${s.it?'italic':'normal'}`;};
+function say(k,o,act){const el=root.querySelector('#stmsg');if(!el)return;clearTimeout(msgT);el.innerHTML=esc(k?t(k,o):'')+(act?` <button type="button" class="stlink" data-act="${act}">${esc(t(act))}</button>`:'');if(k)msgT=setTimeout(()=>{el.textContent='';},act?8000:5000);}
+
+function songRow(r,i,j){const[id,title,bpm,,start,f,c,notes,album,credit]=r,k=i+'-'+j,isOpen=openRow===k,on=pv&&pv.k===k&&app().sp.cur===pv.song&&!app().sp.paused;
+ return `<li class="sts" data-s="${j}" style="--c:#${esc(c)}">
+ <div class="stsrow"><button type="button" class="stplay" data-act="play" aria-label="${esc(on?t('pause'):t('play'))}" aria-pressed="${on}"><span aria-hidden="true">${on?'❚❚':'▶'}</span></button>
+  <input class="stt" data-f="title" value="${esc(title)}" maxlength="${LIM.title}" aria-label="${esc(t('songtitle'))}" style="${fontOf(f)}">
+  <span class="stbpm">${bpm?bpm+' BPM':esc(t('nobpm'))}</span>
+  <button type="button" class="stmore" data-act="more" aria-expanded="${isOpen}">${esc(isOpen?t('done'):t('edit'))}</button>
+  ${j?`<button type="button" class="stico" data-act="up" aria-label="${esc(t('up'))}">↑</button>`:''}
+  <button type="button" class="stico" data-act="delsong" aria-label="${esc(t('delsong'))}">×</button></div>
+ <div class="stdet"${isOpen?'':' hidden'}>
+  <label>${esc(t('best'))}<input data-f="start" value="${mmss(start)}" inputmode="numeric" placeholder="1:30"></label>
+  <label>${esc(t('tempo'))}<span class="sttempo"><input type="number" min="40" max="220" data-f="bpm" value="${bpm||''}" placeholder="–"><button type="button" class="sttap" data-act="tap">${esc(t('tap'))}</button></span></label>
+  <label>${esc(t('colour'))}<input type="color" data-f="colour" value="#${esc(c)}"></label>
+  <label>${esc(t('style'))}<select data-f="style">${STYLES.map((x,n)=>`<option value="${n}"${n===f?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
+  <label>${esc(t('album'))}<input data-f="album" value="${esc(album)}" maxlength="${LIM.album}"></label>
+  <label>${esc(t('credit'))}<input data-f="credit" value="${esc(credit)}" maxlength="${LIM.credit}" placeholder="${esc(t('creditph'))}"></label>
+  <fieldset class="stnotes"><legend>${esc(t('notes'))}</legend>${[0,1,2].map(n=>`<input data-f="note" data-k="${n}" value="${esc((notes||[])[n]||'')}" maxlength="${LIM.note}" placeholder="${esc(t('note'+(n+1)))}">`).join('')}</fieldset>
+  <p class="sthelp">${esc(t('taphelp'))}</p></div></li>`;}
+function artistCard(a,i){const[name,mood,songs]=a;
+ return `<article class="sta" data-a="${i}">
+ <div class="stahead"><input class="stname" data-f="aname" value="${esc(name)}" placeholder="${esc(t('artist'))}" aria-label="${esc(t('artist'))}" maxlength="${LIM.artist}">
+  <input class="stmood" data-f="amood" value="${esc(mood)}" placeholder="${esc(t('mood'))}" aria-label="${esc(t('mood'))}" maxlength="${LIM.mood}">
+  <button type="button" class="stico" data-act="delart" aria-label="${esc(t('delart'))}">×</button></div>
+ <ol class="stsongs">${songs.map((r,j)=>songRow(r,i,j)).join('')}</ol>
+ ${songs.length<LIM.songs?`<form class="stadd" data-act="addsong"><input placeholder="${esc(t('paste'))}" aria-label="${esc(t('paste'))}" autocomplete="off" spellcheck="false" inputmode="url"><button class="stbtn">${esc(t('add'))}</button></form>`:''}</article>`;}
+function render(){const A=app(),o=A.OWNER||'Ahmet';
+ const body=!D?`<div class="ststart"><p>${esc(t('startq'))}</p><div class="stbtns"><button type="button" class="btn" data-act="startfrom">${esc(t('startfrom',{o}))}</button><button type="button" class="stbtn" data-act="startempty">${esc(t('startempty'))}</button></div></div>`
+  :`<section class="stprof"><label>${esc(t('name'))}<input data-f="owner" value="${esc(D[0])}" maxlength="${LIM.owner}" autocomplete="name"></label>
+   <label>${esc(t('bio'))}<input data-f="bio" value="${esc(D[2]||'')}" maxlength="${LIM.bio}"></label>
+   <label class="stcol">${esc(t('accent'))}<input type="color" data-f="accent" value="#${esc(D[3]||'b48cff')}"></label></section>
+   <div class="starts">${D[1].map(artistCard).join('')}</div>
+   ${D[1].length<LIM.artists?`<button type="button" class="stbtn stwide" data-act="addart">+ ${esc(t('addart'))}</button>`:''}
+   <p class="stfine">${esc(t('more'))} ${esc(t('legal'))}</p>`;
+ root.innerHTML=`<div class="stbox" role="dialog" aria-modal="true" aria-labelledby="sth">
+ <header class="sthead"><div><p class="kick">${esc(t('kick'))} <span class="beta">${esc(t('beta'))}</span></p><h2 id="sth">${esc(t('title'))}</h2><p class="stsub">${esc(t('sub'))}</p></div>
+  <button type="button" class="dx stx" data-act="close" aria-label="${esc(t('close'))}">×</button></header>
+ <div class="stbody">${body}</div>
+ ${D?`<footer class="stfoot"><p class="stmsg" id="stmsg" aria-live="polite"></p><div class="stbtns"><button type="button" class="stbtn" data-act="qr">${esc(t('qr'))}</button><button type="button" class="stbtn" data-act="copy">${esc(navigator.share&&matchMedia('(pointer:coarse)').matches?t('share'):t('copy'))}</button><button type="button" class="btn" data-act="view">${esc(t('view'))}</button></div><div class="stqr" id="stqr" hidden></div></footer>`:''}</div>`;}
+/* keep focus where it was when the whole studio redraws */
+function redraw(){const a=document.activeElement,sel=a&&root.contains(a)&&a.dataset&&a.dataset.f?{f:a.dataset.f,k:a.dataset.k,s:a.closest('[data-s]')?.dataset.s,i:a.closest('[data-a]')?.dataset.a}:null;
+ const y=root.querySelector('.stbody')?.scrollTop||0;render();const b=root.querySelector('.stbody');if(b)b.scrollTop=y;
+ if(sel){const q=`${sel.i!=null?`[data-a="${sel.i}"] `:''}${sel.s!=null?`[data-s="${sel.s}"] `:''}[data-f="${sel.f}"]${sel.k!=null?`[data-k="${sel.k}"]`:''}`;const el=root.querySelector(q);if(el)el.focus({preventScroll:true});}}
+const where=el=>{const a=el.closest('[data-a]'),s=el.closest('[data-s]');return{i:a?+a.dataset.a:-1,j:s?+s.dataset.s:-1};};
+
+/* a song from the draft as the page would play it */
+function songOf(i,j){const a=D[1][i],e=AG.expand([D[0],[[a[0]||t('artist'),a[1],[a[2][j]]]]])[0].songs[0];e.artist=a[0];return e;}
+async function title(id){try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+id),{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)return null;const j=await r.json();return AG.clean(j.title,LIM.title)||null;}catch(e){return null;}}
+
+root.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!f||!D)return;const{i,j}=where(el),r=j>=0?D[1][i][2][j]:null,v=el.value;
+ if(f==='owner')D[0]=v.slice(0,LIM.owner);else if(f==='bio')D[2]=v.slice(0,LIM.bio);else if(f==='accent')D[3]=v.slice(1);
+ else if(f==='aname')D[1][i][0]=v;else if(f==='amood')D[1][i][1]=v;
+ else if(f==='title')r[1]=v;else if(f==='album')r[8]=v;else if(f==='credit')r[9]=v;
+ else if(f==='note'){r[7]=r[7]||[];r[7][+el.dataset.k]=v;}
+ else if(f==='colour'){r[6]=v.slice(1);el.closest('.sts').style.setProperty('--c',v);}
+ else if(f==='style'){r[5]=+v;el.closest('.sts').querySelector('.stt').setAttribute('style',fontOf(+v));}
+ else if(f==='bpm'){const b=Math.round(+v);r[2]=b>=40&&b<=220?b:0;el.closest('.sts').querySelector('.stbpm').textContent=r[2]?r[2]+' BPM':t('nobpm');}
+ save();});
+root.addEventListener('change',e=>{const el=e.target;if(el.dataset.f!=='start')return;const{i,j}=where(el),s=secs(el.value),r=D[1][i][2][j];if(s!=null&&s<=3600)r[4]=s;el.value=mmss(r[4]);save();});
+root.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,inp=form.querySelector('input'),{i}=where(form),a=D[1][i],p=AG.parseLink(inp.value);
+ if(!p){say('badlink');return;}if(p.other){say('other',{x:p.other});return;}
+ if(D[1].some(x=>x[2].some(r=>r[0]===p.id))){say('dup');return;}if(a[2].length>=LIM.songs)return;
+ const used=D[1].flatMap(x=>x[2].map(r=>r[5]));let f=0;while(used.includes(f)&&f<STYLES.length-1)f++;
+ const row=[p.id,'…',0,0,0,f,AG.colourFor(p.id),[],'',''];a[2].push(row);inp.value='';openRow=i+'-'+(a[2].length-1);save();redraw();
+ const tt=await title(p.id);if(row[1]==='…'){row[1]=tt||t('untitled');save();redraw();}
+ root.querySelector(`[data-a="${i}"] .stadd input`)?.focus({preventScroll:true});});
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const act=b.dataset.act,{i,j}=where(b),A=app();
+ if(act==='close')return close();
+ if(act==='startfrom'){D=A.SHARED?JSON.parse(JSON.stringify(A.SHARED)):AG.compactFrom(window.AFTERGLOW_SONGS,'','','b48cff');if(!A.SHARED)D[0]='';save();return redraw();}
+ if(act==='startempty'){D=['',[['','',[]]],'','b48cff'];save();redraw();root.querySelector('[data-f="owner"]')?.focus();return;}
+ if(act==='addart'){D[1].push(['','',[]]);save();redraw();root.querySelector(`[data-a="${D[1].length-1}"] .stname`)?.focus();return;}
+ if(act==='delart'){undo=JSON.stringify(D);D[1].splice(i,1);if(!D[1].length)D[1].push(['','',[]]);openRow='';save();redraw();return say('removed',null,'undo');}
+ if(act==='delsong'){undo=JSON.stringify(D);D[1][i][2].splice(j,1);openRow='';save();redraw();return say('removed',null,'undo');}
+ if(act==='undo'){if(undo){D=JSON.parse(undo);undo=null;save();redraw();}return;}
+ if(act==='up'){const s=D[1][i][2];[s[j-1],s[j]]=[s[j],s[j-1]];openRow='';save();return redraw();}
+ if(act==='more'){openRow=openRow===i+'-'+j?'':i+'-'+j;return redraw();}
+ if(act==='play'){const k=i+'-'+j;if(pv&&pv.k===k&&A.sp.cur===pv.song){if(A.sp.paused)A.sp.ctrl.resume();else A.sp.ctrl.pause();}else{pv={k,song:songOf(i,j)};A.playSong(pv.song);}taps=[];setTimeout(redraw,400);return;}
+ if(act==='tap'){const k=i+'-'+j,r=D[1][i][2][j];if(!(pv&&pv.k===k&&A.sp.cur===pv.song)){pv={k,song:songOf(i,j)};A.playSong(pv.song);taps=[];say('tapping');setTimeout(redraw,400);return;}
+  const tc=A.clipTime();if(tc==null){A.sp.ctrl&&A.sp.ctrl.resume();say('tapping');return;}
+  const w=performance.now();if(taps.length&&w-taps[taps.length-1].w>2000)taps=[];taps.push({w,t:tc});if(taps.length>12)taps.shift();
+  b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
+  if(taps.length>=4){const g=taps.slice(1).map((x,n)=>x.w-taps[n].w).sort((a,c)=>a-c);let bpm=60000/g[g.length>>1];while(bpm<60)bpm*=2;while(bpm>200)bpm/=2;
+   r[2]=Math.round(bpm);const beat=60/r[2];r[3]=Math.round(((tc%beat)+beat)%beat*100)/100;pv.song.bpm=r[2];pv.song.off=r[3];
+   const li=b.closest('.sts');li.querySelector('[data-f="bpm"]').value=r[2];li.querySelector('.stbpm').textContent=r[2]+' BPM';say('tapped',{b:r[2]});save();}
+  return;}
+ if(act==='copy'||act==='view'||act==='qr'){const p=AG.validate(JSON.parse(JSON.stringify(D)));if(!p){say('needsong');return;}const url=await AG.link(p);
+  if(act==='view'){store.set(D);location.href=url;location.reload();return;}
+  if(act==='copy'){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:(p[0]||'My')+' · Afterglow',url});return;}catch(err){if(err&&err.name==='AbortError')return;}}
+   try{await navigator.clipboard.writeText(url);say('copied');}catch(err){const q=root.querySelector('#stqr');q.hidden=false;q.innerHTML=`<input class="stlinkbox" readonly value="${esc(url)}">`;q.querySelector('input').select();}return;}
+  const q=root.querySelector('#stqr');if(!q.hidden&&q.querySelector('svg')){q.hidden=true;return;}
+  await qrLib();try{const qr=window.qrcode(0,'L');qr.addData(url);qr.make();q.innerHTML=qr.createSvgTag({cellSize:3,margin:3,scalable:true})+`<p>${esc(t('qrhelp'))}</p>`;q.hidden=false;}catch(err){say('qrlong');}}});
+let qrP=null;const qrLib=()=>qrP||(qrP=new Promise(res=>{const s=document.createElement('script');s.src='assets/vendor/qrcode.js';s.onload=res;s.onerror=res;document.head.appendChild(s);}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close();});
+
+function openStudio(){const A=app();if(!A||open)return;open=true;back=document.activeElement;render();root.hidden=false;document.documentElement.classList.add('ston');A.park&&A.park();
+ requestAnimationFrame(()=>root.classList.add('in'));(root.querySelector('.stbody input,.ststart button')||root.querySelector('.stx')).focus({preventScroll:true});}
+function close(){if(!open)return;open=false;root.classList.remove('in');document.documentElement.classList.remove('ston');app().unpark&&app().unpark();store.set(D||null);if(!D)try{localStorage.removeItem(KEY);}catch(e){}
+ setTimeout(()=>{if(!open)root.hidden=true;},400);if(location.hash==='#studio')history.replaceState(null,'',location.pathname+location.search);if(back&&back.focus)back.focus({preventScroll:true});match();}
+/* keep the play buttons honest while the studio is open, and leave room for the player above the studio on small screens */
+setInterval(()=>{if(!open)return;const A=app(),dk=document.getElementById('dock');root.style.setProperty('--dockh',dk&&dk.classList.contains('open')?dk.offsetHeight+'px':'0px');
+ root.querySelectorAll('.stplay').forEach(b=>{const{i,j}=where(b),k=i+'-'+j,on=!!(pv&&pv.k===k&&A.sp.cur===pv.song&&!A.sp.paused);if(b.getAttribute('aria-pressed')!==String(on)){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?t('pause'):t('play'));b.firstElementChild.textContent=on?'❚❚':'▶';}});},400);
+
+/* taste match: the page being viewed against the one this visitor made in the studio */
+function match(){const A=app(),box=document.getElementById('match'),chip=document.getElementById('mbmatch');if(!A||!box)return;
+ const mine=D&&AG.validate(JSON.parse(JSON.stringify(D)));const theirs=A.SHARED||AG.compactFrom(A.A,A.OWNER);
+ if(!mine||JSON.stringify(mine[1])===JSON.stringify(theirs[1])){box.hidden=true;if(chip)chip.hidden=true;return;}
+ const norm=s=>String(s).toLowerCase().replace(/^the\s+/,'').replace(/[^\p{L}\p{N}]+/gu,'');
+ const ma=new Map(mine[1].map(a=>[norm(a[0]),a[0]])),ta=theirs[1].map(a=>a[0]),both=ta.filter(n=>ma.has(norm(n)));
+ const ms=new Set(mine[1].flatMap(a=>a[2].map(r=>r[0]))),tsongs=theirs[1].flatMap(a=>a[2]),same=tsongs.filter(r=>ms.has(r[0]));
+ const na=mine[1].length+theirs[1].length,ns=ms.size+tsongs.length,p=Math.round(100*(.65*(2*both.length/na)+.35*(2*same.length/ns)));
+ box.innerHTML=`<p class="mtop"><b>${esc(A.txt('match',p))}</b></p>${both.length?`<p>${esc(A.txt('matchboth'))}: ${both.map(esc).join(', ')}</p>`:`<p>${esc(A.txt('matchnone'))}</p>`}${same.length?`<p>${esc(A.txt('matchsongs'))}: ${same.map(r=>esc(r[1])).join(', ')}</p>`:''}<p class="mfine">${esc(A.txt('matchyou'))}</p>`;
+ box.style.setProperty('--m',p+'%');box.hidden=false;if(chip){chip.textContent=A.txt('match',p);chip.hidden=false;}}
+/* wait for the page to finish building (it may be decoding a shared link) */
+(function ready(){const A=app();if(!A){setTimeout(ready,60);return;}
+ document.querySelectorAll('[data-studio]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openStudio();}));
+ document.querySelectorAll('#toggle button').forEach(b=>b.addEventListener('click',()=>{if(open)redraw();match();}));
+ match();if(location.hash==='#studio')openStudio();})();
+})();

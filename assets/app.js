@@ -1,13 +1,22 @@
 "use strict";
-{
+(async()=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
 const lock=on=>document.documentElement.classList.toggle('locked',on);lock(true);setTimeout(()=>lock(false),9000);/* safety net */
-const A=window.AFTERGLOW_SONGS;
+/* whose page is this: a portfolio shared in the link (#p=...), or the original one */
+const SHARED=await AG.fromHash(location.hash);
+const A=SHARED?AG.expand(SHARED):window.AFTERGLOW_SONGS;
+const OWNER=SHARED?(SHARED[0]||''):'Ahmet',NSONGS=A.reduce((n,a)=>n+a.songs.length,0);
+if(SHARED)document.title=(OWNER||'Afterglow')+' · Afterglow';
+const bpmT=s=>s.bpm?s.bpm+' BPM':'– BPM';
 const T={
- en:{nav5:'Now playing',nowk:'Now playing',nowclose:'Close Now playing',prev:'Previous song',next:'Next song',privacy:'No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.',dnote:'Plays through Spotify’s player, which may set its own cookies.',sync:'Feel the bass',syncon:'Feeling the bass',syncnone:'No sound was shared. Try again and tick “Also share tab audio”.',synchelp:'Your browser will ask to share this tab: tick “Also share tab audio”. The sound is analysed on your device only, never recorded or sent.',loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.',cta:'Start listening',onrot:'artists on rotation',what:'Artists',lab:'artists · 13 songs',subp:'Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify",login:"Hearing 30-second previews? Sign in at spotify.com in this browser for full songs.",loginsafe:"You sign in on Spotify's own site. Afterglow never sees your account."},
- nl:{nav5:'Nu speelt',nowk:'Nu speelt',nowclose:'Sluit Nu speelt',prev:'Vorig nummer',next:'Volgend nummer',privacy:'Geen tracking. Spotify laadt pas als je op afspelen drukt. Niet verbonden aan Spotify of de artiesten.',dnote:'Speelt via de speler van Spotify, die eigen cookies kan plaatsen.',sync:'Voel de bas',syncon:'Voelt de bas',syncnone:'Er werd geen geluid gedeeld. Probeer opnieuw en vink “Ook tabbladaudio delen” aan.',synchelp:'Je browser vraagt om dit tabblad te delen: vink “Ook tabbladaudio delen” aan. Het geluid wordt alleen op je apparaat geanalyseerd, nooit opgenomen of verstuurd.',loading:'Laden…',nav1:'Artiesten',nav2:'Nummers',nav3:'Tempo',nav4:'Credits',play:'Afspelen',pause:'Pauze',who:'De artiesten waar ik steeds naar terugkeer, op repeat. Ga over een kolom om het te voelen, klik om het mooiste stuk te horen.',cta:'Begin met luisteren',onrot:'artiesten in rotatie',what:'Artiesten',lab:'artiesten · 9 nummers',subp:'Vier artiesten, een paar nummers per artiest. Elk nummer begint bij het mooiste stuk, en de hele ruimte neemt de kleur, het lettertype en het tempo over.',wallk:'Op repeat',wallh:'Nummers die blijven',wallh2:'na het nummer.',tempoh:'Tempokaart',tempop:'Elk nummer geplaatst op tempo. Elke stip pulseert op de eigen BPM van het nummer. Klik om af te spelen.',now:'Geselecteerd',notesm:'Streamt via Spotify',fine:'Muziek speelt via de officiële speler van Spotify, dus deze site host geen audiobestanden. Zonder Spotify-login speelt elk nummer een fragment van 30 seconden. Titels, artwork en audio zijn van de artiesten en labels.',foot:'De nummers die ik steeds opnieuw draai, door Ahmet.',replay:'Intro opnieuw',listen:'Luister op Spotify',best:'Mooiste stuk',mood:'Sfeer',fallback:"De speler kon hier niet laden. Open het nummer op Spotify",login:"Hoor je previews van 30 seconden? Log in op spotify.com in deze browser voor hele nummers.",loginsafe:"Je logt in op de site van Spotify zelf. Afterglow ziet je account nooit."}
+ en:{whoX:'The artists {o} keeps coming back to, on repeat. Hover over a column to feel it, tap or click to hear the best part.',footX:'The songs {o} keeps playing. Made with Afterglow.',someone:'someone',artist1:'artist',artistN:'artists',song1:'song',songN:'songs',nav6:'Make your own',mbt:'A portfolio by {o}, made with Afterglow. The songs and words on it are theirs.',mborig:'See the original',mbmake:'Make your own',mkk:'Your turn',mkh:'Make your own Afterglow',mkp:"Add the artists and songs you can't stop playing, give each one a colour and a typeface, and share your page with one link. No account, and nothing is stored on a server.",mkb:'Open the studio',beta:'Beta',betanote:'The studio is still being built. Things may change.',match:'{p}% taste match with {o}',matchboth:'You both play',matchsongs:'Same songs',matchnone:'No artists in common yet. A good reason to swap songs.',matchyou:'Compared with the page you made in the studio.',version:'Version',privlink:'Privacy',nav5:'Now playing',tap:'Tap the beat',tapset:'Tap along to the beat a few times and the meters lock to it.',nowk:'Now playing',nowclose:'Close Now playing',prev:'Previous song',next:'Next song',privacy:'No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.',dnote:'Plays through Spotify’s player, which may set its own cookies.',loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover over a column to feel it, tap or click to hear the best part.',cta:'Start listening',onrot:'{artists} on rotation',what:'Artists',lab:'{artists} · {s} {songs}',subp:'{A} {artists}, {s} {songs}. Every song starts at its best part and gives the whole site its colour, typeface and tempo. Open Now playing to see the beat up close.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. The song that is playing moves with its beat. Click a dot to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify",login:"Hearing 30-second previews? Sign in at spotify.com in this browser for full songs.",loginsafe:"You sign in on Spotify's own site. Afterglow never sees your account."},
+ nl:{whoX:'De artiesten waar {o} steeds naar terugkeert, op repeat. Beweeg over een kolom om het te voelen, tik of klik om het mooiste stuk te horen.',footX:'De nummers die {o} steeds opnieuw draait. Gemaakt met Afterglow.',someone:'iemand',artist1:'artiest',artistN:'artiesten',song1:'nummer',songN:'nummers',nav6:'Maak je eigen',mbt:'Een portfolio van {o}, gemaakt met Afterglow. De nummers en woorden zijn van hen.',mborig:'Bekijk het origineel',mbmake:'Maak je eigen',mkk:'Jouw beurt',mkh:'Maak je eigen Afterglow',mkp:'Voeg de artiesten en nummers toe die je steeds opnieuw draait, geef elk een kleur en een lettertype en deel je pagina met één link. Geen account, en er wordt niets op een server opgeslagen.',mkb:'Open de studio',beta:'Bèta',betanote:'Aan de studio wordt nog gewerkt. Er kan nog van alles veranderen.',match:'{p}% muzieksmaak gemeen met {o}',matchboth:'Jullie luisteren allebei naar',matchsongs:'Dezelfde nummers',matchnone:'Nog geen artiesten gemeen. Een goede reden om nummers te ruilen.',matchyou:'Vergeleken met de pagina die je in de studio hebt gemaakt.',version:'Versie',privlink:'Privacy',nav5:'Nu speelt',tap:'Tik de beat',tapset:'Tik een paar keer mee op de beat en de meters lopen ermee gelijk.',nowk:'Nu speelt',nowclose:'Sluit Nu speelt',prev:'Vorig nummer',next:'Volgend nummer',privacy:'Geen tracking. Spotify laadt pas als je op afspelen drukt. Niet verbonden aan Spotify of de artiesten.',dnote:'Speelt via de speler van Spotify, die eigen cookies kan plaatsen.',loading:'Laden…',nav1:'Artiesten',nav2:'Nummers',nav3:'Tempo',nav4:'Credits',play:'Afspelen',pause:'Pauze',who:'De artiesten waar ik steeds naar terugkeer, op repeat. Beweeg over een kolom om het te voelen, tik of klik om het mooiste stuk te horen.',cta:'Begin met luisteren',onrot:'{artists} in rotatie',what:'Artiesten',lab:'{artists} · {s} {songs}',subp:'{A} {artists}, {s} {songs}. Elk nummer begint bij het mooiste stuk en geeft de hele site zijn kleur, lettertype en tempo. Open Nu speelt om de beat van dichtbij te zien.',wallk:'Op repeat',wallh:'Nummers die blijven',wallh2:'na het nummer.',tempoh:'Tempokaart',tempop:'Elk nummer geplaatst op tempo. Het nummer dat speelt beweegt mee op de beat. Klik op een stip om af te spelen.',now:'Geselecteerd',notesm:'Streamt via Spotify',fine:'Muziek speelt via de officiële speler van Spotify, dus deze site host geen audiobestanden. Zonder Spotify-login speelt elk nummer een fragment van 30 seconden. Titels, artwork en audio zijn van de artiesten en labels.',foot:'De nummers die ik steeds opnieuw draai, door Ahmet.',replay:'Intro opnieuw',listen:'Luister op Spotify',best:'Mooiste stuk',mood:'Sfeer',fallback:"De speler kon hier niet laden. Open het nummer op Spotify",login:"Hoor je previews van 30 seconden? Log in op spotify.com in deze browser voor hele nummers.",loginsafe:"Je logt in op de site van Spotify zelf. Afterglow ziet je account nooit."}
 };
 let lang='en';
+const NUMW={en:['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],nl:['Geen','Eén','Twee','Drie','Vier','Vijf','Zes','Zeven','Acht','Negen','Tien','Elf','Twaalf']};
+/* a string in the current language, filled in for this portfolio (owner, number of artists and songs) */
+function txt(k,x){const L=T[lang],n=A.length;let v=(SHARED&&L[k+'X'])||L[k];if(v==null)return '';
+ return v.replace(/\{o\}/g,OWNER||L.someone).replace(/\{A\}/g,NUMW[lang][n]||n).replace(/\{s\}/g,NSONGS).replace(/\{artists\}/g,n===1?L.artist1:L.artistN).replace(/\{songs\}/g,NSONGS===1?L.song1:L.songN).replace(/\{p\}/g,x==null?'':x);}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* the light layer is much larger than its card (inset -80%) so it can rotate without its edges showing;
    blob positions are given in the old layer's space (inset -o) and mapped into the big one */
@@ -47,7 +56,7 @@ function loadSpotify(){if(spLoading)return;spLoading=true;
  spTimer=setTimeout(()=>{if(!sp.ready)failSpotify();},10000);}
 /* blocked by an ad blocker, offline, or Spotify changed its API: offer a plain link instead */
 function failSpotify(){dock.classList.add('failed');const s=sp.want||cur();$('#dockfb').href='https://open.spotify.com/track/'+s.id;spLoading=false;}
-function playSong(s){if(!dock.classList.contains('open')){place(nowOpen?'tr':corner);requestAnimationFrame(()=>dock.classList.add('open'));}$('#dockt').textContent=s.t;$('#docka').textContent=A.find(a=>a.songs.includes(s)).name;
+function playSong(s){if(!dock.classList.contains('open')){place(nowOpen||parked?'tr':corner);requestAnimationFrame(()=>dock.classList.add('open'));}$('#dockt').textContent=s.t;$('#docka').textContent=(A.find(a=>a.songs.includes(s))||{name:s.artist||''}).name;
  $('#dockfb').href='https://open.spotify.com/track/'+s.id;
  if(!sp.ready){sp.want=s;loadSpotify();return;}
  if(sp.cur!==s){sp.cur=s;sp.ctrl.loadUri('spotify:track:'+s.id,false,sp.preview?0:s.start);setTimeout(()=>{sp.ctrl.play();},350);
@@ -77,17 +86,21 @@ grip.addEventListener('dblclick',e=>{if(!e.target.closest('button'))setMini(!doc
 /* keyboard: arrow keys on the bar move it between corners */
 grip.tabIndex=0;grip.setAttribute('role','group');grip.setAttribute('aria-label','Player position: use arrow keys to move it');
 grip.addEventListener('keydown',e=>{const m={ArrowUp:['t',0],ArrowDown:['b',0],ArrowLeft:[0,'l'],ArrowRight:[0,'r']}[e.key];if(!m)return;e.preventDefault();corner=(m[0]||corner[0])+(m[1]||corner[1]);place(corner);store.set({corner,mini:dock.classList.contains('mini')});});
-addEventListener('resize',()=>place(corner));
+addEventListener('resize',()=>place(nowOpen||parked?'tr':corner));
 place(corner);
+/* while the studio is open the player waits at the top right (compact on phones), and goes back after */
+let parked=null;
+function park(){if(parked)return;parked={m:dock.classList.contains('mini')};place('tr');if(innerWidth<=760)dock.classList.add('mini');}
+function unpark(){if(!parked)return;dock.classList.toggle('mini',parked.m);parked=null;setTimeout(()=>place(corner),20);}
 
 /* ===== state ===== */
-const st=A.map(()=>0),t0=A.map(()=>performance.now());let active=1;
+const st=A.map(()=>0),t0=A.map(()=>performance.now());let active=Math.min(1,A.length-1);
 const cur=()=>A[active].songs[st[active]];
 function select(i,j,play=true){const changed=st[i]!==j;st[i]=j;if(changed)t0[i]=performance.now();active=i;
  const s=A[i].songs[j];document.body.style.backgroundColor=s.tint;document.documentElement.style.setProperty('--song',s.c[1]);{const n=parseInt(s.c[1].slice(1),16),L=(.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255;document.documentElement.style.setProperty('--songink',L>.45?'#0b0910':'#fff');}
  cols.forEach((c,k)=>{c.classList.toggle('on',k==i);});
  const c=cols[i];c.style.setProperty('--bgimg',light(s.c));c.style.setProperty('--deep',s.c[0]);c.querySelectorAll('.chip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));c._k=null;
- const g=cards[i];if(g){g.querySelector('.gmove').style.setProperty('--bgimg',light(s.c,.15));g.style.setProperty('--deep',s.c[0]);g.querySelectorAll('.gchip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));g._k=null;g.querySelector('.gsong').textContent=s.t+' · '+s.bpm+' BPM';}
+ const g=cards[i];if(g){g.querySelector('.gmove').style.setProperty('--bgimg',light(s.c,.15));g.style.setProperty('--deep',s.c[0]);g.querySelectorAll('.gchip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));g._k=null;g.querySelector('.gsong').textContent=s.t+' · '+bpmT(s);}
  $$('.dot').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));$$('.trk').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));
  $('#nowt').textContent=s.t+' · '+A[i].name;
  if(play)playSong(s);}
@@ -111,10 +124,12 @@ $('#gtrack').innerHTML=A.map((a,i)=>`<article class="gcard" style="--deep:${a.so
  <div class="gtext"><div><h3 class="gname">${esc(a.name)}</h3><div class="gsong"></div><p class="ly"></p></div>
  <div class="gsongs">${a.songs.map((s,j)=>`<button class="gchip" aria-pressed="${j==0}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${esc(s.t)}</button>`).join('')}</div></div></article>`).join('');
 const cards=$$('.gcard');
-cards.forEach((g,i)=>{g.querySelector('.gsong').textContent=A[i].songs[0].t+' · '+A[i].songs[0].bpm+' BPM';g.querySelectorAll('.gchip').forEach((b,j)=>b.addEventListener('click',()=>select(i,j)));});
+cards.forEach((g,i)=>{g.querySelector('.gsong').textContent=A[i].songs[0].t+' · '+bpmT(A[i].songs[0]);g.querySelectorAll('.gchip').forEach((b,j)=>b.addEventListener('click',()=>select(i,j)));});
 const gmoves=$$('.gmove');
+if(matchMedia('(max-width:760px)').matches){document.documentElement.classList.add('gswipe');const tr=$('#gtrack');let gr=0;
+ tr.addEventListener('scroll',()=>{if(gr)return;gr=requestAnimationFrame(()=>{gr=0;const w=cards[0].offsetWidth+24;setDot(Math.max(0,Math.min(A.length-1,Math.round(tr.scrollLeft/w))));});},{passive:true});}
 $('#dots').innerHTML=A.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
-const setDot=k=>{$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j==k));$('#gcount').textContent=`0${k+1} / 0${A.length}`;};
+const setDot=k=>{$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j==k));$('#gcount').textContent=String(k+1).padStart(2,'0')+' / '+String(A.length).padStart(2,'0');};
 
 /* ===== lyric wall ===== */
 const all=[];A.forEach((a,i)=>a.songs.forEach((s,j)=>all.push({a:i,j,s})));
@@ -126,50 +141,32 @@ let wx1=0,wx2=0,vel=0,lastY=scrollY;
 addEventListener('scroll',()=>{vel+=Math.abs(scrollY-lastY)*.08;lastY=scrollY;},{passive:true});
 
 /* ===== tempo map ===== */
-const BMIN=55,BMAX=140,pos=b=>((b-BMIN)/(BMAX-BMIN)*100).toFixed(2)+'%';
-$('#map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<div class="lane"><span class="ln"><b>${esc(a.name)}</b>${esc(a.mood)}</span>${a.songs.map((s,j)=>`<button class="dot" data-id="${s.id}" data-a="${i}" data-j="${j}" style="left:${pos(s.bpm)};--c:${s.c[1]};--d:${(60/s.bpm).toFixed(3)}s"><span class="o"></span><span class="t">${esc(s.t)} · ${s.bpm}</span></button>`).join('')}</div>`).join(''));
-$('#grid').innerHTML=[60,80,100,120,140].map(b=>`<i style="left:${pos(b)}"><span>${b}</span></i>`).join('');
+const BPMS=A.flatMap(a=>a.songs.map(s=>s.bpm)).filter(Boolean),BMIN=Math.min(55,Math.floor((Math.min(...BPMS,999)-5)/5)*5),BMAX=Math.max(140,Math.ceil((Math.max(...BPMS,0)+5)/5)*5),pos=b=>((b-BMIN)/(BMAX-BMIN)*100).toFixed(2)+'%';
+$('#map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<div class="lane"><span class="ln"><b>${esc(a.name)}</b>${esc(a.mood)}</span>${a.songs.map((s,j)=>s.bpm?`<button class="dot" data-id="${s.id}" data-a="${i}" data-j="${j}" style="left:${pos(s.bpm)};--c:${s.c[1]};--d:${(60/s.bpm).toFixed(3)}s"><span class="o"></span><span class="t">${esc(s.t)} · ${s.bpm}</span></button>`:'').join('')}</div>`).join(''));
+$('#grid').innerHTML=Array.from({length:Math.floor(BMAX/20)-Math.ceil(BMIN/20)+1},(_,k)=>(Math.ceil(BMIN/20)+k)*20).map(b=>`<i style="left:${pos(b)}"><span>${b}</span></i>`).join('');
 $$('.lane').forEach(l=>{const d=[...l.querySelectorAll('.dot')].sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));let k=0;d.forEach((x,n)=>{if(n&&parseFloat(x.style.left)-parseFloat(d[n-1].style.left)<16){d[n-1].classList.remove('alt2');d[n-1].classList.add('alt');x.classList.add('alt2');}});});
+$$('.dot').forEach(b=>{if(parseFloat(b.style.left)>72&&!b.classList.contains('alt'))b.classList.add('rt');});
 $$('.dot').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.a,+b.dataset.j)));
 
 /* ===== liner notes ===== */
 function notes(){let n=0;$('#tracks').innerHTML=all.map(o=>{const s=o.s,a=A[o.a];n++;
- const credit=`${esc(s.by||(a.name+(s.feat?' ft. '+s.feat:'')))} · ${esc(s.album)} · <a href="https://open.spotify.com/track/${s.id}" target="_blank" rel="noopener">${T[lang].listen}</a>`;
- return `<div class="trk" role="button" tabindex="0" style="--c:${s.c[1]}" data-id="${s.id}" data-a="${o.a}" data-j="${o.j}"><span class="n"><i></i>${String(n).padStart(2,'0')}</span><span class="ti">${esc(s.t)}</span><span class="cr">${credit}</span><span class="bp">${s.bpm} BPM</span><span class="lic">${T[lang].best} ${Math.floor(s.start/60)}:${String(s.start%60).padStart(2,"0")}</span></div>`;}).join('');
+ const credit=`${[s.by||(a.name+(s.feat?' ft. '+s.feat:'')),s.album].filter(Boolean).map(esc).join(' · ')} · <a href="https://open.spotify.com/track/${s.id}" target="_blank" rel="noopener">${T[lang].listen}</a>`;
+ return `<div class="trk" role="button" tabindex="0" style="--c:${s.c[1]}" data-id="${s.id}" data-a="${o.a}" data-j="${o.j}"><span class="n"><i></i>${String(n).padStart(2,'0')}</span><span class="ti">${esc(s.t)}</span><span class="cr">${credit}</span><span class="bp">${bpmT(s)}</span><span class="lic">${T[lang].best} ${Math.floor(s.start/60)}:${String(s.start%60).padStart(2,"0")}</span></div>`;}).join('');
  $$('.trk').forEach(r=>{const go=e=>{if(e.target.closest('a'))return;select(+r.dataset.a,+r.dataset.j);};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go(e);}});});
  const s=cur();$$('.trk').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));}
 notes();
 
 /* ===== bass: the meters follow the low end =====
-   With the visitor's OK the tab's own sound is analysed (35–250 Hz, five bands) right here in the browser.
-   Without it (no permission prompt), a drum pattern on the song's tempo and the player's position stands in. */
-const bass={live:false,ctx:null,an:null,buf:null,stream:null,disp:new Float32Array(5),avg:new Float32Array(5),spec:new Float32Array(40)};let nowOpen=false,lastKick=0;
-const BANDS=[[35,60],[60,90],[90,130],[130,180],[180,250]];
-const syncBtn=$('#docksync'),syncMsg=$('#syncmsg'),dl=$$('.dlive i');
-if(!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&matchMedia('(pointer:fine)').matches))syncBtn.hidden=true;
-function say(k){if(k){syncMsg.dataset.i=k;syncMsg.textContent=T[lang][k];}else{delete syncMsg.dataset.i;syncMsg.textContent='';}}
-function syncLabel(){const l=syncBtn.querySelector('[data-i]');l.dataset.i=bass.live?'syncon':'sync';l.textContent=T[lang][l.dataset.i];syncBtn.setAttribute('aria-pressed',bass.live);}
-function stopSync(){if(bass.stream)bass.stream.getTracks().forEach(t=>t.stop());if(bass.ctx)bass.ctx.close().catch(()=>{});Object.assign(bass,{live:false,ctx:null,an:null,stream:null});bass.avg.fill(0);syncLabel();}
-async function startSync(){say('synchelp');let st;
- try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',systemAudio:'include'});}
- catch(e){say('');return;}
- st.getVideoTracks().forEach(t=>t.stop());
- if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());say('syncnone');return;}
- const ctx=new AudioContext(),an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=.4;
- ctx.createMediaStreamSource(st).connect(an);ctx.resume().catch(()=>{});
- Object.assign(bass,{live:true,ctx,an,stream:st,buf:new Uint8Array(an.frequencyBinCount)});
- st.getAudioTracks()[0].addEventListener('ended',stopSync);say('');syncLabel();}
-syncBtn.addEventListener('click',()=>bass.live?stopSync():startSync());
+   Spotify gives web pages no access to its audio, and its developer policy forbids analysing it,
+   so a drum pattern on the song's tempo, locked to the player's position, drives every meter. */
+const bass={disp:new Float32Array(5),spec:new Float32Array(40)};let nowOpen=false,lastKick=0;
+const dl=$$('.dlive i');
 let bt=performance.now();
-function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=sp.cur===s&&at!=null;let sd=0;for(const ch of s.id)sd=(sd*31+ch.charCodeAt(0))%997;sd/=997;
- if(bass.live&&bass.an){bass.an.getByteFrequencyData(bass.buf);const w=bass.ctx.sampleRate/bass.an.fftSize;
-  BANDS.forEach(([a,b],k)=>{let m=0,n=0;for(let j=Math.max(1,Math.floor(a/w));j<=Math.ceil(b/w);j++){m+=bass.buf[j];n++;}const v=m/n/255;
-   bass.avg[k]+=(v-bass.avg[k])*Math.min(1,dt/500);
-   const t=Math.max(0,Math.min(1,(v-bass.avg[k])*4+v*.3));bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.7:Math.min(1,dt/110));});}
- else{/* a drum-kit pattern on the song's tempo, locked to the player's position:
+function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=sp.cur===s&&at!=null&&s.bpm>0;let sd=0;for(const ch of s.id)sd=(sd*31+ch.charCodeAt(0))%997;sd/=997;
+ {/* a drum-kit pattern on the song's tempo, locked to the player's position:
          band 0 kick (beats 1 and 3, plus a pickup some bars), 1 bass note on every beat, 2 snare on 2 and 4,
          3 hi-hat on the eighths, 4 shimmer on the sixteenths. Each hit varies a little so it never looks mechanical. */
-  const beat=60/s.bpm,tt=on?Math.max(0,at):0,b=tt/beat,n=Math.floor(b),ph=b-n,bar=Math.floor(n/4),inb=n%4;
+  const beat=60/(s.bpm||100),tt=on?at-(s.off||0):0,b=tt/beat,n=Math.floor(b),ph=b-n,bar=Math.floor(n/4),inb=((n%4)+4)%4;
   const h=x=>{const v=Math.sin(x*12.9898+sd*78.233)*43758.5453;return v-Math.floor(v);};
   const e8=(b*2)%1,i8=Math.floor(b*2),e16=(b*4)%1,i16=Math.floor(b*4);
   const kick=(inb===0||inb===2?Math.exp(-ph*5)*(inb===0?1:.85):0)+(inb===1&&h(bar)>.55&&ph>.5?Math.exp(-(ph-.5)*10)*.7:0);
@@ -179,12 +176,9 @@ function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=s
   const shim=Math.exp(-e16*12)*(.25+.5*h(i16+11));
   const T=[kick,bassn*.9,snare,hat,shim];
   for(let k=0;k<5;k++){const t=on&&!reduce?Math.min(1,.12+T[k]*.95):0;bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.75:Math.min(1,dt/85));}}
- /* a 40-band spectrum for the Now playing stage: real log bands (30 Hz to 6 kHz) from the shared sound, otherwise drawn from the five meters */
+ /* a 40-band ring for the Now playing stage, drawn from the five meters */
  if(nowOpen){const SN=bass.spec.length;
-  if(bass.live&&bass.an){const w=bass.ctx.sampleRate/bass.an.fftSize;
-   for(let j=0;j<SN;j++){const q0=Math.max(1,Math.floor(30*Math.pow(200,j/SN)/w)),q1=Math.max(q0,Math.ceil(30*Math.pow(200,(j+1)/SN)/w));let m=0;for(let q=q0;q<=q1;q++)m+=bass.buf[q];
-    const v=Math.max(0,(m/(q1-q0+1)/255-.3)/.7)*(1.15-j/SN*.3);bass.spec[j]+=(v-bass.spec[j])*(v>bass.spec[j]?.8:Math.min(1,dt/120));}}
-  else for(let j=0;j<SN;j++){const pos=j/(SN-1)*4,k=Math.min(3,Math.floor(pos)),f=pos-k;
+  for(let j=0;j<SN;j++){const pos=j/(SN-1)*4,k=Math.min(3,Math.floor(pos)),f=pos-k;
    const t=(bass.disp[k]*(1-f)+bass.disp[k+1]*f)*(.8+.35*Math.sin(j*2.1+now/650))*(1-j/SN*.25);bass.spec[j]+=(t-bass.spec[j])*(t>bass.spec[j]?.8:Math.min(1,dt/100));}}
  dl.forEach((x,k)=>x.style.setProperty('--h',bass.disp[k].toFixed(3)));
  const kv=Math.max(bass.disp[0],bass.disp[1]);if(Math.abs(kv-lastKick)>.01){lastKick=kv;document.documentElement.style.setProperty('--kick',kv.toFixed(3));}}
@@ -206,7 +200,7 @@ function frame(now){
   const L=lineAt(s,tt),key=s.id+'-'+L.k+(L.rest?'r':'');
   const ly=c.querySelector('.ly');ly.style.setProperty('--p',p);
   if(c._k!==key){const fresh=!c._k||c._k.split('-')[0]+'-'+c._k.split('-')[1].replace('r','')!==s.id+'-'+L.k;c._k=key;
-   c.querySelector('.song').textContent=s.t+'  ·  '+s.bpm+' BPM';
+   c.querySelector('.song').textContent=s.t+'  ·  '+bpmT(s);
    if(fresh)renderLine(ly,s,s.lyr[L.k].x,L.rest);else ly.classList.toggle('rest',L.rest);}
   if(g){const m=gmoves[i];m.style.setProperty('--p',p);if(!reduce){m.style.setProperty('--r',(el/260%360)+'deg');m.style.setProperty('--dx',(Math.sin(el/1700)*40).toFixed(1)+'px');m.style.setProperty('--dy',(Math.cos(el/2100)*30).toFixed(1)+'px');}
    const gl=g.querySelector('.ly');gl.style.setProperty('--p',p);
@@ -216,18 +210,25 @@ function frame(now){
   $('#row1').style.transform=`translateX(${wx1}px)`;$('#row2').style.transform=`translateX(${wx2}px)`;}
  const s=cur();$$('.phr').forEach(b=>b.classList.toggle('lit',+b.dataset.a===active&&+b.dataset.j===st[active]));
  requestAnimationFrame(frame);}
-select(1,1,false);requestAnimationFrame(frame);
+select(active,Math.min(1,A[active].songs.length-1),false);requestAnimationFrame(frame);
 const wsplit=el=>{el.innerHTML=el.textContent.trim().split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');};
 wsplit($('#what'));wsplit($('#reveal'));
 
 /* ===== language ===== */
 const tog=$('#toggle');
 function setLang(l){lang=l;tog.dataset.lang=l;tog.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
- $$('[data-i]').forEach(el=>{el.textContent=T[l][el.dataset.i];if(el.classList.contains('split')){split(el);if(window.gsap)gsap.set(el.querySelectorAll('.ch'),{yPercent:0});}if(el.id=='what'||el.id=='reveal'){wsplit(el);if(el.id=='reveal'&&window.bindReveal)bindReveal();}});notes();}
+ $$('[data-i]').forEach(el=>{el.textContent=txt(el.dataset.i);if(el.classList.contains('split')){split(el);if(window.gsap)gsap.set(el.querySelectorAll('.ch'),{yPercent:0});}if(el.id=='what'||el.id=='reveal'){wsplit(el);if(el.id=='reveal'&&window.bindReveal)bindReveal();}});notes();}
 tog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+/* fill in the counts and the owner's wording before the intro splits the text into letters */
+$('#onrot b').textContent=$('.count b').textContent=String(A.length).padStart(2,'0');$('#gcount').textContent='01 / '+String(A.length).padStart(2,'0');
+$$('[data-ver]').forEach(el=>el.textContent='v'+AG.VERSION);
+setLang('en');
 
 const hdr=$('#hdr');
 addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
+window.AGAPP={A,SHARED,OWNER,playSong,clipTime,sp,txt,park,unpark,get lang(){return lang;},esc};
+/* someone else's page says whose it is */
+if(SHARED){const mb=$('#madeby');$('#mbname').textContent=OWNER||'Afterglow';$('#mbbio').textContent=SHARED[2]||'';mb.style.setProperty('--acc','#'+SHARED[3]);mb.hidden=false;$('#mkorig').hidden=false;}
 $('#cta').addEventListener('click',()=>{playSong(cur());$('#artists').scrollIntoView({behavior:'smooth'});});
 
 $$('.split').forEach(split);
@@ -257,11 +258,14 @@ else{
  let revealST;
  window.bindReveal=function(){if(revealST)revealST.kill();revealST=gsap.to('#reveal .w',{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:'#reveal',start:'top 80%',end:'bottom 40%',scrub:true}}).scrollTrigger;};
  bindReveal();
+const phoneG=matchMedia('(max-width:760px)').matches;
  const track=$('#gtrack'),dist=()=>track.scrollWidth-innerWidth;
+ /* phones swipe the gallery sideways with a finger; computers keep the pinned scroll that turns the wheel into sideways motion */
+ if(!phoneG){
  const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#gallery',pin:true,scrub:1,end:()=>'+='+dist(),invalidateOnRefresh:true,onUpdate:t=>setDot(Math.min(A.length-1,Math.round(t.progress*(A.length-1))))}});
  cards.forEach((c,i)=>{if(i==0)return;
   gsap.fromTo(c.querySelector('.glight'),{scale:1.35},{scale:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left right',end:'center center',scrub:true}});
-  gsap.fromTo(c.querySelector('.gtext'),{x:140,opacity:0},{x:0,opacity:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left 85%',end:'left 25%',scrub:true}});});
+  gsap.fromTo(c.querySelector('.gtext'),{x:140,opacity:0},{x:0,opacity:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left 85%',end:'left 25%',scrub:true}});});}
  /* lyric wall heading: words slide in sideways, a different motion from the panels above */
  gsap.from('#wallh',{scrollTrigger:{trigger:'#wall',start:'top 75%',toggleActions:'play none none reverse'},x:-80,opacity:0,duration:1.4,ease:'expo.out'});
  /* tempo dots drop into their lanes, slowest first */
@@ -279,7 +283,7 @@ else{
    and glide into the next song's colours. No flashes. */
 {
 const cv=$('#viz'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
-let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.4,speed=0,clock=0,bsm=0,drawn=false,lastEcho='',echo=1,lastE=1;const nameEl=$('.name');
+let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.4,speed=0,clock=0,drawn=false,lastEcho='',echo=1,lastE=1;const nameEl=$('.name');
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
 const col={deep:[0,0,0],mid:[0,0,0],hi:[0,0,0],tint:[0,0,0]};
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
@@ -309,7 +313,7 @@ function viz(now){
  let moved=0;for(const n in col)for(let i=0;i<3;i++){const d=tg[n][i]-col[n][i];col[n][i]+=d*k;moved=Math.max(moved,Math.abs(d));}
  const ec=`${col.mid[0]|0} ${col.mid[1]|0} ${col.mid[2]|0}`;if(ec!==lastEcho){lastEcho=ec;document.documentElement.style.setProperty('--echo',ec);}
  /* the title's echoes breathe gently once a bar while a song plays, and rest fully extended when it stops */
- const at2=clipTime(),eT=bass.live&&!reduce?1+.1*Math.min(1,bsm):live&&!reduce?.93+.07*Math.cos(Math.PI*2*at2*s.bpm/240):1;echo+=(eT-echo)*(1-Math.exp(-dt/(bass.live?35:live?90:500)));
+ const at2=clipTime(),eT=live&&!reduce&&s.bpm?.93+.07*Math.cos(Math.PI*2*(at2-(s.off||0))*s.bpm/240):1;echo+=(eT-echo)*(1-Math.exp(-dt/(live?90:500)));
  if(Math.abs(echo-lastE)>.004){lastE=echo;nameEl.style.setProperty('--e',echo.toFixed(3));}
  /* still when nothing plays: the waves settle and stop, and only move again with the music */
  level+=((live?.62:.4)-level)*(1-Math.exp(-dt/(live?1800:1100)));
@@ -317,18 +321,16 @@ function viz(now){
  clock+=dt/1000*speed;
  const tr=Math.min(1,(now-swap)/2400),settle=tr<1&&live?1-.35*Math.sin(Math.PI*tr):1;
  const breathe=1;
- /* with the real sound shared, every bass hit swells the waves and lights the horizon: fast rise, soft fall */
- const kt=bass.live&&!reduce?Math.max(bass.disp[0],bass.disp[1]):0;bsm+=(kt-bsm)*(1-Math.exp(-dt/(kt>bsm?40:280)));
  /* nothing changing (no music, colours arrived): skip the redraw */
- const idle=!live&&speed<.002&&moved<.5&&Math.abs(echo-1)<.004&&Math.abs(level-.4)<.006&&bsm<.002&&settle===1;
+ const idle=!live&&speed<.002&&moved<.5&&Math.abs(echo-1)<.004&&Math.abs(level-.4)<.006&&settle===1;
  if(idle&&drawn){requestAnimationFrame(viz);return;}
  drawn=idle;
- const hz=Math.round(Hh*.66),amp=Hh*.3*level*settle*breathe*(1+.65*bsm);
+ const hz=Math.round(Hh*.66),amp=Hh*.3*level*settle*breathe;
  /* sky and a still sun */
  const sky=cx.createLinearGradient(0,0,0,Hh);sky.addColorStop(0,css(col.tint,1));sky.addColorStop(.55,css(col.deep,1));sky.addColorStop(1,css(col.tint,1));
  cx.fillStyle=sky;cx.fillRect(0,0,W,Hh);
  const RR=Math.max(W,Hh)*.62,sun=cx.createRadialGradient(W/2,hz,0,W/2,hz,RR);
- sun.addColorStop(0,css(col.mid,.26*level*breathe+.06+.14*bsm));sun.addColorStop(.4,css(col.mid,.07*level+.02));sun.addColorStop(1,css(col.mid,0));
+ sun.addColorStop(0,css(col.mid,.26*level*breathe+.06));sun.addColorStop(.4,css(col.mid,.07*level+.02));sun.addColorStop(1,css(col.mid,0));
  cx.fillStyle=sun;cx.fillRect(0,0,W,Hh);
  /* waves above the horizon */
  cx.globalCompositeOperation='screen';
@@ -339,7 +341,7 @@ function viz(now){
  R.forEach((r,i)=>ribbon(ox,hz+2,amp*.45,r,i,-1,.8));
  ox.globalCompositeOperation='destination-in';ox.fillStyle=stripes;ox.fillRect(0,hz,W,Hh-hz);ox.globalCompositeOperation='source-over';
  cx.drawImage(off,0,0,W,Hh);
- cx.fillStyle=css(col.hi,.18+.08*level+.4*bsm);cx.fillRect(0,hz,W,1+bsm*1.5);
+ cx.fillStyle=css(col.hi,.18+.08*level);cx.fillRect(0,hz,W,1);
  requestAnimationFrame(viz);}
 requestAnimationFrame(viz);
 }
@@ -354,23 +356,27 @@ if(!reduce&&matchMedia('(pointer:fine)').matches){
 /* ===== Now playing: one song, one record, its rhythm drawn large =====
    A full-screen stage. The Spotify player stays visible on top of it (Spotify's terms), everything else steps back. */
 {
-const ov=$('#np'),cv=$('#npviz'),cx=cv.getContext('2d'),pb=$('#npplay'),ns=$('#npsync');
+const ov=$('#np'),foot=$('.npfoot'),cv=$('#npviz'),cx=cv.getContext('2d'),pb=$('#npplay'),tap=$('#nptap');
 let W=0,H=0,dpr=1,ang=0,last=0,hit=0,raf=0,key='',back=null;
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 const col={a:[0,0,0],b:[0,0,0],t:[0,0,0]};
 const flat=[];A.forEach((a,i)=>a.songs.forEach((x,j)=>flat.push([i,j])));
-if(syncBtn.hidden)ns.hidden=true;
 function fit(){dpr=Math.min(devicePixelRatio||1,2);W=ov.clientWidth;H=ov.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);}
-function meta(s,on){$('#npt').textContent=s.t;$('#npa').textContent=A[active].name;$('#npm').textContent=s.bpm+' BPM · '+A[active].mood;
+function meta(s,on){tap.hidden=!(SHARED||!s.bpm);$('#npt').textContent=s.t;$('#npa').textContent=A[active].name;$('#npm').textContent=[bpmT(s),A[active].mood].filter(Boolean).join(' · ');
  const l=pb.querySelector('[data-i]');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];pb.setAttribute('aria-pressed',on);
- const n=ns.querySelector('[data-i]');n.dataset.i=bass.live?'syncon':'sync';n.textContent=T[lang][n.dataset.i];ns.setAttribute('aria-pressed',bass.live);}
+}
 function draw(now){raf=requestAnimationFrame(draw);const dt=Math.min(64,now-(last||now));last=now;
- const s=cur(),on=sp.cur===s&&!sp.paused,k2=s.id+on+lang+bass.live;if(k2!==key){key=k2;meta(s,on);}
+ const s=cur(),on=sp.cur===s&&!sp.paused,k2=s.id+on+lang+s.bpm;if(k2!==key){key=k2;meta(s,on);}
  const kf=1-Math.exp(-dt/400),tg={a:rgb(s.c[1]),b:rgb(s.c[2]),t:rgb(s.tint)};for(const n in col)for(let i=0;i<3;i++)col[n][i]+=(tg[n][i]-col[n][i])*kf;
  const kk=reduce?0:Math.max(bass.disp[0],bass.disp[1]);hit+=(kk-hit)*(1-Math.exp(-dt/(kk>hit?30:260)));
  if(on&&!reduce)ang+=dt/1000*Math.PI*2*(33.3/60);
- const m=Math.min(W,H),X=W/2,Y=H*(W>760?.46:.52),R0=m*(W>760?.15:.17),L=m*(W>760?.2:.17),SN=bass.spec.length,N=SN*2;
+ const m=Math.min(W,H),SN=bass.spec.length,N=SN*2;let X=W/2,Y=H*.46,R0=m*.15,L=m*.2;
+ /* on phones the player sits in the stage under the top bar, so the record fills the space between it and the title */
+ const dk=dock.classList.contains('open')?dock.getBoundingClientRect().bottom:84;
+ if(W<=760&&H>W){const top=dk+14,bot=foot.getBoundingClientRect().top-10,av=Math.max(140,bot-top),rmax=Math.min(av/2,W/2-12);Y=top+av/2;R0=Math.max(30,(rmax-4)/2.2);L=R0;}
+ /* phones on their side: title and controls on the left, the record on the right under the player */
+ else if(H<=500&&W>H){const top=dk+8,av=Math.max(120,H-top-10),rmax=Math.min(av/2,W*.2);X=W*.74;Y=top+av/2;R0=Math.max(26,(rmax-3)/2.2);L=R0;}
  /* room */
  cx.fillStyle=css(col.t,1);cx.fillRect(0,0,W,H);
  const g=cx.createRadialGradient(X,Y,R0*.5,X,Y,Math.max(W,H)*.75);g.addColorStop(0,css(col.a,.2+.25*hit));g.addColorStop(.45,css(col.a,.05+.06*hit));g.addColorStop(1,css(col.a,0));cx.fillStyle=g;cx.fillRect(0,0,W,H);
@@ -391,9 +397,9 @@ function draw(now){raf=requestAnimationFrame(draw);const dt=Math.min(64,now-(las
  cx.fillStyle='#000';cx.beginPath();cx.arc(0,0,R*.035,0,Math.PI*2);cx.fill();cx.restore();}
 /* the player moves up out of the controls' way while the stage is open (compact on phones), and goes back after */
 let was=null;
-function open(){if(nowOpen)return;back=document.activeElement;nowOpen=true;was={c:corner,m:dock.classList.contains('mini')};place('tr');if(innerWidth<=760)dock.classList.add('mini');ov.hidden=false;document.documentElement.classList.add('npon');fit();key='';last=0;
+function open(){if(nowOpen)return;back=document.activeElement;nowOpen=true;was={c:corner,m:dock.classList.contains('mini')};document.documentElement.classList.add('npon');if(innerWidth<=760)dock.classList.remove('mini');place('tr');ov.hidden=false;document.documentElement.classList.add('npon');fit();key='';last=0;
  const s=cur();col.a=rgb(s.c[1]);col.b=rgb(s.c[2]);col.t=rgb(s.tint);raf=requestAnimationFrame(draw);requestAnimationFrame(()=>ov.classList.add('in'));$('#npx').focus({preventScroll:true});}
-function close(){if(!nowOpen)return;nowOpen=false;if(was){place(corner===was.c?was.c:corner);dock.classList.toggle('mini',was.m);}ov.classList.remove('in');cancelAnimationFrame(raf);document.documentElement.classList.remove('npon');
+function close(){if(!nowOpen)return;nowOpen=false;document.documentElement.classList.remove('npon');if(was){dock.classList.toggle('mini',was.m);place(corner===was.c?was.c:corner);setTimeout(()=>{if(!nowOpen)place(corner);},750);}ov.classList.remove('in');cancelAnimationFrame(raf);
  setTimeout(()=>{if(!nowOpen)ov.hidden=true;},reduce?0:450);if(location.hash==='#playing')history.replaceState(null,'',location.pathname+location.search);if(back&&back.focus)back.focus({preventScroll:true});}
 $$('[data-now]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open();}));
 $('#npx').addEventListener('click',close);
@@ -402,7 +408,13 @@ addEventListener('resize',()=>{if(nowOpen)fit();});
 const step=d=>{let i=flat.findIndex(([a,b])=>a===active&&b===st[active]);i=(i+d+flat.length)%flat.length;select(flat[i][0],flat[i][1],true);};
 $('#npprev').addEventListener('click',()=>step(-1));$('#npnext').addEventListener('click',()=>step(1));
 pb.addEventListener('click',()=>{const s=cur();if(sp.ready&&sp.cur===s){if(sp.paused)sp.ctrl.resume();else sp.ctrl.pause();}else playSong(s);});
-ns.addEventListener('click',()=>syncBtn.click());
+/* tap along: the median gap between taps gives the tempo, the last tap marks where a beat falls */
+let taps=[];
+tap.addEventListener('click',()=>{const s=cur(),t=clipTime();if(t==null){playSong(s);return;}const w=performance.now();
+ if(taps.length&&w-taps[taps.length-1].w>2000)taps=[];taps.push({w,t});if(taps.length>12)taps.shift();
+ tap.classList.remove('hit');void tap.offsetWidth;tap.classList.add('hit');
+ if(taps.length>=4){const g=taps.slice(1).map((x,k)=>x.w-taps[k].w).sort((a,b)=>a-b);let bpm=60000/g[g.length>>1];while(bpm<60)bpm*=2;while(bpm>200)bpm/=2;
+  s.bpm=Math.round(bpm);const beat=60/s.bpm;s.off=Math.round(((t%beat)+beat)%beat*100)/100;key='';}});
 if(location.hash==='#playing')open();
 }
-}
+})();

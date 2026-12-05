@@ -8,6 +8,16 @@
 <title>Afterglow</title>
 <meta name="description" content="Afterglow: the songs I keep playing. Each song changes the room's colour, typeface and tempo.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afterglow">
+<meta property="og:title" content="Afterglow: the songs I keep playing">
+<meta property="og:description" content="A music page where every song takes over the room: its colour, typeface and tempo. Make your own and share it with one link.">
+<meta property="og:url" content="https://ahmetr42.github.io/afterglow/">
+<meta property="og:image" content="https://ahmetr42.github.io/afterglow/docs/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Afterglow page: a large glowing title above artist cards in the colour of the song">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -19,14 +29,14 @@
   <div class="lt">
     <div class="lmark"><span class="lw"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="sky1"><rect width="32" height="22.4"/></clipPath><linearGradient id="glint" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="halo1"><stop offset=".76" class="h0"/><stop offset=".86" class="h1"/><stop offset="1" class="h2"/></radialGradient></defs><g clip-path="url(#sky1)"><circle class="halo" cx="16" cy="17" r="15.6" fill="url(#halo1)"/><g class="rise"><circle class="disc" cx="16" cy="17" r="12.5"/><circle class="groove" cx="16" cy="17" r="11"/><circle class="groove" cx="16" cy="17" r="9.4"/><circle class="groove" cx="16" cy="17" r="7.8"/><circle class="glint" cx="16" cy="17" r="12.5"/><circle class="label" cx="16" cy="17" r="5"/><circle class="hole" cx="16" cy="17" r="1"/></g></g><rect class="hz" x="1" y="22.6" width="30" height="1.4" rx=".7"/><rect class="rf rf1" x="8" y="25.4" width="16" height="1.3" rx=".65"/><rect class="rf rf2" x="11" y="27.8" width="10" height="1.2" rx=".6"/><rect class="rf rf3" x="13.5" y="30" width="5" height="1.1" rx=".55"/></svg></span></div><h3><span class="lw">Afterglow</span></h3>
     <p><span class="lw">&copy; Songs on repeat 2026</span></p>
-    <span class="corner l"><span class="lw">v1.0</span></span>
+    <span class="corner l"><span class="lw" data-ver>v1.1</span></span>
     <span class="corner r"><span class="lw" data-i="loading">Loading…</span></span>
   </div>
 </div>
 
 <header class="px" id="hdr">
   <a class="logo" href="#top" aria-label="Afterglow, back to top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="sky2"><rect width="32" height="22.4"/></clipPath><linearGradient id="glint2" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="halo2"><stop offset=".76" class="h0"/><stop offset=".86" class="h1"/><stop offset="1" class="h2"/></radialGradient></defs><g clip-path="url(#sky2)"><circle class="halo" cx="16" cy="17" r="15.6" fill="url(#halo2)"/><g class="rise"><circle class="disc" cx="16" cy="17" r="12.5"/><circle class="groove" cx="16" cy="17" r="11"/><circle class="groove" cx="16" cy="17" r="9.4"/><circle class="groove" cx="16" cy="17" r="7.8"/><circle class="glint" cx="16" cy="17" r="12.5"/><circle class="label" cx="16" cy="17" r="5"/><circle class="hole" cx="16" cy="17" r="1"/></g></g><rect class="hz" x="1" y="22.6" width="30" height="1.4" rx=".7"/><rect class="rf rf1" x="8" y="25.4" width="16" height="1.3" rx=".65"/><rect class="rf rf2" x="11" y="27.8" width="10" height="1.2" rx=".6"/><rect class="rf rf3" x="13.5" y="30" width="5" height="1.1" rx=".55"/></svg><span>Afterglow</span></a>
-  <nav><a href="#artists" data-i="nav1">Artists</a><a href="#wall" data-i="nav2">Songs</a><a href="#tempo" data-i="nav3">Tempo</a><a href="#notes" data-i="nav4">Credits</a><a href="#playing" data-now data-i="nav5">Now playing</a></nav>
+  <nav><a href="#artists" data-i="nav1">Artists</a><a href="#wall" data-i="nav2">Songs</a><a href="#tempo" data-i="nav3">Tempo</a><a href="#notes" data-i="nav4">Credits</a><a href="#playing" data-now data-i="nav5">Now playing</a><a href="#make" data-i="nav6">Make your own</a></nav>
   <div class="hright">
     <a class="npbtn" href="#playing" data-now aria-label="Now playing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg></a><button class="sound" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl" data-i="play">Play</span></button>
     <div class="toggle" id="toggle" data-lang="en" role="group" aria-label="Language"><i></i><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="nl">NL</button></div>
@@ -36,11 +46,12 @@
 <main id="top">
   <section class="hero-sec px">
     <div id="hero">
+      <div class="madeby" id="madeby" hidden><span class="mbdot" aria-hidden="true"></span><span class="mbt"><b id="mbname"></b> <span id="mbbio"></span></span><a class="mbmatch" id="mbmatch" href="#make" hidden></a></div>
       <h1 class="name split" aria-label="Afterglow">Afterglow</h1>
       <div class="hgrid">
         <div class="intro">
           <div class="arrow"><svg id="arrow" viewBox="6 6 12 12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></div>
-          <p class="who split" id="who" data-i="who">The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.</p>
+          <p class="who split" id="who" data-i="who">The artists I keep coming back to, on repeat. Hover over a column to feel it, tap or click to hear the best part.</p>
           <div class="btnwrap"><button class="btn" id="cta"><span data-i="cta">Start listening</span> <span aria-hidden="true">↘</span></button></div>
           <div class="onrot" id="onrot"><b>04</b><span data-i="onrot">artists on rotation</span></div>
         </div>
@@ -58,7 +69,7 @@
       <h2 class="h1" id="what" data-i="what">Artists</h2>
       <span class="count"><b>04</b><span data-i="lab">artists · 13 songs</span></span>
     </div>
-    <p class="reveal" id="reveal" data-i="subp">Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.</p>
+    <p class="reveal" id="reveal" data-i="subp">Four artists, a few songs each. Every song starts at its best part and gives the whole site its colour, typeface and tempo. Open Now playing to see the beat up close.</p>
   </section>
   <section class="gallery" id="gallery">
     <div class="gtrack" id="gtrack"></div>
@@ -72,7 +83,7 @@
   </section>
 
   <section class="tempo px" id="tempo">
-    <div class="thead"><h2 data-i="tempoh">Tempo map</h2><p data-i="tempop">Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.</p></div>
+    <div class="thead"><h2 data-i="tempoh">Tempo map</h2><p data-i="tempop">Every song placed by its speed. The song that is playing moves with its beat. Click a dot to play it.</p></div>
     <div class="map" id="map"><div class="grid" id="grid"></div></div>
     <div class="now"><span data-i="now">Selected</span><b id="nowt"></b></div>
   </section>
@@ -83,9 +94,17 @@
     <p class="fine" data-i="fine">Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.</p>
   </section>
 
+  <section class="make px" id="make">
+    <div class="mkhead"><p class="kick"><span data-i="mkk">Your turn</span> <span class="beta" data-i="beta">Beta</span></p><h2 data-i="mkh">Make your own Afterglow</h2>
+    <p class="mkp" data-i="mkp">Add the artists and songs you can't stop playing, give each one a colour and a typeface, and share your page with one link. No account, and nothing is stored on a server.</p>
+    <div class="mkbtns"><button class="btn" data-studio><span data-i="mkb">Open the studio</span> <span aria-hidden="true">↗</span></button><a class="mkorig" id="mkorig" href="./" data-i="mborig" hidden>See the original</a></div>
+    <p class="mknote" data-i="betanote">The studio is still being built. Things may change.</p></div>
+    <div class="match" id="match" hidden></div>
+  </section>
+
   <section class="outro px" id="about">
     <p class="big" id="big">Afterglow</p>
-    <div class="ofoot"><span data-i="foot">The songs I keep playing, by Ahmet.</span><span data-i="privacy">No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.</span><span>&copy; 2026</span></div>
+    <div class="ofoot"><span data-i="foot">The songs I keep playing, by Ahmet.</span><span data-i="privacy">No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.</span><span>&copy; 2026 · <span data-ver>v1.1</span> · <a href="privacy.html" data-i="privlink">Privacy</a></span></div>
   </section>
 </main>
 
@@ -98,15 +117,18 @@
    <button class="npc" id="npprev" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <button class="npplay" id="npplay" aria-pressed="false"><span data-i="play">Play</span></button>
    <button class="npc" id="npnext" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-   <button class="dsync npsync" id="npsync" aria-pressed="false"><span class="sdot" aria-hidden="true"></span><span data-i="sync">Feel the bass</span></button>
+   <button class="nptap" id="nptap" hidden><span class="sdot" aria-hidden="true"></span><span data-i="tap">Tap the beat</span></button>
   </div>
  </div>
 </section>
-<div class="dock" id="dock" aria-label="Spotify player"><div class="dtop" id="dockgrip" title="Drag to move"><span class="grip" aria-hidden="true"></span><span class="dlive" aria-hidden="true"><i></i><i></i><i></i></span><span class="dmeta"><b id="dockt"></b><span id="docka"></span></span><button class="dx" id="dockmin" aria-label="Make the player smaller" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="vbar" d="M6 2.5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button class="dx" id="dockx" aria-label="Close player">×</button></div><div id="spot"></div><a class="dfb" id="dockfb" href="https://open.spotify.com" target="_blank" rel="noopener" data-i="fallback">The player could not load here. Open the song on Spotify</a><button class="dsync" id="docksync" aria-pressed="false"><span class="sdot" aria-hidden="true"></span><span data-i="sync">Feel the bass</span></button><p class="dsyncmsg" id="syncmsg" aria-live="polite"></p><p class="dlogin"><a href="https://accounts.spotify.com/login" target="_blank" rel="noopener" data-i="login">Hearing 30-second previews? Sign in at spotify.com in this browser for full songs.</a> <span data-i="loginsafe">You sign in on Spotify's own site. Afterglow never sees your account.</span></p><p class="dnote" data-i="dnote">Plays through Spotify’s player, which may set its own cookies.</p></div>
+<div class="dock" id="dock" aria-label="Spotify player"><div class="dtop" id="dockgrip" title="Drag to move"><span class="grip" aria-hidden="true"></span><span class="dlive" aria-hidden="true"><i></i><i></i><i></i></span><span class="dmeta"><b id="dockt"></b><span id="docka"></span></span><button class="dx" id="dockmin" aria-label="Make the player smaller" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="vbar" d="M6 2.5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button class="dx" id="dockx" aria-label="Close player">×</button></div><div id="spot"></div><a class="dfb" id="dockfb" href="https://open.spotify.com" target="_blank" rel="noopener" data-i="fallback">The player could not load here. Open the song on Spotify</a><p class="dlogin"><a href="https://accounts.spotify.com/login" target="_blank" rel="noopener" data-i="login">Hearing 30-second previews? Sign in at spotify.com in this browser for full songs.</a> <span data-i="loginsafe">You sign in on Spotify's own site. Afterglow never sees your account.</span></p><p class="dnote" data-i="dnote">Plays through Spotify’s player, which may set its own cookies.</p></div>
 <button class="replay" id="replay" data-i="replay">Replay intro</button>
+<section class="studio" id="studio" aria-label="Studio" hidden></section>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/songs.js"></script>
+<script src="assets/portfolio.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/studio.js"></script>
 </body>
 </html>

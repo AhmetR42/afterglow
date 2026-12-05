@@ -1,24 +1,20 @@
-MIT License
+Copyright (c) 2026 Ahmet. All rights reserved.
 
-Copyright (c) 2026 Ahmet
+This repository and everything in it, including the code, the design, the
+name "Afterglow", the logo and the written texts, is the work of Ahmet and is
+protected by copyright.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may view the code here and on the live site, and GitHub's own features
+(such as viewing and forking on GitHub) apply as described in GitHub's Terms
+of Service. No other permission is given: you may not copy, modify, publish,
+distribute or reuse any part of this work, in whole or in part, without
+written permission from the author.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-This licence covers the code in this repository written for Afterglow.
-Third-party files keep their own licences (see README: Credits).
+Not covered by this notice, because they belong to others and keep their own
+licences:
+- GSAP in assets/vendor/ (GreenSock standard licence)
+- qrcode-generator in assets/vendor/qrcode.js (MIT licence, Kazuhiko Arase)
+- the fonts in assets/fonts/ (SIL Open Font License 1.1, and Apache License 2.0
+  for Special Elite; see assets/fonts/LICENSES.txt)
+- song titles, artwork and audio, which belong to their artists and labels
+  and are played only through Spotify's official player
