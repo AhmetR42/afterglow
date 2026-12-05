@@ -8,6 +8,9 @@
 :root{color-scheme:dark;--canvas:#000;--raised:#0e0e0e;--panel:#1d1d1f;--line:#333336;--outline:#6e6e73;--ink:#f5f5f7;--muted:#86868b;--link:#2997ff;--capsule:rgba(66,66,69,.72);--paper:#141416;--paperink:#f5f5f7;--glide:cubic-bezier(.19,1,.22,1);--expo:cubic-bezier(.76,0,.24,1);--song:#b48cff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+/* every visit starts at the top, and the page holds still until the intro has finished */
+html{scrollbar-gutter:stable}
+html.locked,html.locked body{overflow:hidden;overscroll-behavior:none;touch-action:none}
 #viz{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 body{background:var(--canvas);color:var(--ink);font:17px/1.47 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color 1.2s var(--glide)}
 a{color:var(--ink);text-decoration:none}
@@ -168,7 +171,7 @@ nav a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.ly .u{animation:none!important}.ly{transform:none!important}.fx-type::after{animation:none}}
 
 /* panel that slides over the hero */
-.panel{position:relative;z-index:2;background:rgba(14,14,14,.74);border-radius:28px 28px 0 0;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(56px,8vw,120px)}
+.panel{position:relative;z-index:2;background:rgba(14,14,14,.88);border-radius:28px 28px 0 0;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(56px,8vw,120px)}
 .ahead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
 .h1{grid-column:1 / span 7;margin:0;font-size:clamp(56px,9vw,136px);line-height:.95;font-weight:600;letter-spacing:-.04em}
 .h1 .w{display:inline-block;will-change:transform}

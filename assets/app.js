@@ -1,5 +1,7 @@
 "use strict";
 {
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+const lock=on=>document.documentElement.classList.toggle('locked',on);lock(true);setTimeout(()=>lock(false),9000);/* safety net */
 const A=window.AFTERGLOW_SONGS;
 const T={
  en:{nav5:'Now playing',nowk:'Now playing',nowclose:'Close Now playing',prev:'Previous song',next:'Next song',privacy:'No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.',dnote:'Plays through Spotify’s player, which may set its own cookies.',sync:'Feel the bass',syncon:'Feeling the bass',syncnone:'No sound was shared. Try again and tick “Also share tab audio”.',synchelp:'Your browser will ask to share this tab: tick “Also share tab audio”. The sound is analysed on your device only, never recorded or sent.',loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.',cta:'Start listening',onrot:'artists on rotation',what:'Artists',lab:'artists · 13 songs',subp:'Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify",login:"Hearing 30-second previews? Sign in at spotify.com in this browser for full songs.",loginsafe:"You sign in on Spotify's own site. Afterglow never sees your account."},
@@ -232,22 +234,23 @@ const loader=$('#loader');
 function paths(){const w=innerWidth,h=innerHeight,m=w<600?.15:w<900?.2:.3,ch=h+h*m;
  return{from:`M0 0 L${w} 0 L${w} ${h} Q${w/2} ${ch} 0 ${h} L0 0`,to:`M0 0 L${w} 0 L${w} ${h} Q${w/2} ${h} 0 ${h} L0 0`};}
 
-if(!window.gsap||reduce){loader.style.display='none';}
+if(!window.gsap||reduce){loader.style.display='none';lock(false);}
 else{
  gsap.registerPlugin(ScrollTrigger);
  function hideHero(){gsap.set('#hdr',{yPercent:-100});gsap.set('.name .ch',{yPercent:190});gsap.set('#who .ch',{yPercent:120});gsap.set('#arrow',{xPercent:-100});gsap.set('.btnwrap .btn',{yPercent:-100});gsap.set('#onrot',{opacity:0,y:20});gsap.set('#ov',{yPercent:0,display:'block'});gsap.set('#stage',{scale:.9});}
  function heroIn(){const e='power4.inOut';
   gsap.to('#hdr',{yPercent:0,duration:1.5,ease:e});gsap.to('.name .ch',{yPercent:0,delay:.2,duration:1.5,ease:e,stagger:.01});
   gsap.to('#ov',{yPercent:100,delay:.2,duration:1.5,ease:e,onComplete:()=>gsap.set('#ov',{display:'none'})});gsap.to('#stage',{scale:1,delay:.4,duration:1.5,ease:e});
-  gsap.to(['#arrow','.btnwrap .btn'],{xPercent:0,yPercent:0,delay:.4,duration:1.5,ease:e});gsap.to('#onrot',{opacity:1,y:0,delay:.6,duration:1.5,ease:e});gsap.to('#who .ch',{yPercent:0,delay:.4,duration:1.5,ease:e,stagger:.005});}
- function intro(){scrollTo(0,0);hideHero();const p=paths(),lp=$('#lpath');lp.setAttribute('d',p.from);
+  gsap.to(['#arrow','.btnwrap .btn'],{xPercent:0,yPercent:0,delay:.4,duration:1.5,ease:e});gsap.to('#onrot',{opacity:1,y:0,delay:.6,duration:1.5,ease:e});gsap.to('#who .ch',{yPercent:0,delay:.4,duration:1.5,ease:e,stagger:.005});gsap.delayedCall(1.7,()=>lock(false));}
+ function intro(){lock(true);/* ScrollTrigger keeps its own scroll memory and resets scrollRestoration, so clear both */ScrollTrigger.clearScrollMemory('manual');scrollTo(0,0);hideHero();const p=paths(),lp=$('#lpath');lp.setAttribute('d',p.from);
   $('#lsvg').setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight*1.3}`);gsap.set(loader,{display:'block',yPercent:0});gsap.set('#loader .lw',{yPercent:100,opacity:1});
   gsap.fromTo('#loader .lt',{opacity:0},{opacity:1,duration:1,ease:'circ.inOut'});
   gsap.to('#loader .lw',{yPercent:0,duration:1,ease:'power2.inOut',delay:.5,stagger:.1,onComplete:()=>gsap.to('#loader .lw',{delay:1.2,opacity:0,duration:1,ease:'power2.inOut'})});
   const tl=gsap.timeline();tl.to(loader,{delay:3,yPercent:-100,duration:1,ease:'power2.inOut',onStart:()=>setTimeout(heroIn,120)});
   tl.to(lp,{duration:1,attr:{d:p.to},ease:'power2.inOut',onComplete:()=>gsap.set(loader,{display:'none'})},'<20%');}
- intro();$('#replay').addEventListener('click',intro);
- gsap.to('#hero',{scrollTrigger:{trigger:'#hero',start:'top top',scrub:1},opacity:.5,scale:.9});
+ intro();$('#replay').addEventListener('click',intro);addEventListener('pageshow',e=>{if(e.persisted){scrollTo(0,0);intro();}});
+ /* the hero steps back and fades out completely as the Artists panel slides over it, so the two never mix */
+ gsap.to('#hero',{scrollTrigger:{trigger:'#artists',start:'top bottom',end:'top 25%',scrub:.6},opacity:0,scale:.9,ease:'power1.in'});
  gsap.from('#what .w',{scrollTrigger:{trigger:'#what',start:'top 85%',toggleActions:'play none none reverse'},y:60,opacity:0,rotate:2,duration:1.25,ease:'expo.out',stagger:.08});
  gsap.from('.count',{scrollTrigger:{trigger:'#what',start:'top 85%',toggleActions:'play none none reverse'},y:20,opacity:0,duration:1.25,ease:'expo.out',delay:.2});
  let revealST;
