@@ -197,7 +197,8 @@ function frame(now){
  A.forEach((a,i)=>{const s=a.songs[st[i]],c=cols[i],g=cards[i];const beat=60000/s.bpm,el=Math.max(0,now-t0[i]);
   const live=sp.cur===s&&at!=null;
   const ph=live?((at*s.bpm/60)%1+1)%1:(el%beat)/beat;
-  const p=reduce?0:Math.exp(-ph*5)*(live?1:(i==active?.55:.25));
+  /* the light pulses only while this song is actually playing; at rest everything holds still */
+  const p=reduce||!live?0:Math.exp(-ph*5);
   const tt=live?((at%s.dur)+s.dur)%s.dur:(el/1000)%s.dur;
   if(i==active)document.documentElement.style.setProperty('--lp',p.toFixed(3));
   c.style.setProperty('--p',p);if(!reduce)c.style.setProperty('--r',(Math.sin(el/2600)*8).toFixed(2)+'deg');/* a slow sway, not a full spin: narrow columns can't hide a spinning layer's corners */
