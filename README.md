@@ -19,6 +19,10 @@
 - **Background:** slow waves of light over a horizon, drawn on a canvas in the colours of the current song, with a striped reflection like the logo. They only move while a song plays, settle and stop when it ends (the canvas stops redrawing) and glide into the next song's colours. Spotify gives web pages no access to its audio, so the background breathes with the music instead of pretending to be a beat meter.
 - **Bass meter:** the meters follow the low end. With the visitor's OK ("Feel the bass", Chrome/Edge desktop), the tab's own sound is captured with `getDisplayMedia` and five bands between 35 and 250 Hz are read with the Web Audio `AnalyserNode`, on the device only, and every bass hit swells the background waves, lights the horizon and pushes the title's echoes out. Without it, a drum pattern (kick, bass, snare, hi-hat) on the song's tempo, locked to the player position, stands in.
 - **Title:** an afterimage. Three echoes of each letter trail below in the song colour and breathe gently once a bar while a song plays; a slow colour wave drifts through, and letters near the pointer lift a little.
+- **Previews:** when Spotify plays 30-second previews (visitor not signed in), the player shows a line linking to Spotify's own sign-in page. Sign-in happens on spotify.com; the site never sees the account. Browsers that block third-party cookies may still get previews.
+- **Now playing:** a full-screen stage for the current song (menu link, the record button in the header, or `#playing`): a spinning record in the song colour inside a 80-bar rhythm ring (real log-spaced bands from 30 Hz to 6 kHz with "Feel the bass", otherwise drawn from the drum pattern), a light ring that answers each bass hit, and previous / play / next controls. The Spotify player stays visible on top.
+- **Language switch:** the EN/NL pill takes the song colour and leans toward the other language on hover.
+- **Tempo map:** the rings stay still; only the selected song's ring moves with its bass while it plays.
 - **Player:** floats over the page, can be dragged to any corner or made compact, and a thin light slowly circles its edge while a song plays.
 
 ## Tech

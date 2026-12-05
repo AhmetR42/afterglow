@@ -60,9 +60,14 @@ nav a:hover{color:var(--ink)}
 .sound .bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
 .sound .bars i{width:2px;height:3px;background:currentColor;transition:height .1s}
 .toggle{position:relative;display:inline-flex;background:var(--panel);border-radius:9999px;padding:4px}
-.toggle i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--link);border-radius:9999px;transition:transform .8s var(--glide)}
+/* language switch: the pill takes the song colour; hovering the other language makes the pill lean toward it */
+.toggle i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--song);border-radius:9999px;box-shadow:0 0 14px -4px var(--song);transition:transform .8s var(--glide),background-color 1.2s,box-shadow 1.2s}
 .toggle[data-lang=nl] i{transform:translateX(100%)}
-.toggle button{position:relative;font:600 12px/1 Inter,sans-serif;color:var(--ink);background:none;border:0;width:44px;height:30px;border-radius:9999px;cursor:pointer}
+.toggle[data-lang=en]:has(button[data-l=nl]:hover) i{transform:translateX(12%) scaleX(1.08)}
+.toggle[data-lang=nl]:has(button[data-l=en]:hover) i{transform:translateX(88%) scaleX(1.08)}
+.toggle button{position:relative;font:600 12px/1 Inter,sans-serif;color:var(--muted);background:none;border:0;width:44px;height:30px;border-radius:9999px;cursor:pointer;transition:color .4s}
+.toggle button:hover{color:var(--song)}
+.toggle button[aria-pressed=true]{color:var(--songink,#0b0910)}
 :is(.toggle button,.btn,.col,.chip,.sound,.gchip,.dot,.trk,.phr):focus-visible{outline:2px solid var(--link);outline-offset:2px}
 @media(max-width:760px){nav{display:none}.sound span.lbl{display:none}}
 /* hero */
@@ -228,14 +233,16 @@ nav a:hover{color:var(--ink)}
 .grid i span{position:absolute;bottom:-26px;left:-14px;font:400 11px/1 "Space Mono",monospace;color:var(--outline)}
 .dot{position:absolute;top:50%;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:10px}
 .dot .o{position:relative;width:14px;height:14px;border-radius:9999px;background:var(--c);flex:none}
-.dot .o::before{content:"";position:absolute;inset:-6px;border-radius:9999px;border:1px solid var(--c);animation:ring var(--d) ease-out infinite;opacity:0}
-@keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+/* rings stay still; only the selected song's ring moves, with its bass, while it plays */
+.dot .o::before{content:"";position:absolute;inset:-6px;border-radius:9999px;border:1px solid var(--c);opacity:.22;transition:transform .5s var(--glide),opacity .5s}
+.dot:hover .o::before{transform:scale(1.35);opacity:.5}
+.dot.on .o::before{transform:scale(calc(1.15 + var(--kick,0)*.55));opacity:calc(.45 + var(--kick,0)*.45);transition:none}
 .dot .t{position:absolute;left:22px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink);white-space:nowrap;background:rgba(14,14,14,.8);padding:6px 10px;border-radius:9999px;opacity:.75;transition:opacity .4s,background-color .4s,color .4s}
 .dot.alt .t{top:auto;bottom:14px;transform:none;left:auto;right:-6px}
 .dot.alt2 .t{top:14px;transform:none;left:4px}
 .dot:hover .t,.dot.on .t{opacity:1;background:var(--ink);color:#000}
 .dot.on .o{box-shadow:0 0 0 4px rgba(245,245,247,.15),0 0 24px var(--c)}
-@media(prefers-reduced-motion:reduce){.dot .o::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.dot.on .o::before{transform:scale(1.15)}}
 @media(max-width:700px){.map{padding-left:20px;padding-top:56px}.grid{left:20px}.lane .ln{left:0;top:-18px;transform:none;width:auto}.lane .ln b{display:inline;margin-right:6px}.dot .t{display:none}.dot.on .t{display:block}}
 .now{margin-top:24px;display:flex;gap:14px;align-items:center;font-size:14px;color:var(--muted)}
 .now b{color:var(--ink);font-weight:500}
@@ -310,6 +317,11 @@ nav a:hover{color:var(--ink)}
 .dfb{display:none;margin-top:8px;font-size:13px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .dock.failed .dfb{display:block}.dock.failed #spot{display:none}
 .dnote{margin:8px 4px 0;font-size:11px;color:var(--muted)}
+/* only shown when Spotify plays previews (not signed in) */
+.dlogin{display:none;margin:8px 4px 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.dock.preview .dlogin{display:block}
+.dlogin a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--song);text-underline-offset:3px}
+.dock.mini .dlogin{display:none}
 .dsync{display:inline-flex;align-items:center;gap:8px;margin:10px 4px 0;border:0;background:var(--capsule);color:var(--ink);font:500 12px/1 Inter,sans-serif;padding:8px 12px;border-radius:9999px;cursor:pointer}
 .dsync[hidden]{display:none}
 /* when a song starts, the button glows twice so people notice it */
@@ -321,3 +333,30 @@ nav a:hover{color:var(--ink)}
 .dock.mini .dsync,.dock.mini .dsyncmsg{display:none}
 @media(max-width:600px){.replay{display:none}}
 .replay{position:fixed;right:max(4vw,16px);bottom:20px;z-index:55;font:500 13px/1 Inter,sans-serif;color:var(--ink);background:var(--capsule);border:0;border-radius:9999px;padding:12px 16px;cursor:pointer;backdrop-filter:blur(20px)}
+
+/* ===== Now playing stage: full screen, the record and its rhythm ring; the Spotify player (z 56) stays above it ===== */
+.npbtn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:9999px;background:var(--panel);color:var(--ink);transition:background-color .3s,color .3s}
+.npbtn svg{width:20px;height:20px}
+.npbtn:hover{background:var(--ink);color:#000}
+html.npon,html.npon body{overflow:hidden}
+.np[hidden]{display:none}
+.np{position:fixed;inset:0;z-index:55;opacity:0;transform:scale(1.03);transition:opacity .45s var(--glide),transform .6s var(--glide)}
+.np.in{opacity:1;transform:none}
+.np canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nptop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,16px)}
+.npk{font-size:14px;color:var(--muted)}
+.npx{width:38px;height:38px;font-size:20px}
+.npfoot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;padding:0 max(4vw,16px) 32px}
+.npmeta{min-width:0}
+.npa{margin:0;font-size:15px;color:var(--muted)}
+.npt{margin:4px 0 0;font-weight:600;font-size:clamp(34px,5.4vw,76px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.npm{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.npctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.npc{display:grid;place-items:center;width:46px;height:46px;border-radius:9999px;border:0;background:var(--capsule);color:var(--ink);cursor:pointer}
+.npc svg{width:20px;height:20px}
+.npplay{height:46px;min-width:104px;padding:0 22px;border-radius:9999px;border:0;background:var(--ink);color:#000;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.npsync{margin:0;height:46px;padding:0 16px;font-size:13px}
+.npc:hover,.npsync:hover{background:var(--panel)}
+@media(max-width:760px){.npfoot{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}.npctl{width:100%}.npsync{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.np{transition:opacity .2s;transform:none}}
+html.npon .replay{display:none}
