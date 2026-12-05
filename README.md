@@ -16,8 +16,8 @@
 - **Sections:** an intro loader, a hero stage of artist columns, a pinned sideways gallery, a scrolling song wall, a tempo map (every song placed by BPM, each dot pulsing at its own speed), liner notes and an outro that fills with colour.
 - **EN / NL** language toggle.
 - **Logo:** a vinyl record setting on the horizon like a sun, its afterglow reflected below. The label takes the colour of the song that is playing, the reflection pulses on the beat and a light glint circles the grooves.
-- **Background:** a full-page horizon spectrum drawn on a canvas, in the colours of the current song, with a striped reflection like the logo. Switching songs fades the colours over and sends a ring of light out from the horizon. Spotify does not give web pages access to its audio, so the bars follow the song's tempo and the player position (kick, snare and hi-hat pattern) instead of a real FFT.
-- **Player:** floats over the page, can be dragged to any corner or made compact, and a soft light slowly circles its edge while a song plays.
+- **Background:** slow waves of light over a horizon, drawn on a canvas in the colours of the current song, with a striped reflection like the logo. They swell while a song plays and glide into the next song's colours. Spotify gives web pages no access to its audio, so the background breathes with the music instead of pretending to be a beat meter.
+- **Player:** floats over the page, can be dragged to any corner or made compact, and a thin light slowly circles its edge while a song plays.
 
 ## Tech
 

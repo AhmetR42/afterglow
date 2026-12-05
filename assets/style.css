@@ -87,7 +87,7 @@ nav a:hover{color:var(--ink)}
 .col.on{flex:4.2}
 .col::after{content:"";position:absolute;inset:0;background:#000;opacity:.35;transition:opacity 1.2s var(--expo);pointer-events:none}
 .col.on::after,.col:hover::after{opacity:0}
-.light{position:absolute;inset:-80%;background:var(--bgimg);transform:scale(calc(1 + var(--p,0)*.08)) rotate(var(--r,0deg));transition:background 1.2s}
+.light{position:absolute;inset:-80%;background:var(--bgimg);transform:scale(calc(1 + var(--p,0)*.02)) rotate(var(--r,0deg));transition:background 1.2s}
 .lwrap{position:absolute;inset:0;transform:scale(1.15);transition:transform 1.6s var(--glide);filter:blur(var(--blur,0px))}
 .col.on .lwrap{transform:scale(1)}
 .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
@@ -171,7 +171,7 @@ nav a:hover{color:var(--ink)}
 .gtrack{display:flex;gap:24px;width:max-content;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .gcard{position:relative;isolation:isolate;transform:translateZ(0);flex:none;width:min(80vw,1080px);height:min(68svh,620px);border-radius:28px;overflow:hidden;background:var(--deep,#000);transition:background-color 1.2s}
 .glight{position:absolute;inset:-20%}
-.gmove{position:absolute;inset:-80%;background:var(--bgimg);transform:scale(calc(1 + var(--p,0)*.07)) rotate(var(--r,0deg)) translate(var(--dx,0px),var(--dy,0px));will-change:transform;transition:background 1.2s}
+.gmove{position:absolute;inset:-80%;background:var(--bgimg);transform:scale(calc(1 + var(--p,0)*.02)) rotate(var(--r,0deg)) translate(var(--dx,0px),var(--dy,0px));will-change:transform;transition:background 1.2s}
 .gscrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),transparent 70%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
 .gtop{position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:rgba(245,245,247,.8)}
 .tag{background:var(--capsule);border-radius:9999px;padding:8px 14px;color:var(--ink)}
@@ -266,17 +266,17 @@ nav a:hover{color:var(--ink)}
 .dock{position:fixed;left:0;top:0;z-index:56;width:min(360px,calc(100vw - 32px));background:rgba(22,22,24,.82);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-radius:22px;padding:10px;
  transform:translate3d(var(--x,16px),calc(var(--y,0px) + 120%),0) scale(.92);opacity:0;filter:blur(8px);pointer-events:none;
  transition:transform .9s var(--glide),opacity .5s,filter .7s var(--glide),width .7s var(--glide),padding .7s var(--glide);
- box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 50px -12px rgba(0,0,0,.7),0 0 18px -8px var(--song)}
+ box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 50px -12px rgba(0,0,0,.7),0 0 12px -8px var(--song)}
 .dock.open{transform:translate3d(var(--x,16px),var(--y,0px),0);opacity:1;filter:none;pointer-events:auto}
 .dock.drag{transition:width .7s var(--glide),padding .7s var(--glide);cursor:grabbing}
 .dock.drag #spot{pointer-events:none}
 /* while it plays, a soft light slowly circles the edge in the song colour: a crisp line (::before) and its blurred glow outside (::after) */
 .dock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 62%,var(--song) 80%,transparent 96%);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .8s;pointer-events:none}
-.dock::after{content:"";position:absolute;inset:-16px;padding:16px;border-radius:38px;background:conic-gradient(from var(--ang,0deg),transparent 0 50%,var(--song) 75%,transparent 100%);filter:blur(12px);
+.dock::after{content:"";position:absolute;inset:-5px;padding:5px;border-radius:27px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,var(--song) 80%,transparent 96%);filter:blur(4px);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity 1.6s;pointer-events:none}
-.dock.live::before{opacity:1;animation:orbit 9s linear infinite}
-.dock.live::after{opacity:.7;animation:orbit 9s linear infinite}
+.dock.live::before{opacity:.75;animation:orbit 9s linear infinite}
+.dock.live::after{opacity:.35;animation:orbit 9s linear infinite}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes orbit{to{--ang:360deg}}
 .dock.mini{width:min(300px,calc(100vw - 32px));padding:8px}
@@ -297,7 +297,9 @@ nav a:hover{color:var(--ink)}
 .dlive i{width:3px;height:3px;background:var(--song);border-radius:2px;transition:background-color 1.2s}
 .dock.live .dlive i{animation:eq .9s ease-in-out infinite}.dock.live .dlive i:nth-child(2){animation-delay:.2s}.dock.live .dlive i:nth-child(3){animation-delay:.45s}
 .dx{flex:none;border:0;background:var(--capsule);color:var(--ink);width:28px;height:28px;border-radius:9999px;cursor:pointer;font-size:16px;line-height:1}
-#spot{border-radius:12px;overflow:hidden;min-height:80px;background:#000}
+#spot{border-radius:12px;overflow:hidden;min-height:80px;background:transparent}
+/* the embed is a light-scheme page: matching it keeps Chrome from painting a white backdrop around its rounded card */
+#spot iframe,.dock iframe{color-scheme:light;display:block;border:0;border-radius:12px}
 #spot iframe{display:block;border:0}
 .dfb{display:none;margin-top:8px;font-size:13px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .dock.failed .dfb{display:block}.dock.failed #spot{display:none}

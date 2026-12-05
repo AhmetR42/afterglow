@@ -220,12 +220,13 @@ else{
  /* outro: the outlined name fills with the song colour as you reach the end */
  gsap.fromTo('#big',{'--fill':'0%'},{'--fill':'100%',ease:'none',scrollTrigger:{trigger:'#about',start:'top 90%',end:'bottom bottom',scrub:true}});
 }
-/* ===== background: a horizon spectrum in the colours of the current song =====
-   Spotify does not hand its audio to web pages, so the bars are driven by the song's tempo and
-   the player's position (kick on the beat, snare on the off-beat, hats on the eighths), not by an FFT. */
+/* ===== background: slow light waves over a horizon, in the colours of the current song =====
+   Spotify does not hand its audio to web pages, so nothing here pretends to be a beat meter.
+   The waves breathe: they swell while a song plays, drift a little faster for faster songs and
+   glide into the next song's colours. No flashes. */
 {
 const cv=$('#viz'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
-const N=64,H2=N/2,val=new Float32Array(H2);let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9;
+let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.45,speed=1,clock=0;
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
 const col={deep:[0,0,0],mid:[0,0,0],hi:[0,0,0],tint:[0,0,0]};
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
@@ -235,51 +236,47 @@ function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;Hh=innerHeigh
  const p=document.createElement('canvas');p.width=1;p.height=Math.round(6*dpr);const px=p.getContext('2d');px.fillStyle='#000';px.fillRect(0,0,1,Math.round(3.4*dpr));
  stripes=ox.createPattern(p,'repeat');stripes.setTransform(new DOMMatrix().scale(1/dpr));}
 size();addEventListener('resize',size);
-function seed(s){let h=0;for(const ch of s.id)h=(h*31+ch.charCodeAt(0))%9973;return h/9973*6.283;}
+/* four ribbons: back to front, each with its own drift */
+const R=[{a:1,f:[1.3,2.9],v:[.05,-.08],o:.10,c:'deep'},{a:.82,f:[1.9,4.1],v:[-.07,.11],o:.13,c:'mid'},{a:.6,f:[2.6,5.3],v:[.10,-.06],o:.12,c:'hi'},{a:.42,f:[3.4,6.7],v:[-.12,.09],o:.16,c:'mid'}];
+function ribbon(c,hz,amp,r,i,dir,alpha){
+ const step=Math.max(8,W/90),g=c.createLinearGradient(0,hz-dir*amp*r.a,0,hz);
+ const base=r.c==='deep'?col.mid:col[r.c];g.addColorStop(0,css(base,0));g.addColorStop(1,css(base,r.o*alpha));
+ c.fillStyle=g;c.beginPath();c.moveTo(0,hz);
+ for(let x=0;x<=W+step;x+=step){const u=x/W,t=clock;
+  const y=.55+.25*Math.sin(u*r.f[0]*Math.PI+t*r.v[0]*6+i*1.7)+.2*Math.sin(u*r.f[1]*Math.PI+t*r.v[1]*6+i*.6);
+  const env=Math.sin(Math.min(1,Math.max(0,u))*Math.PI)**.6*.6+.4;
+  c.lineTo(x,hz-dir*amp*r.a*y*env);}
+ c.lineTo(W,hz);c.closePath();c.fill();}
 function viz(now){
  const dt=Math.min(64,now-last);last=now;
- const s=cur(),at=clipTime(),live=sp.cur===s&&at!=null;
+ const s=cur(),live=sp.cur===s&&clipTime()!=null;
  if(seen!==s){if(seen===null){col.deep=rgb(s.c[0]);col.mid=rgb(s.c[1]);col.hi=rgb(s.c[2]);col.tint=rgb(s.tint);}else swap=now;seen=s;}
- /* colours glide to the new song */
- const k=1-Math.exp(-dt/(reduce?1:420)),tg={deep:rgb(s.c[0]),mid:rgb(s.c[1]),hi:rgb(s.c[2]),tint:rgb(s.tint)};
+ /* colours glide to the new song over about two seconds */
+ const k=1-Math.exp(-dt/(reduce?1:650)),tg={deep:rgb(s.c[0]),mid:rgb(s.c[1]),hi:rgb(s.c[2]),tint:rgb(s.tint)};
  for(const n in col)for(let i=0;i<3;i++)col[n][i]+=(tg[n][i]-col[n][i])*k;
- const beat=60/s.bpm,el=(now-t0[active])/1000,tt=live?at:el;
- const ph=((tt/beat)%1+1)%1,off8=((tt/beat*2)%1+1)%1,sd=seed(s);
- const energy=reduce?.25:live?1:.3+.06*Math.sin(now/1400);
- const tr=Math.min(1,(now-swap)/1400),dip=tr<1?1-.85*Math.sin(Math.PI*tr):1;
- /* fake but musical spectrum: low bars in the centre, highs at the edges */
- for(let i=0;i<H2;i++){const d=i/(H2-1);
-  const kick=Math.exp(-ph*(live?6:3))*Math.max(0,1-d*3.2);
-  const snare=(Math.floor(tt/beat)%2?Math.exp(-ph*7):0)*Math.exp(-((d-.45)**2)/.03)*.8;
-  const hat=Math.exp(-off8*9)*Math.max(0,d-.6)*1.1;
-  const flow=.5+.5*Math.sin(tt*(1.1+d*2.3)+i*.9+sd)*Math.sin(tt*.7+i*.37+sd*2);
-  let t=((.82-.5*d)*(.25+.55*flow)+kick*.9+snare+hat)*energy*dip;
-  if(reduce)t=(.82-.5*d)*.35;
-  val[i]=t>val[i]?val[i]+(t-val[i])*.5:val[i]*Math.pow(.9,dt/16)+t*(1-Math.pow(.9,dt/16));}
- const p=reduce?0:Math.exp(-ph*5)*(live?1:.35);
- /* sky */
- const hz=Math.round(Hh*.66);
+ /* the waves rise while a song plays and settle when it stops, over a few seconds */
+ level+=((live?1:.45)-level)*(1-Math.exp(-dt/1800));
+ speed+=((reduce?0:live?.6+s.bpm/150:.45)-speed)*(1-Math.exp(-dt/1500));
+ clock+=dt/1000*speed;
+ const tr=Math.min(1,(now-swap)/2400),settle=tr<1?1-.35*Math.sin(Math.PI*tr):1;
+ const breathe=reduce?1:1+.05*Math.sin(now/2600);
+ const hz=Math.round(Hh*.66),amp=Hh*.34*level*settle*breathe;
+ /* sky and a still sun */
  const sky=cx.createLinearGradient(0,0,0,Hh);sky.addColorStop(0,css(col.tint,1));sky.addColorStop(.55,css(col.deep,1));sky.addColorStop(1,css(col.tint,1));
  cx.fillStyle=sky;cx.fillRect(0,0,W,Hh);
- const R=Math.max(W,Hh)*(.62+p*.05),sun=cx.createRadialGradient(W/2,hz,0,W/2,hz,R);
- sun.addColorStop(0,css(col.mid,.30+p*.14));sun.addColorStop(.35,css(col.mid,.10+p*.05));sun.addColorStop(1,css(col.mid,0));
+ const RR=Math.max(W,Hh)*.62,sun=cx.createRadialGradient(W/2,hz,0,W/2,hz,RR);
+ sun.addColorStop(0,css(col.mid,.26*level*breathe+.06));sun.addColorStop(.4,css(col.mid,.07*level+.02));sun.addColorStop(1,css(col.mid,0));
  cx.fillStyle=sun;cx.fillRect(0,0,W,Hh);
- /* the new song washes in as a ring from the horizon */
- if(tr<1){const rr=Math.max(W,Hh)*1.2*tr,ring=cx.createRadialGradient(W/2,hz,rr*.7,W/2,hz,rr+1);
-  ring.addColorStop(0,css(col.hi,0));ring.addColorStop(.85,css(col.hi,.16*(1-tr)));ring.addColorStop(1,css(col.hi,0));cx.fillStyle=ring;cx.fillRect(0,0,W,Hh);}
- /* bars rise from the horizon */
- const gap=W/N,bw=Math.max(2,gap*.5),maxH=Hh*.3;
- const g=cx.createLinearGradient(0,hz-maxH,0,hz);g.addColorStop(0,css(col.hi,.22));g.addColorStop(1,css(col.mid,.42));
- cx.fillStyle=g;
- const bars=(c,dir,scale)=>{for(let i=0;i<H2;i++){const h=Math.max(2,val[i]*maxH*scale);
-  for(const side of[-1,1]){const x=W/2+side*(i+.5)*gap-bw/2;c.beginPath();c.roundRect(x,dir<0?hz-h:hz+3,bw,h,bw/2);c.fill();}}};
- bars(cx,-1,1);
- /* and their afterglow is reflected below, in stripes like the logo */
- ox.clearRect(0,0,W,Hh);ox.globalCompositeOperation='source-over';
- const rg=ox.createLinearGradient(0,hz,0,hz+maxH*.5);rg.addColorStop(0,css(col.mid,.26));rg.addColorStop(1,css(col.mid,0));ox.fillStyle=rg;
- bars(ox,1,.5);ox.globalCompositeOperation='destination-in';ox.fillStyle=stripes;ox.fillRect(0,hz,W,Hh-hz);ox.globalCompositeOperation='source-over';
+ /* waves above the horizon */
+ cx.globalCompositeOperation='screen';
+ R.forEach((r,i)=>ribbon(cx,hz,amp,r,i,1,1));
+ cx.globalCompositeOperation='source-over';
+ /* and their reflection below, in stripes like the logo */
+ ox.clearRect(0,0,W,Hh);
+ R.forEach((r,i)=>ribbon(ox,hz+2,amp*.45,r,i,-1,.8));
+ ox.globalCompositeOperation='destination-in';ox.fillStyle=stripes;ox.fillRect(0,hz,W,Hh-hz);ox.globalCompositeOperation='source-over';
  cx.drawImage(off,0,0,W,Hh);
- cx.fillStyle=css(col.hi,.22+p*.2);cx.fillRect(0,hz,W,1);
+ cx.fillStyle=css(col.hi,.18+.08*level);cx.fillRect(0,hz,W,1);
  requestAnimationFrame(viz);}
 requestAnimationFrame(viz);
 }
