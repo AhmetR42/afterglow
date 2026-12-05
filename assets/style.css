@@ -312,6 +312,9 @@ nav a:hover{color:var(--ink)}
 .dnote{margin:8px 4px 0;font-size:11px;color:var(--muted)}
 .dsync{display:inline-flex;align-items:center;gap:8px;margin:10px 4px 0;border:0;background:var(--capsule);color:var(--ink);font:500 12px/1 Inter,sans-serif;padding:8px 12px;border-radius:9999px;cursor:pointer}
 .dsync[hidden]{display:none}
+/* when a song starts, the button glows twice so people notice it */
+.dock.live .dsync[aria-pressed=false]{animation:hint 2.2s ease-in-out .8s 2}
+@keyframes hint{50%{box-shadow:0 0 0 2px var(--song),0 0 18px -2px var(--song)}}
 .dsync .sdot{width:7px;height:7px;border-radius:9999px;background:var(--muted);transition:background-color .4s,box-shadow .4s}
 .dsync[aria-pressed=true] .sdot{background:var(--song);box-shadow:0 0 8px var(--song)}
 .dsyncmsg{margin:6px 4px 0;font-size:11px;line-height:1.4;color:var(--ink);opacity:.8}.dsyncmsg:empty{display:none}

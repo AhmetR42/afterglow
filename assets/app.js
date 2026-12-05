@@ -2,8 +2,8 @@
 {
 const A=window.AFTERGLOW_SONGS;
 const T={
- en:{privacy:'No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.',dnote:'Plays through Spotify’s player, which may set its own cookies.',sync:'Sync to the bass',syncon:'Synced to the bass',syncnone:'No sound was shared. Try again and tick “Also share tab audio”.',synchelp:'Your browser will ask to share this tab: tick “Also share tab audio”. The sound is analysed on your device only, never recorded or sent.',loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.',cta:'Start listening',onrot:'artists on rotation',what:'Artists',lab:'artists · 13 songs',subp:'Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify"},
- nl:{privacy:'Geen tracking. Spotify laadt pas als je op afspelen drukt. Niet verbonden aan Spotify of de artiesten.',dnote:'Speelt via de speler van Spotify, die eigen cookies kan plaatsen.',sync:'Volg de bas',syncon:'Volgt de bas',syncnone:'Er werd geen geluid gedeeld. Probeer opnieuw en vink “Ook tabbladaudio delen” aan.',synchelp:'Je browser vraagt om dit tabblad te delen: vink “Ook tabbladaudio delen” aan. Het geluid wordt alleen op je apparaat geanalyseerd, nooit opgenomen of verstuurd.',loading:'Laden…',nav1:'Artiesten',nav2:'Nummers',nav3:'Tempo',nav4:'Credits',play:'Afspelen',pause:'Pauze',who:'De artiesten waar ik steeds naar terugkeer, op repeat. Ga over een kolom om het te voelen, klik om het mooiste stuk te horen.',cta:'Begin met luisteren',onrot:'artiesten in rotatie',what:'Artiesten',lab:'artiesten · 9 nummers',subp:'Vier artiesten, een paar nummers per artiest. Elk nummer begint bij het mooiste stuk, en de hele ruimte neemt de kleur, het lettertype en het tempo over.',wallk:'Op repeat',wallh:'Nummers die blijven',wallh2:'na het nummer.',tempoh:'Tempokaart',tempop:'Elk nummer geplaatst op tempo. Elke stip pulseert op de eigen BPM van het nummer. Klik om af te spelen.',now:'Geselecteerd',notesm:'Streamt via Spotify',fine:'Muziek speelt via de officiële speler van Spotify, dus deze site host geen audiobestanden. Zonder Spotify-login speelt elk nummer een fragment van 30 seconden. Titels, artwork en audio zijn van de artiesten en labels.',foot:'De nummers die ik steeds opnieuw draai, door Ahmet.',replay:'Intro opnieuw',listen:'Luister op Spotify',best:'Mooiste stuk',mood:'Sfeer',fallback:"De speler kon hier niet laden. Open het nummer op Spotify"}
+ en:{privacy:'No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.',dnote:'Plays through Spotify’s player, which may set its own cookies.',sync:'Feel the bass',syncon:'Feeling the bass',syncnone:'No sound was shared. Try again and tick “Also share tab audio”.',synchelp:'Your browser will ask to share this tab: tick “Also share tab audio”. The sound is analysed on your device only, never recorded or sent.',loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.',cta:'Start listening',onrot:'artists on rotation',what:'Artists',lab:'artists · 13 songs',subp:'Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify"},
+ nl:{privacy:'Geen tracking. Spotify laadt pas als je op afspelen drukt. Niet verbonden aan Spotify of de artiesten.',dnote:'Speelt via de speler van Spotify, die eigen cookies kan plaatsen.',sync:'Voel de bas',syncon:'Voelt de bas',syncnone:'Er werd geen geluid gedeeld. Probeer opnieuw en vink “Ook tabbladaudio delen” aan.',synchelp:'Je browser vraagt om dit tabblad te delen: vink “Ook tabbladaudio delen” aan. Het geluid wordt alleen op je apparaat geanalyseerd, nooit opgenomen of verstuurd.',loading:'Laden…',nav1:'Artiesten',nav2:'Nummers',nav3:'Tempo',nav4:'Credits',play:'Afspelen',pause:'Pauze',who:'De artiesten waar ik steeds naar terugkeer, op repeat. Ga over een kolom om het te voelen, klik om het mooiste stuk te horen.',cta:'Begin met luisteren',onrot:'artiesten in rotatie',what:'Artiesten',lab:'artiesten · 9 nummers',subp:'Vier artiesten, een paar nummers per artiest. Elk nummer begint bij het mooiste stuk, en de hele ruimte neemt de kleur, het lettertype en het tempo over.',wallk:'Op repeat',wallh:'Nummers die blijven',wallh2:'na het nummer.',tempoh:'Tempokaart',tempop:'Elk nummer geplaatst op tempo. Elke stip pulseert op de eigen BPM van het nummer. Klik om af te spelen.',now:'Geselecteerd',notesm:'Streamt via Spotify',fine:'Muziek speelt via de officiële speler van Spotify, dus deze site host geen audiobestanden. Zonder Spotify-login speelt elk nummer een fragment van 30 seconden. Titels, artwork en audio zijn van de artiesten en labels.',foot:'De nummers die ik steeds opnieuw draai, door Ahmet.',replay:'Intro opnieuw',listen:'Luister op Spotify',best:'Mooiste stuk',mood:'Sfeer',fallback:"De speler kon hier niet laden. Open het nummer op Spotify"}
 };
 let lang='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -297,7 +297,7 @@ function viz(now){
  let moved=0;for(const n in col)for(let i=0;i<3;i++){const d=tg[n][i]-col[n][i];col[n][i]+=d*k;moved=Math.max(moved,Math.abs(d));}
  const ec=`${col.mid[0]|0} ${col.mid[1]|0} ${col.mid[2]|0}`;if(ec!==lastEcho){lastEcho=ec;document.documentElement.style.setProperty('--echo',ec);}
  /* the title's echoes breathe gently once a bar while a song plays, and rest fully extended when it stops */
- const at2=clipTime(),eT=live&&!reduce?.93+.07*Math.cos(Math.PI*2*at2*s.bpm/240):1;echo+=(eT-echo)*(1-Math.exp(-dt/(live?90:500)));
+ const at2=clipTime(),eT=bass.live&&!reduce?1+.35*bsm:live&&!reduce?.93+.07*Math.cos(Math.PI*2*at2*s.bpm/240):1;echo+=(eT-echo)*(1-Math.exp(-dt/(bass.live?35:live?90:500)));
  if(Math.abs(echo-lastE)>.004){lastE=echo;nameEl.style.setProperty('--e',echo.toFixed(3));}
  /* still when nothing plays: the waves settle and stop, and only move again with the music */
  level+=((live?.62:.4)-level)*(1-Math.exp(-dt/(live?1800:1100)));
@@ -305,17 +305,18 @@ function viz(now){
  clock+=dt/1000*speed;
  const tr=Math.min(1,(now-swap)/2400),settle=tr<1&&live?1-.35*Math.sin(Math.PI*tr):1;
  const breathe=1;
- bsm+=((bass.live?(bass.disp[0]+bass.disp[1])/2:0)-bsm)*(1-Math.exp(-dt/240));
+ /* with the real sound shared, every bass hit swells the waves and lights the horizon: fast rise, soft fall */
+ const kt=bass.live&&!reduce?Math.max(bass.disp[0],bass.disp[1]):0;bsm+=(kt-bsm)*(1-Math.exp(-dt/(kt>bsm?40:280)));
  /* nothing changing (no music, colours arrived): skip the redraw */
  const idle=!live&&speed<.002&&moved<.5&&Math.abs(echo-1)<.004&&Math.abs(level-.4)<.006&&bsm<.002&&settle===1;
  if(idle&&drawn){requestAnimationFrame(viz);return;}
  drawn=idle;
- const hz=Math.round(Hh*.66),amp=Hh*.3*level*settle*breathe*(1+.06*bsm);
+ const hz=Math.round(Hh*.66),amp=Hh*.3*level*settle*breathe*(1+.65*bsm);
  /* sky and a still sun */
  const sky=cx.createLinearGradient(0,0,0,Hh);sky.addColorStop(0,css(col.tint,1));sky.addColorStop(.55,css(col.deep,1));sky.addColorStop(1,css(col.tint,1));
  cx.fillStyle=sky;cx.fillRect(0,0,W,Hh);
  const RR=Math.max(W,Hh)*.62,sun=cx.createRadialGradient(W/2,hz,0,W/2,hz,RR);
- sun.addColorStop(0,css(col.mid,.26*level*breathe+.06));sun.addColorStop(.4,css(col.mid,.07*level+.02));sun.addColorStop(1,css(col.mid,0));
+ sun.addColorStop(0,css(col.mid,.26*level*breathe+.06+.14*bsm));sun.addColorStop(.4,css(col.mid,.07*level+.02));sun.addColorStop(1,css(col.mid,0));
  cx.fillStyle=sun;cx.fillRect(0,0,W,Hh);
  /* waves above the horizon */
  cx.globalCompositeOperation='screen';
@@ -326,7 +327,7 @@ function viz(now){
  R.forEach((r,i)=>ribbon(ox,hz+2,amp*.45,r,i,-1,.8));
  ox.globalCompositeOperation='destination-in';ox.fillStyle=stripes;ox.fillRect(0,hz,W,Hh-hz);ox.globalCompositeOperation='source-over';
  cx.drawImage(off,0,0,W,Hh);
- cx.fillStyle=css(col.hi,.18+.08*level);cx.fillRect(0,hz,W,1);
+ cx.fillStyle=css(col.hi,.18+.08*level+.4*bsm);cx.fillRect(0,hz,W,1+bsm*1.5);
  requestAnimationFrame(viz);}
 requestAnimationFrame(viz);
 }
