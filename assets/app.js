@@ -253,15 +253,15 @@ else{
 }
 /* ===== background: slow light waves over a horizon, in the colours of the current song =====
    Spotify does not hand its audio to web pages, so nothing here pretends to be a beat meter.
-   The waves breathe: they swell while a song plays, drift a little faster for faster songs and
-   glide into the next song's colours. No flashes. */
+   The waves only move while a song plays (a little faster for faster songs), settle and stop when it ends,
+   and glide into the next song's colours. No flashes. */
 {
 const cv=$('#viz'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
-let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.45,speed=1,clock=0,bsm=0;
+let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.4,speed=0,clock=0,bsm=0,drawn=false;
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
 const col={deep:[0,0,0],mid:[0,0,0],hi:[0,0,0],tint:[0,0,0]};
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
-function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;Hh=innerHeight;
+function size(){drawn=false;dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;Hh=innerHeight;
  for(const c of[cv,off]){c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr);}
  cx.setTransform(dpr,0,0,dpr,0,0);ox.setTransform(dpr,0,0,dpr,0,0);
  const p=document.createElement('canvas');p.width=1;p.height=Math.round(6*dpr);const px=p.getContext('2d');px.fillStyle='#000';px.fillRect(0,0,1,Math.round(3.4*dpr));
@@ -284,14 +284,18 @@ function viz(now){
  if(seen!==s){if(seen===null){col.deep=rgb(s.c[0]);col.mid=rgb(s.c[1]);col.hi=rgb(s.c[2]);col.tint=rgb(s.tint);}else swap=now;seen=s;}
  /* colours glide to the new song over about two seconds */
  const k=1-Math.exp(-dt/(reduce?1:650)),tg={deep:rgb(s.c[0]),mid:rgb(s.c[1]),hi:rgb(s.c[2]),tint:rgb(s.tint)};
- for(const n in col)for(let i=0;i<3;i++)col[n][i]+=(tg[n][i]-col[n][i])*k;
- /* the waves rise while a song plays and settle when it stops, over a few seconds */
- level+=((live?1:.45)-level)*(1-Math.exp(-dt/1800));
- speed+=((reduce?0:live?.6+s.bpm/150:.45)-speed)*(1-Math.exp(-dt/1500));
+ let moved=0;for(const n in col)for(let i=0;i<3;i++){const d=tg[n][i]-col[n][i];col[n][i]+=d*k;moved=Math.max(moved,Math.abs(d));}
+ /* still when nothing plays: the waves settle and stop, and only move again with the music */
+ level+=((live?1:.4)-level)*(1-Math.exp(-dt/(live?1800:1100)));
+ speed+=((reduce?0:live?.6+s.bpm/150:0)-speed)*(1-Math.exp(-dt/(live?1200:600)));
  clock+=dt/1000*speed;
- const tr=Math.min(1,(now-swap)/2400),settle=tr<1?1-.35*Math.sin(Math.PI*tr):1;
- const breathe=reduce?1:1+.05*Math.sin(now/2600);
+ const tr=Math.min(1,(now-swap)/2400),settle=tr<1&&live?1-.35*Math.sin(Math.PI*tr):1;
+ const breathe=1;
  bsm+=((bass.live?(bass.disp[0]+bass.disp[1])/2:0)-bsm)*(1-Math.exp(-dt/240));
+ /* nothing changing (no music, colours arrived): skip the redraw */
+ const idle=!live&&speed<.002&&moved<.5&&Math.abs(level-.4)<.006&&bsm<.002&&settle===1;
+ if(idle&&drawn){requestAnimationFrame(viz);return;}
+ drawn=idle;
  const hz=Math.round(Hh*.66),amp=Hh*.34*level*settle*breathe*(1+.16*bsm);
  /* sky and a still sun */
  const sky=cx.createLinearGradient(0,0,0,Hh);sky.addColorStop(0,css(col.tint,1));sky.addColorStop(.55,css(col.deep,1));sky.addColorStop(1,css(col.tint,1));
