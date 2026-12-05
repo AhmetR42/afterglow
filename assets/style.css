@@ -89,20 +89,20 @@ nav a:hover{color:var(--ink)}
 .stagewrap{grid-column:span 8;position:relative;overflow:clip;border-radius:28px}
 .stage{display:flex;gap:8px;height:clamp(260px,42svh,480px)}
 .ov{position:absolute;inset:0;background:var(--raised);z-index:5;border-radius:28px}
-.col{position:relative;flex:1;overflow:hidden;border-radius:28px;background:var(--deep,#000);cursor:pointer;outline:none;container-type:inline-size;transition:flex 1.4s var(--expo),background-color 1.2s}
+.col{position:relative;flex:1;overflow:hidden;border-radius:28px;background:var(--deep,#000);cursor:pointer;outline:none;container-type:inline-size;transition:flex .75s var(--expo),background-color 1.2s}
 .col.on{flex:4.2}
-.col::after{content:"";position:absolute;inset:0;background:#000;opacity:.35;transition:opacity 1.2s var(--expo);pointer-events:none}
+.col::after{content:"";position:absolute;inset:0;background:#000;opacity:.35;transition:opacity .6s var(--expo);pointer-events:none}
 .col.on::after,.col:hover::after{opacity:0}
 .light{position:absolute;inset:-80%;background:var(--bgimg);transform:scale(calc(1 + var(--p,0)*.02)) rotate(var(--r,0deg));transition:background 1.2s}
-.lwrap{position:absolute;inset:0;transform:scale(1.15);transition:transform 1.6s var(--glide);filter:blur(var(--blur,0px))}
+.lwrap{position:absolute;inset:0;transform:scale(1.15);transition:transform .9s var(--glide);filter:blur(var(--blur,0px))}
 .col.on .lwrap{transform:scale(1)}
 .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
-.vname{position:absolute;left:16px;bottom:22px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:16px;white-space:nowrap;transition:opacity .5s .5s,transform .9s var(--glide) .45s}
-.col.on .vname{opacity:0;transform:rotate(180deg) translateY(-24px);transition:opacity .3s,transform .6s var(--glide)}
+.vname{position:absolute;left:16px;bottom:22px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:16px;white-space:nowrap;transition:opacity .35s .3s,transform .6s var(--glide) .25s}
+.col.on .vname{opacity:0;transform:rotate(180deg) translateY(-24px);transition:opacity .2s,transform .4s var(--glide)}
 .body{position:absolute;left:24px;right:24px;bottom:22px}
 .body>*{opacity:0;transform:translateY(28px);transition:opacity .25s,transform .25s}
-.col.on .body>*{opacity:1;transform:none;transition:opacity 1s var(--glide),transform 1.25s var(--glide)}
-.col.on .body>:nth-child(1){transition-delay:.45s}.col.on .body>:nth-child(2){transition-delay:.55s}.col.on .body>:nth-child(3){transition-delay:.65s}.col.on .body>:nth-child(4){transition-delay:.75s}
+.col.on .body>*{opacity:1;transform:none;transition:opacity .6s var(--glide),transform .75s var(--glide)}
+.col.on .body>:nth-child(1){transition-delay:.22s}.col.on .body>:nth-child(2){transition-delay:.28s}.col.on .body>:nth-child(3){transition-delay:.34s}.col.on .body>:nth-child(4){transition-delay:.4s}
 .artist{margin:0;font-size:clamp(22px,7.5cqw,44px);font-weight:600;line-height:1.02;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song{font-size:13px;color:rgba(245,245,247,.8);margin:6px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
