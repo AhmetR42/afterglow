@@ -109,7 +109,7 @@ nav a:hover{color:var(--ink)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap;font:500 13px/1 Inter,sans-serif;color:var(--ink);background:var(--capsule);border:0;border-radius:9999px;padding:10px 14px;cursor:pointer;transition:background .4s,color .4s}
 .chip[aria-pressed=true]{background:var(--ink);color:#000}
-.meter{position:absolute;top:18px;right:20px;display:flex;gap:3px;align-items:flex-end;height:20px}
+.meter{position:absolute;top:18px;right:20px;display:flex;gap:3px;align-items:flex-end;height:28px}
 .meter i{width:3px;background:#fff;opacity:.85;height:calc(3px + var(--h,0)*17px);border-radius:2px}
 @media(max-width:900px){.intro{grid-column:span 12}.stagewrap{grid-column:span 12}}
 @media(max-width:600px){.stage{flex-direction:column;height:auto}.col{min-height:64px}.col.on{min-height:340px}.vname{writing-mode:horizontal-tb;transform:none}}

@@ -140,7 +140,7 @@ notes();
 
 /* ===== bass: the meters follow the low end =====
    With the visitor's OK the tab's own sound is analysed (35–250 Hz, five bands) right here in the browser.
-   Without it, a kick pattern from the song's tempo stands in: strong on beat 1, a little less on 3, softer on 2 and 4. */
+   Without it (no permission prompt), a drum pattern on the song's tempo and the player's position stands in. */
 const bass={live:false,ctx:null,an:null,buf:null,stream:null,disp:new Float32Array(5),avg:new Float32Array(5)};
 const BANDS=[[35,60],[60,90],[90,130],[130,180],[180,250]];
 const syncBtn=$('#docksync'),syncMsg=$('#syncmsg'),dl=$$('.dlive i');
@@ -159,14 +159,24 @@ async function startSync(){say('synchelp');let st;
  st.getAudioTracks()[0].addEventListener('ended',stopSync);say('');syncLabel();}
 syncBtn.addEventListener('click',()=>bass.live?stopSync():startSync());
 let bt=performance.now();
-function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=sp.cur===s&&at!=null;
+function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=sp.cur===s&&at!=null;let sd=0;for(const ch of s.id)sd=(sd*31+ch.charCodeAt(0))%997;sd/=997;
  if(bass.live&&bass.an){bass.an.getByteFrequencyData(bass.buf);const w=bass.ctx.sampleRate/bass.an.fftSize;
   BANDS.forEach(([a,b],k)=>{let m=0,n=0;for(let j=Math.max(1,Math.floor(a/w));j<=Math.ceil(b/w);j++){m+=bass.buf[j];n++;}const v=m/n/255;
    bass.avg[k]+=(v-bass.avg[k])*Math.min(1,dt/500);
    const t=Math.max(0,Math.min(1,(v-bass.avg[k])*4+v*.3));bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.7:Math.min(1,dt/110));});}
- else{const beat=60/s.bpm,tt=on?at:0,n=Math.floor(tt/beat),ph=((tt/beat)%1+1)%1,acc=n%4===0?1:n%2===0?.8:.55;
-  const kick=on&&!reduce?Math.exp(-ph*4.5)*acc:0;
-  for(let k=0;k<5;k++){const t=kick*(1-k*.14);bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.6:Math.min(1,dt/110));}}
+ else{/* a drum-kit pattern on the song's tempo, locked to the player's position:
+         band 0 kick (beats 1 and 3, plus a pickup some bars), 1 bass note on every beat, 2 snare on 2 and 4,
+         3 hi-hat on the eighths, 4 shimmer on the sixteenths. Each hit varies a little so it never looks mechanical. */
+  const beat=60/s.bpm,tt=on?Math.max(0,at):0,b=tt/beat,n=Math.floor(b),ph=b-n,bar=Math.floor(n/4),inb=n%4;
+  const h=x=>{const v=Math.sin(x*12.9898+sd*78.233)*43758.5453;return v-Math.floor(v);};
+  const e8=(b*2)%1,i8=Math.floor(b*2),e16=(b*4)%1,i16=Math.floor(b*4);
+  const kick=(inb===0||inb===2?Math.exp(-ph*5)*(inb===0?1:.85):0)+(inb===1&&h(bar)>.55&&ph>.5?Math.exp(-(ph-.5)*10)*.7:0);
+  const bassn=Math.exp(-ph*3)*(.65+.35*h(n));
+  const snare=inb===1||inb===3?Math.exp(-ph*6)*(.8+.2*h(n+7)):0;
+  const hat=Math.exp(-e8*9)*(.45+.4*h(i8+3));
+  const shim=Math.exp(-e16*12)*(.25+.5*h(i16+11));
+  const T=[kick,bassn*.9,snare,hat,shim];
+  for(let k=0;k<5;k++){const t=on&&!reduce?Math.min(1,.12+T[k]*.95):0;bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.75:Math.min(1,dt/85));}}
  dl.forEach((x,k)=>x.style.setProperty('--h',bass.disp[k].toFixed(3)));}
 
 /* ===== frame loop: beat, light, lyric ===== */
@@ -268,7 +278,7 @@ function size(){drawn=false;dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H
  stripes=ox.createPattern(p,'repeat');stripes.setTransform(new DOMMatrix().scale(1/dpr));}
 size();addEventListener('resize',size);
 /* four ribbons: back to front, each with its own drift */
-const R=[{a:1,f:[1.3,2.9],v:[.05,-.08],o:.10,c:'deep'},{a:.82,f:[1.9,4.1],v:[-.07,.11],o:.13,c:'mid'},{a:.6,f:[2.6,5.3],v:[.10,-.06],o:.12,c:'hi'},{a:.42,f:[3.4,6.7],v:[-.12,.09],o:.16,c:'mid'}];
+const R=[{a:1,f:[1.3,2.9],v:[.05,-.08],o:.08,c:'deep'},{a:.82,f:[1.9,4.1],v:[-.07,.11],o:.10,c:'mid'},{a:.6,f:[2.6,5.3],v:[.10,-.06],o:.09,c:'hi'},{a:.42,f:[3.4,6.7],v:[-.12,.09],o:.12,c:'mid'}];
 function ribbon(c,hz,amp,r,i,dir,alpha){
  const step=Math.max(8,W/90),g=c.createLinearGradient(0,hz-dir*amp*r.a,0,hz);
  const base=r.c==='deep'?col.mid:col[r.c];g.addColorStop(0,css(base,0));g.addColorStop(1,css(base,r.o*alpha));
@@ -286,12 +296,12 @@ function viz(now){
  const k=1-Math.exp(-dt/(reduce?1:650)),tg={deep:rgb(s.c[0]),mid:rgb(s.c[1]),hi:rgb(s.c[2]),tint:rgb(s.tint)};
  let moved=0;for(const n in col)for(let i=0;i<3;i++){const d=tg[n][i]-col[n][i];col[n][i]+=d*k;moved=Math.max(moved,Math.abs(d));}
  const ec=`${col.mid[0]|0} ${col.mid[1]|0} ${col.mid[2]|0}`;if(ec!==lastEcho){lastEcho=ec;document.documentElement.style.setProperty('--echo',ec);}
- /* the title's echoes breathe once every two beats while a song plays, and rest fully extended when it stops */
- const at2=clipTime(),eT=live&&!reduce?.78+.22*Math.cos(Math.PI*2*at2*s.bpm/120):1;echo+=(eT-echo)*(1-Math.exp(-dt/(live?90:500)));
+ /* the title's echoes breathe gently once a bar while a song plays, and rest fully extended when it stops */
+ const at2=clipTime(),eT=live&&!reduce?.93+.07*Math.cos(Math.PI*2*at2*s.bpm/240):1;echo+=(eT-echo)*(1-Math.exp(-dt/(live?90:500)));
  if(Math.abs(echo-lastE)>.004){lastE=echo;nameEl.style.setProperty('--e',echo.toFixed(3));}
  /* still when nothing plays: the waves settle and stop, and only move again with the music */
- level+=((live?1:.4)-level)*(1-Math.exp(-dt/(live?1800:1100)));
- speed+=((reduce?0:live?.6+s.bpm/150:0)-speed)*(1-Math.exp(-dt/(live?1200:600)));
+ level+=((live?.62:.4)-level)*(1-Math.exp(-dt/(live?1800:1100)));
+ speed+=((reduce?0:live?.22+s.bpm/500:0)-speed)*(1-Math.exp(-dt/(live?1200:600)));
  clock+=dt/1000*speed;
  const tr=Math.min(1,(now-swap)/2400),settle=tr<1&&live?1-.35*Math.sin(Math.PI*tr):1;
  const breathe=1;
@@ -300,7 +310,7 @@ function viz(now){
  const idle=!live&&speed<.002&&moved<.5&&Math.abs(echo-1)<.004&&Math.abs(level-.4)<.006&&bsm<.002&&settle===1;
  if(idle&&drawn){requestAnimationFrame(viz);return;}
  drawn=idle;
- const hz=Math.round(Hh*.66),amp=Hh*.34*level*settle*breathe*(1+.16*bsm);
+ const hz=Math.round(Hh*.66),amp=Hh*.3*level*settle*breathe*(1+.06*bsm);
  /* sky and a still sun */
  const sky=cx.createLinearGradient(0,0,0,Hh);sky.addColorStop(0,css(col.tint,1));sky.addColorStop(.55,css(col.deep,1));sky.addColorStop(1,css(col.tint,1));
  cx.fillStyle=sky;cx.fillRect(0,0,W,Hh);
