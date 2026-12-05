@@ -234,7 +234,7 @@ const loader=$('#loader');
 function paths(){const w=innerWidth,h=innerHeight,m=w<600?.15:w<900?.2:.3,ch=h+h*m;
  return{from:`M0 0 L${w} 0 L${w} ${h} Q${w/2} ${ch} 0 ${h} L0 0`,to:`M0 0 L${w} 0 L${w} ${h} Q${w/2} ${h} 0 ${h} L0 0`};}
 
-if(!window.gsap||reduce){loader.style.display='none';lock(false);}
+if(!window.gsap||reduce){loader.style.display='none';document.getElementById('ov').style.display='none';lock(false);}
 else{
  gsap.registerPlugin(ScrollTrigger);
  function hideHero(){gsap.set('#hdr',{yPercent:-100});gsap.set('.name .ch',{yPercent:190});gsap.set('#who .ch',{yPercent:120});gsap.set('#arrow',{xPercent:-100});gsap.set('.btnwrap .btn',{yPercent:-100});gsap.set('#onrot',{opacity:0,y:20});gsap.set('#ov',{yPercent:0,display:'block'});gsap.set('#stage',{scale:.9});}
