@@ -5,9 +5,10 @@
    COLOUR canvas #000, raised #0e0e0e, panel #1d1d1f, ink #f5f5f7, muted #86868b, link #2997ff; song colour lives in the light
    TYPE Inter for the interface, one lyric face per song
    LAYOUT loader, sticky hero stage, Artists panel, pinned gallery, lyric wall, tempo map, liner notes (light), outro */
-:root{color-scheme:dark;--canvas:#000;--raised:#0e0e0e;--panel:#1d1d1f;--line:#333336;--outline:#6e6e73;--ink:#f5f5f7;--muted:#86868b;--link:#2997ff;--capsule:rgba(66,66,69,.72);--paper:#141416;--paperink:#f5f5f7;--glide:cubic-bezier(.19,1,.22,1);--expo:cubic-bezier(.76,0,.24,1);--song:#9fd3ff}
+:root{color-scheme:dark;--canvas:#000;--raised:#0e0e0e;--panel:#1d1d1f;--line:#333336;--outline:#6e6e73;--ink:#f5f5f7;--muted:#86868b;--link:#2997ff;--capsule:rgba(66,66,69,.72);--paper:#141416;--paperink:#f5f5f7;--glide:cubic-bezier(.19,1,.22,1);--expo:cubic-bezier(.76,0,.24,1);--song:#b48cff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+#viz{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 body{background:var(--canvas);color:var(--ink);font:17px/1.47 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color 1.2s var(--glide)}
 a{color:var(--ink);text-decoration:none}
 button{font-family:inherit}
@@ -33,7 +34,10 @@ header.scrolled{background:rgba(14,14,14,.72);backdrop-filter:blur(20px);-webkit
 /* logo: a record setting on the horizon, its label the colour of the song, its afterglow reflected below */
 .mark .disc{fill:#151517}
 .mark .groove{fill:none;stroke:rgba(245,245,247,.16);stroke-width:.5}
-.mark .label{fill:var(--song);transition:fill 1.2s var(--glide);filter:drop-shadow(0 0 calc(1px + var(--lp,0)*4px) var(--song))}
+.mark .label{fill:var(--song);transition:fill 1.2s var(--glide)}
+/* glow: a round halo that follows the record, rising and fading with the beat (no square filter box) */
+.mark .halo{transform-origin:16px 17px;opacity:calc(.25 + var(--lp,0)*.75);transform:scale(calc(.94 + var(--lp,0)*.06))}
+.mark .h0{stop-color:var(--song);stop-opacity:.75}.mark .h1{stop-color:var(--song);stop-opacity:.28}.mark .h2{stop-color:var(--song);stop-opacity:0}
 .mark .hole{fill:#000}
 .mark .glint{fill:url(#glint);transform-origin:16px 17px;animation:spin 6s linear infinite;opacity:.9}
 .mark .hz{fill:var(--ink)}
@@ -42,7 +46,7 @@ header.scrolled{background:rgba(14,14,14,.72);backdrop-filter:blur(20px);-webkit
 .mark .rise{transform:translateY(calc(var(--lp,0)*-.6px));transition:transform .15s}
 .logo:hover .mark .rise{transform:translateY(-1.6px);transition:transform .6s var(--glide)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.mark .glint{animation:none}.mark .label{filter:none}}
+@media(prefers-reduced-motion:reduce){.mark .glint{animation:none}.mark .halo{transform:none}}
 #loader .lmark{overflow:clip;margin-bottom:14px;line-height:0;width:72px;height:72px;flex:none}
 #loader .lmark .mark{width:72px;height:72px;display:block}
 #loader .lmark .lw{display:block}
@@ -153,7 +157,7 @@ nav a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.ly .u{animation:none!important}.ly{transform:none!important}.fx-type::after{animation:none}}
 
 /* panel that slides over the hero */
-.panel{position:relative;z-index:2;background:var(--raised);border-radius:28px 28px 0 0;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(56px,8vw,120px)}
+.panel{position:relative;z-index:2;background:rgba(14,14,14,.74);border-radius:28px 28px 0 0;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(56px,8vw,120px)}
 .ahead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
 .h1{grid-column:1 / span 7;margin:0;font-size:clamp(56px,9vw,136px);line-height:.95;font-weight:600;letter-spacing:-.04em}
 .h1 .w{display:inline-block;will-change:transform}
@@ -163,7 +167,7 @@ nav a:hover{color:var(--ink)}
 .reveal .w{opacity:.18}
 @media(max-width:800px){.h1,.count{grid-column:1 / -1;justify-self:start}}
 /* gallery */
-.gallery{position:relative;z-index:2;background:var(--raised);height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.gallery{position:relative;z-index:2;background:rgba(14,14,14,.6);height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .gtrack{display:flex;gap:24px;width:max-content;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .gcard{position:relative;isolation:isolate;transform:translateZ(0);flex:none;width:min(80vw,1080px);height:min(68svh,620px);border-radius:28px;overflow:hidden;background:#000}
 .glight{position:absolute;inset:-20%}
@@ -193,7 +197,7 @@ nav a:hover{color:var(--ink)}
 .dots i.on{width:28px;background:var(--ink)}
 
 /* ===== lyric wall: oversized lines drifting past, each in its own song's face ===== */
-.wall{position:relative;z-index:2;background:var(--canvas);padding:clamp(80px,10vw,160px) 0;overflow:hidden;border-top:1px solid var(--line)}
+.wall{position:relative;z-index:2;background:rgba(0,0,0,.42);padding:clamp(80px,10vw,160px) 0;overflow:hidden;border-top:1px solid var(--line)}
 .wall .kick{font:400 13px/1 "Space Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:0 0 28px}
 .wall h2{margin:0 0 clamp(40px,5vw,80px);font:400 clamp(44px,7vw,112px)/.95 "Instrument Serif",serif;letter-spacing:-.01em;max-width:14ch}
 .wall h2 em{color:var(--song);transition:color 1.2s}
@@ -203,7 +207,7 @@ nav a:hover{color:var(--ink)}
 .phr::after{content:"\2022";margin-left:56px;color:var(--outline);-webkit-text-stroke:0}
 
 /* ===== tempo map: every song plotted by speed, pulsing at its own BPM ===== */
-.tempo{position:relative;z-index:2;background:var(--raised);padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px)}
+.tempo{position:relative;z-index:2;background:rgba(14,14,14,.72);padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px)}
 .thead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:48px}
 .thead h2{grid-column:span 7;margin:0;font-size:clamp(48px,7vw,104px);line-height:.95;font-weight:600;letter-spacing:-.04em}
 .thead p{grid-column:9 / span 4;margin:0;color:var(--muted);font-size:15px}
@@ -231,7 +235,7 @@ nav a:hover{color:var(--ink)}
 .now b{color:var(--ink);font-weight:500}
 
 /* ===== liner notes: the room turns to paper, like the back of a record sleeve ===== */
-.notes{position:relative;z-index:2;background:var(--paper);color:var(--paperink);border-top:1px solid var(--line);padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px);border-radius:28px 28px 0 0}
+.notes{position:relative;z-index:2;background:rgba(20,20,22,.84);color:var(--paperink);border-top:1px solid var(--line);padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(72px,9vw,140px);border-radius:28px 28px 0 0}
 .notes .nhead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px}
 .notes h2{grid-column:span 8;margin:0;font:400 clamp(64px,10vw,168px)/.85 "Instrument Serif",serif;letter-spacing:-.02em}
 .notes h2 i{font-style:italic}
@@ -254,7 +258,7 @@ nav a:hover{color:var(--ink)}
 .fine a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* ===== outro ===== */
-.outro{position:relative;z-index:2;background:var(--canvas);padding-top:clamp(64px,8vw,120px);padding-bottom:40px;overflow:hidden}
+.outro{position:relative;z-index:2;background:rgba(0,0,0,.38);padding-top:clamp(64px,8vw,120px);padding-bottom:40px;overflow:hidden}
 .big{margin:0;font-weight:600;font-size:20.4vw;line-height:.8;letter-spacing:-.045em;white-space:nowrap;color:transparent;background:linear-gradient(90deg,var(--song) 0 var(--fill,0%),#1d1d1f var(--fill,0%));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em}
 .ofoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:32px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
 .ofoot a{color:var(--ink)}
@@ -262,14 +266,17 @@ nav a:hover{color:var(--ink)}
 .dock{position:fixed;left:0;top:0;z-index:56;width:min(360px,calc(100vw - 32px));background:rgba(22,22,24,.82);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-radius:22px;padding:10px;
  transform:translate3d(var(--x,16px),calc(var(--y,0px) + 120%),0) scale(.92);opacity:0;filter:blur(8px);pointer-events:none;
  transition:transform .9s var(--glide),opacity .5s,filter .7s var(--glide),width .7s var(--glide),padding .7s var(--glide);
- box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 50px -12px rgba(0,0,0,.7),0 0 calc(8px + var(--lp,0)*36px) -6px var(--song)}
+ box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 50px -12px rgba(0,0,0,.7),0 0 18px -8px var(--song)}
 .dock.open{transform:translate3d(var(--x,16px),var(--y,0px),0);opacity:1;filter:none;pointer-events:auto}
 .dock.drag{transition:width .7s var(--glide),padding .7s var(--glide);cursor:grabbing}
 .dock.drag #spot{pointer-events:none}
-/* a light that circles the edge in the song colour while it plays */
+/* while it plays, a soft light slowly circles the edge in the song colour: a crisp line (::before) and its blurred glow outside (::after) */
 .dock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 62%,var(--song) 80%,transparent 96%);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .8s;pointer-events:none}
-.dock.live::before{opacity:1;animation:orbit 4s linear infinite}
+.dock::after{content:"";position:absolute;inset:-16px;padding:16px;border-radius:38px;background:conic-gradient(from var(--ang,0deg),transparent 0 50%,var(--song) 75%,transparent 100%);filter:blur(12px);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity 1.6s;pointer-events:none}
+.dock.live::before{opacity:1;animation:orbit 9s linear infinite}
+.dock.live::after{opacity:.7;animation:orbit 9s linear infinite}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes orbit{to{--ang:360deg}}
 .dock.mini{width:min(300px,calc(100vw - 32px));padding:8px}
@@ -282,7 +289,7 @@ nav a:hover{color:var(--ink)}
 #dockmin .vbar{transform:scaleY(0);transform-origin:6px 6px;transition:transform .5s var(--glide)}
 #dockmin[aria-pressed=true] svg{transform:rotate(180deg)}
 #dockmin[aria-pressed=true] .vbar{transform:scaleY(1)}
-@media(prefers-reduced-motion:reduce){.dock,.dock.open{filter:none;transition:opacity .3s}.dock.live::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.dock,.dock.open{filter:none;transition:opacity .3s}.dock.live::before,.dock.live::after{animation:none}}
 .dtop{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;transition:padding .7s var(--glide)}
 .dmeta{flex:1;display:flex;flex-direction:column;font-size:12px;color:var(--muted);line-height:1.3;min-width:0}
 .dmeta b{color:var(--ink);font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
