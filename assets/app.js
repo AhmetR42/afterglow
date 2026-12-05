@@ -234,7 +234,7 @@ const loader=$('#loader');
 function paths(){const w=innerWidth,h=innerHeight,m=w<600?.15:w<900?.2:.3,ch=h+h*m;
  return{from:`M0 0 L${w} 0 L${w} ${h} Q${w/2} ${ch} 0 ${h} L0 0`,to:`M0 0 L${w} 0 L${w} ${h} Q${w/2} ${h} 0 ${h} L0 0`};}
 
-if(!window.gsap||reduce){loader.style.display='none';document.getElementById('ov').style.display='none';lock(false);}
+if(!window.gsap||reduce){loader.style.display='none';loader.classList.add('drawn');document.getElementById('ov').style.display='none';lock(false);}
 else{
  gsap.registerPlugin(ScrollTrigger);
  function hideHero(){gsap.set('#hdr',{yPercent:-100});gsap.set('.name .ch',{yPercent:190});gsap.set('#who .ch',{yPercent:120});gsap.set('#arrow',{xPercent:-100});gsap.set('.btnwrap .btn',{yPercent:-100});gsap.set('#onrot',{opacity:0,y:20});gsap.set('#ov',{yPercent:0,display:'block'});gsap.set('#stage',{scale:.9});}
@@ -243,7 +243,7 @@ else{
   gsap.to('#ov',{yPercent:100,delay:.2,duration:1.5,ease:e,onComplete:()=>gsap.set('#ov',{display:'none'})});gsap.to('#stage',{scale:1,delay:.4,duration:1.5,ease:e});
   gsap.to(['#arrow','.btnwrap .btn'],{xPercent:0,yPercent:0,delay:.4,duration:1.5,ease:e});gsap.to('#onrot',{opacity:1,y:0,delay:.6,duration:1.5,ease:e});gsap.to('#who .ch',{yPercent:0,delay:.4,duration:1.5,ease:e,stagger:.005});gsap.delayedCall(1.7,()=>lock(false));}
  function intro(){lock(true);/* ScrollTrigger keeps its own scroll memory and resets scrollRestoration, so clear both */ScrollTrigger.clearScrollMemory('manual');scrollTo(0,0);hideHero();const p=paths(),lp=$('#lpath');lp.setAttribute('d',p.from);
-  $('#lsvg').setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight*1.3}`);gsap.set(loader,{display:'block',yPercent:0});gsap.set('#loader .lw',{yPercent:100,opacity:1});
+  $('#lsvg').setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight*1.3}`);gsap.set(loader,{display:'block',yPercent:0});loader.classList.add('drawn');gsap.set('#loader .lw',{yPercent:100,opacity:1});
   gsap.fromTo('#loader .lt',{opacity:0},{opacity:1,duration:1,ease:'circ.inOut'});
   gsap.to('#loader .lw',{yPercent:0,duration:1,ease:'power2.inOut',delay:.5,stagger:.1,onComplete:()=>gsap.to('#loader .lw',{delay:1.2,opacity:0,duration:1,ease:'power2.inOut'})});
   const tl=gsap.timeline();tl.to(loader,{delay:3,yPercent:-100,duration:1,ease:'power2.inOut',onStart:()=>setTimeout(heroIn,120)});
