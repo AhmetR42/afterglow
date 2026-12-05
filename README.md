@@ -1,0 +1,50 @@
+# Afterglow
+
+**The songs I keep playing.** A personal music page where every song takes over the room: its colour, its typeface, the way its words arrive and the tempo everything pulses to.
+
+**Live:** https://ahmetr42.github.io/afterglow/
+
+![Afterglow hero](docs/hero.jpg)
+
+## What it does
+
+- **Four artists, 13 songs:** Low Roar, Tame Impala, Cage the Elephant and Arctic Monkeys.
+- **Best part first.** Clicking a song starts Spotify's official player at the moment I like most.
+- **The room follows the song.** The background colour, the light, the font and the entrance animation all change per song. The pulse runs at the song's BPM and is locked to the player's position.
+- **Sections:** an intro loader, a hero stage of artist columns, a pinned sideways gallery, a scrolling song wall, a tempo map (every song placed by BPM, each dot pulsing at its own speed), liner notes and an outro that fills with colour.
+- **EN / NL** language toggle.
+
+## Tech
+
+Plain HTML, CSS and JavaScript, with no build step.
+
+- [GSAP 3.12](https://gsap.com) + ScrollTrigger for the intro, pinned gallery and scroll effects
+- [Spotify iFrame API](https://developer.spotify.com/documentation/embeds/references/iframe-api) for playback: `loadUri(uri, false, startAt)` and `playback_update` events drive the beat sync
+- CSS container queries, `clip-path` / `filter` keyframes for the 11 lyric-line entrances
+- `prefers-reduced-motion` respected throughout
+
+```
+index.html
+assets/
+  app.js        page logic: stage, gallery, wall, tempo map, player
+  songs.js      songs, Spotify ids, best-part second, per-song style
+  style.css
+  fonts.css     self-hosted fonts
+  fonts/        woff2 files (SIL Open Font License)
+  vendor/       GSAP (GreenSock standard licence)
+```
+
+Run it locally with any static server, for example `python3 -m http.server`, then open http://localhost:8000.
+
+## Music, privacy and rights
+
+- **No audio is hosted here.** Music plays only through Spotify's official embedded player, under Spotify's own licences. Without a Spotify login, Spotify plays a 30-second preview.
+- **No lyrics.** Song lyrics are copyrighted, so each song shows short notes I wrote myself instead.
+- **Privacy:** the page sets no cookies and has no analytics. Fonts are self-hosted, so visitors make no request to Google. Spotify's player loads only after a visitor presses play, and the player itself may set Spotify cookies.
+- Not affiliated with Spotify or any of the artists. Song titles belong to their artists and labels.
+
+## Credits
+
+- The intro loader curve and the hero to panel slide-over were inspired by [Ebraheem Alhetari's portfolio](https://github.com/Hetari/portfolio) (UI design by Huy Nguyen) and rebuilt from scratch in plain JavaScript.
+- Fonts: Inter, Instrument Serif, Fraunces, Cormorant Garamond, DM Serif Display, Cinzel, Syne, Unbounded, Anton, Bebas Neue, Caveat, Space Mono and Special Elite, all from Google Fonts under the SIL Open Font License.
+- GSAP by GreenSock, used under its standard no-charge licence.
