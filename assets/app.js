@@ -2,8 +2,8 @@
 {
 const A=window.AFTERGLOW_SONGS;
 const T={
- en:{loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.',cta:'Start listening',onrot:'artists on rotation',what:'Artists',lab:'artists · 13 songs',subp:'Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify"},
- nl:{loading:'Laden…',nav1:'Artiesten',nav2:'Nummers',nav3:'Tempo',nav4:'Credits',play:'Afspelen',pause:'Pauze',who:'De artiesten waar ik steeds naar terugkeer, op repeat. Ga over een kolom om het te voelen, klik om het mooiste stuk te horen.',cta:'Begin met luisteren',onrot:'artiesten in rotatie',what:'Artiesten',lab:'artiesten · 9 nummers',subp:'Vier artiesten, een paar nummers per artiest. Elk nummer begint bij het mooiste stuk, en de hele ruimte neemt de kleur, het lettertype en het tempo over.',wallk:'Op repeat',wallh:'Nummers die blijven',wallh2:'na het nummer.',tempoh:'Tempokaart',tempop:'Elk nummer geplaatst op tempo. Elke stip pulseert op de eigen BPM van het nummer. Klik om af te spelen.',now:'Geselecteerd',notesm:'Streamt via Spotify',fine:'Muziek speelt via de officiële speler van Spotify, dus deze site host geen audiobestanden. Zonder Spotify-login speelt elk nummer een fragment van 30 seconden. Titels, artwork en audio zijn van de artiesten en labels.',foot:'De nummers die ik steeds opnieuw draai, door Ahmet.',replay:'Intro opnieuw',listen:'Luister op Spotify',best:'Mooiste stuk',mood:'Sfeer',fallback:"De speler kon hier niet laden. Open het nummer op Spotify"}
+ en:{privacy:'No tracking. Spotify loads only when you press play. Not affiliated with Spotify or the artists.',dnote:'Plays through Spotify’s player, which may set its own cookies.',sync:'Sync to the bass',syncon:'Synced to the bass',syncnone:'No sound was shared. Try again and tick “Also share tab audio”.',synchelp:'Your browser will ask to share this tab: tick “Also share tab audio”. The sound is analysed on your device only, never recorded or sent.',loading:'Loading…',nav1:'Artists',nav2:'Songs',nav3:'Tempo',nav4:'Credits',play:'Play',pause:'Pause',who:'The artists I keep coming back to, on repeat. Hover a column to feel it, click to hear the best part.',cta:'Start listening',onrot:'artists on rotation',what:'Artists',lab:'artists · 13 songs',subp:'Four artists, a few songs each. Every song starts at its best part, and the whole room takes on its colour, its typeface and its tempo.',wallk:'On repeat',wallh:'Songs that stay',wallh2:'after the song.',tempoh:'Tempo map',tempop:"Every song placed by its speed. Each dot pulses at the song's own BPM. Click one to play it.",now:'Selected',notesm:'Streams via Spotify',fine:"Music plays through Spotify's official player, so no audio files are hosted on this site. Without a Spotify login, each song plays a 30-second preview. Song titles, artwork and audio belong to their artists and labels.",foot:'The songs I keep playing, by Ahmet.',replay:'Replay intro',listen:'Listen on Spotify',best:'Best part',mood:'Mood',fallback:"The player could not load here. Open the song on Spotify"},
+ nl:{privacy:'Geen tracking. Spotify laadt pas als je op afspelen drukt. Niet verbonden aan Spotify of de artiesten.',dnote:'Speelt via de speler van Spotify, die eigen cookies kan plaatsen.',sync:'Volg de bas',syncon:'Volgt de bas',syncnone:'Er werd geen geluid gedeeld. Probeer opnieuw en vink “Ook tabbladaudio delen” aan.',synchelp:'Je browser vraagt om dit tabblad te delen: vink “Ook tabbladaudio delen” aan. Het geluid wordt alleen op je apparaat geanalyseerd, nooit opgenomen of verstuurd.',loading:'Laden…',nav1:'Artiesten',nav2:'Nummers',nav3:'Tempo',nav4:'Credits',play:'Afspelen',pause:'Pauze',who:'De artiesten waar ik steeds naar terugkeer, op repeat. Ga over een kolom om het te voelen, klik om het mooiste stuk te horen.',cta:'Begin met luisteren',onrot:'artiesten in rotatie',what:'Artiesten',lab:'artiesten · 9 nummers',subp:'Vier artiesten, een paar nummers per artiest. Elk nummer begint bij het mooiste stuk, en de hele ruimte neemt de kleur, het lettertype en het tempo over.',wallk:'Op repeat',wallh:'Nummers die blijven',wallh2:'na het nummer.',tempoh:'Tempokaart',tempop:'Elk nummer geplaatst op tempo. Elke stip pulseert op de eigen BPM van het nummer. Klik om af te spelen.',now:'Geselecteerd',notesm:'Streamt via Spotify',fine:'Muziek speelt via de officiële speler van Spotify, dus deze site host geen audiobestanden. Zonder Spotify-login speelt elk nummer een fragment van 30 seconden. Titels, artwork en audio zijn van de artiesten en labels.',foot:'De nummers die ik steeds opnieuw draai, door Ahmet.',replay:'Intro opnieuw',listen:'Luister op Spotify',best:'Mooiste stuk',mood:'Sfeer',fallback:"De speler kon hier niet laden. Open het nummer op Spotify"}
 };
 let lang='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -12,7 +12,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const light=(c,o=.3)=>{const k=(1+2*o)/2.6,P=v=>((-o+(1+2*o)*v/100+.8)/2.6*100).toFixed(1)+'%',Z=v=>(v*k).toFixed(1)+'%';
  return `radial-gradient(${Z(40)} ${Z(50)} at ${P(35)} ${P(35)},${c[1]} 0%,transparent 70%),radial-gradient(${Z(45)} ${Z(45)} at ${P(75)} ${P(70)},${c[2]}cc 0%,transparent 70%),radial-gradient(${Z(60)} ${Z(60)} at ${P(20)} ${P(85)},${c[1]}88 0%,transparent 70%),${c[0]}`;};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const split=el=>{const t=el.textContent.trim();el.innerHTML=t.split(' ').map(w=>`<span class="word">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ');};
+const split=el=>{const t=el.textContent.trim();el.innerHTML=t.split(' ').map(w=>`<span class="word">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ');el.querySelectorAll('.ch').forEach((c,i)=>c.style.setProperty('--i',i));};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHARFX={type:1,wave:1,shake:1,flicker:1,fall:1};
 const fstyle=s=>`font-family:${s.font};font-weight:${s.w};font-style:${s.it?'italic':'normal'};text-transform:${s.up?'uppercase':'none'};--fs:${s.fs||1};--song:${s.c[1]};letter-spacing:${s.ls||'normal'}`;
@@ -138,11 +138,42 @@ function notes(){let n=0;$('#tracks').innerHTML=all.map(o=>{const s=o.s,a=A[o.a]
  const s=cur();$$('.trk').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));}
 notes();
 
+/* ===== bass: the meters follow the low end =====
+   With the visitor's OK the tab's own sound is analysed (35–250 Hz, five bands) right here in the browser.
+   Without it, a kick pattern from the song's tempo stands in: strong on beat 1, a little less on 3, softer on 2 and 4. */
+const bass={live:false,ctx:null,an:null,buf:null,stream:null,disp:new Float32Array(5),avg:new Float32Array(5)};
+const BANDS=[[35,60],[60,90],[90,130],[130,180],[180,250]];
+const syncBtn=$('#docksync'),syncMsg=$('#syncmsg'),dl=$$('.dlive i');
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&matchMedia('(pointer:fine)').matches))syncBtn.hidden=true;
+function say(k){if(k){syncMsg.dataset.i=k;syncMsg.textContent=T[lang][k];}else{delete syncMsg.dataset.i;syncMsg.textContent='';}}
+function syncLabel(){const l=syncBtn.querySelector('[data-i]');l.dataset.i=bass.live?'syncon':'sync';l.textContent=T[lang][l.dataset.i];syncBtn.setAttribute('aria-pressed',bass.live);}
+function stopSync(){if(bass.stream)bass.stream.getTracks().forEach(t=>t.stop());if(bass.ctx)bass.ctx.close().catch(()=>{});Object.assign(bass,{live:false,ctx:null,an:null,stream:null});bass.avg.fill(0);syncLabel();}
+async function startSync(){say('synchelp');let st;
+ try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',systemAudio:'include'});}
+ catch(e){say('');return;}
+ st.getVideoTracks().forEach(t=>t.stop());
+ if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());say('syncnone');return;}
+ const ctx=new AudioContext(),an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=.4;
+ ctx.createMediaStreamSource(st).connect(an);ctx.resume().catch(()=>{});
+ Object.assign(bass,{live:true,ctx,an,stream:st,buf:new Uint8Array(an.frequencyBinCount)});
+ st.getAudioTracks()[0].addEventListener('ended',stopSync);say('');syncLabel();}
+syncBtn.addEventListener('click',()=>bass.live?stopSync():startSync());
+let bt=performance.now();
+function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=sp.cur===s&&at!=null;
+ if(bass.live&&bass.an){bass.an.getByteFrequencyData(bass.buf);const w=bass.ctx.sampleRate/bass.an.fftSize;
+  BANDS.forEach(([a,b],k)=>{let m=0,n=0;for(let j=Math.max(1,Math.floor(a/w));j<=Math.ceil(b/w);j++){m+=bass.buf[j];n++;}const v=m/n/255;
+   bass.avg[k]+=(v-bass.avg[k])*Math.min(1,dt/500);
+   const t=Math.max(0,Math.min(1,(v-bass.avg[k])*4+v*.3));bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.7:Math.min(1,dt/110));});}
+ else{const beat=60/s.bpm,tt=on?at:0,n=Math.floor(tt/beat),ph=((tt/beat)%1+1)%1,acc=n%4===0?1:n%2===0?.8:.55;
+  const kick=on&&!reduce?Math.exp(-ph*4.5)*acc:0;
+  for(let k=0;k<5;k++){const t=kick*(1-k*.14);bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.6:Math.min(1,dt/110));}}
+ dl.forEach((x,k)=>x.style.setProperty('--h',bass.disp[k].toFixed(3)));}
+
 /* ===== frame loop: beat, light, lyric ===== */
 const sb=$$('.sound .bars i');let env=0,avg=0;
 function frame(now){
  const at=clipTime();
- sb.forEach((x,k)=>x.style.height=(at!=null?3+Math.abs(Math.sin(now/180+k*1.4))*9:3)+'px');
+ bassTick(now,at);sb.forEach((x,k)=>x.style.height=(3+bass.disp[k%5]*9).toFixed(1)+'px');
  A.forEach((a,i)=>{const s=a.songs[st[i]],c=cols[i],g=cards[i];const beat=60000/s.bpm,el=Math.max(0,now-t0[i]);
   const live=sp.cur===s&&at!=null;
   const ph=live?((at*s.bpm/60)%1+1)%1:(el%beat)/beat;
@@ -150,7 +181,7 @@ function frame(now){
   const tt=live?((at%s.dur)+s.dur)%s.dur:(el/1000)%s.dur;
   if(i==active)document.documentElement.style.setProperty('--lp',p.toFixed(3));
   c.style.setProperty('--p',p);if(!reduce)c.style.setProperty('--r',(Math.sin(el/2600)*8).toFixed(2)+'deg');/* a slow sway, not a full spin: narrow columns can't hide a spinning layer's corners */
-  c.querySelectorAll('.meter i').forEach((x,k)=>x.style.setProperty('--h',Math.abs(Math.sin(Math.floor(el/beat)*1.7+k*1.3))*p));
+  c.querySelectorAll('.meter i').forEach((x,k)=>x.style.setProperty('--h',i==active?bass.disp[k].toFixed(3):0));
   const L=lineAt(s,tt),key=s.id+'-'+L.k+(L.rest?'r':'');
   const ly=c.querySelector('.ly');ly.style.setProperty('--p',p);
   if(c._k!==key){const fresh=!c._k||c._k.split('-')[0]+'-'+c._k.split('-')[1].replace('r','')!==s.id+'-'+L.k;c._k=key;
@@ -226,7 +257,7 @@ else{
    glide into the next song's colours. No flashes. */
 {
 const cv=$('#viz'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
-let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.45,speed=1,clock=0;
+let W=0,Hh=0,dpr=1,stripes=null,last=performance.now(),seen=null,swap=-1e9,level=.45,speed=1,clock=0,bsm=0;
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
 const col={deep:[0,0,0],mid:[0,0,0],hi:[0,0,0],tint:[0,0,0]};
 const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
@@ -260,7 +291,8 @@ function viz(now){
  clock+=dt/1000*speed;
  const tr=Math.min(1,(now-swap)/2400),settle=tr<1?1-.35*Math.sin(Math.PI*tr):1;
  const breathe=reduce?1:1+.05*Math.sin(now/2600);
- const hz=Math.round(Hh*.66),amp=Hh*.34*level*settle*breathe;
+ bsm+=((bass.live?(bass.disp[0]+bass.disp[1])/2:0)-bsm)*(1-Math.exp(-dt/240));
+ const hz=Math.round(Hh*.66),amp=Hh*.34*level*settle*breathe*(1+.16*bsm);
  /* sky and a still sun */
  const sky=cx.createLinearGradient(0,0,0,Hh);sky.addColorStop(0,css(col.tint,1));sky.addColorStop(.55,css(col.deep,1));sky.addColorStop(1,css(col.tint,1));
  cx.fillStyle=sky;cx.fillRect(0,0,W,Hh);
@@ -279,5 +311,13 @@ function viz(now){
  cx.fillStyle=css(col.hi,.18+.08*level);cx.fillRect(0,hz,W,1);
  requestAnimationFrame(viz);}
 requestAnimationFrame(viz);
+}
+/* ===== title: letters near the pointer lift a little ===== */
+{
+const nm=$('.name');let raf=0,px=-1e4,py=-1e4;
+const lift=()=>{raf=0;nm.querySelectorAll('.ch').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(px-(r.left+r.width/2),(py-(r.top+r.height/2))*.6);c.style.setProperty('--lift',Math.max(0,1-d/260).toFixed(3));});};
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(lift);},{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{px=py=-1e4;if(!raf)raf=requestAnimationFrame(lift);});}
 }
 }
