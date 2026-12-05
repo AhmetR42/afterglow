@@ -7,7 +7,10 @@ const T={
 };
 let lang='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const light=c=>`radial-gradient(40% 50% at 35% 35%,${c[1]} 0%,transparent 70%),radial-gradient(45% 45% at 75% 70%,${c[2]}cc 0%,transparent 70%),radial-gradient(60% 60% at 20% 85%,${c[1]}88 0%,transparent 70%),${c[0]}`;
+/* the light layer is much larger than its card (inset -80%) so it can rotate without its edges showing;
+   blob positions are given in the old layer's space (inset -o) and mapped into the big one */
+const light=(c,o=.3)=>{const k=(1+2*o)/2.6,P=v=>((-o+(1+2*o)*v/100+.8)/2.6*100).toFixed(1)+'%',Z=v=>(v*k).toFixed(1)+'%';
+ return `radial-gradient(${Z(40)} ${Z(50)} at ${P(35)} ${P(35)},${c[1]} 0%,transparent 70%),radial-gradient(${Z(45)} ${Z(45)} at ${P(75)} ${P(70)},${c[2]}cc 0%,transparent 70%),radial-gradient(${Z(60)} ${Z(60)} at ${P(20)} ${P(85)},${c[1]}88 0%,transparent 70%),${c[0]}`;};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const split=el=>{const t=el.textContent.trim();el.innerHTML=t.split(' ').map(w=>`<span class="word">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ');};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,8 +84,8 @@ const cur=()=>A[active].songs[st[active]];
 function select(i,j,play=true){const changed=st[i]!==j;st[i]=j;if(changed)t0[i]=performance.now();active=i;
  const s=A[i].songs[j];document.body.style.backgroundColor=s.tint;document.documentElement.style.setProperty('--song',s.c[1]);
  cols.forEach((c,k)=>{c.classList.toggle('on',k==i);});
- const c=cols[i];c.style.setProperty('--bgimg',light(s.c));c.querySelectorAll('.chip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));c._k=null;
- const g=cards[i];if(g){g.querySelector('.gmove').style.setProperty('--bgimg',light(s.c));g.querySelectorAll('.gchip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));g._k=null;g.querySelector('.gsong').textContent=s.t+' · '+s.bpm+' BPM';}
+ const c=cols[i];c.style.setProperty('--bgimg',light(s.c));c.style.setProperty('--deep',s.c[0]);c.querySelectorAll('.chip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));c._k=null;
+ const g=cards[i];if(g){g.querySelector('.gmove').style.setProperty('--bgimg',light(s.c,.15));g.style.setProperty('--deep',s.c[0]);g.querySelectorAll('.gchip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));g._k=null;g.querySelector('.gsong').textContent=s.t+' · '+s.bpm+' BPM';}
  $$('.dot').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));$$('.trk').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));
  $('#nowt').textContent=s.t+' · '+A[i].name;
  if(play)playSong(s);}
@@ -90,7 +93,7 @@ const playing=s=>sp.cur===s&&!sp.paused;
 
 /* ===== hero stage ===== */
 const stage=$('#stage');
-stage.innerHTML=A.map((a,i)=>`<div class="col" tabindex="0" style="--bgimg:${light(a.songs[0].c)}">
+stage.innerHTML=A.map((a,i)=>`<div class="col" tabindex="0" style="--bgimg:${light(a.songs[0].c)};--deep:${a.songs[0].c[0]}">
  <div class="lwrap"><div class="light"></div></div><div class="scrim"></div><div class="meter">${'<i></i>'.repeat(5)}</div>
  <div class="vname">${esc(a.name)}</div>
  <div class="body"><p class="artist">${esc(a.name)}</p><div class="song"></div><p class="ly"></p>
@@ -101,7 +104,7 @@ cols.forEach((c,i)=>{c.addEventListener('mouseenter',()=>{clearTimeout(hoverT);h
  c.querySelectorAll('.chip').forEach((b,j)=>b.addEventListener('click',e=>{e.stopPropagation();select(i,j);}));});
 
 /* ===== gallery ===== */
-$('#gtrack').innerHTML=A.map((a,i)=>`<article class="gcard"><div class="glight"><div class="gmove" style="--bgimg:${light(a.songs[0].c)}"></div></div><div class="gscrim"></div>
+$('#gtrack').innerHTML=A.map((a,i)=>`<article class="gcard" style="--deep:${a.songs[0].c[0]}"><div class="glight"><div class="gmove" style="--bgimg:${light(a.songs[0].c,.15)}"></div></div><div class="gscrim"></div>
  <div class="gtop"><span>0${i+1}</span><span class="tag">${esc(a.mood)}</span></div>
  <div class="gtext"><div><h3 class="gname">${esc(a.name)}</h3><div class="gsong"></div><p class="ly"></p></div>
  <div class="gsongs">${a.songs.map((s,j)=>`<button class="gchip" aria-pressed="${j==0}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${esc(s.t)}</button>`).join('')}</div></div></article>`).join('');
@@ -146,7 +149,7 @@ function frame(now){
   const p=reduce?0:Math.exp(-ph*5)*(live?1:(i==active?.55:.25));
   const tt=live?((at%s.dur)+s.dur)%s.dur:(el/1000)%s.dur;
   if(i==active)document.documentElement.style.setProperty('--lp',p.toFixed(3));
-  c.style.setProperty('--p',p);if(!reduce)c.style.setProperty('--r',(el/400%360)+'deg');
+  c.style.setProperty('--p',p);if(!reduce)c.style.setProperty('--r',(Math.sin(el/2600)*8).toFixed(2)+'deg');/* a slow sway, not a full spin: narrow columns can't hide a spinning layer's corners */
   c.querySelectorAll('.meter i').forEach((x,k)=>x.style.setProperty('--h',Math.abs(Math.sin(Math.floor(el/beat)*1.7+k*1.3))*p));
   const L=lineAt(s,tt),key=s.id+'-'+L.k+(L.rest?'r':'');
   const ly=c.querySelector('.ly');ly.style.setProperty('--p',p);
