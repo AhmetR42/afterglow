@@ -2,6 +2,12 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.2.1 (6 December 2026)
+
+- **Songs fade in.** When a song starts, the lights and meters swell up over the first three seconds and a soft glow in the song's colour blooms once from the bottom of the screen. (The sound itself cannot fade: Spotify's player has no volume control.)
+- **Section curtain** now dissolves in place after it rises, instead of sweeping on.
+- **Phones:** tapping an artist opens it smoothly instead of at once, and the blue tap box some phones drew over it is gone.
+
 ## v1.2 (6 December 2026)
 
 - **Studio: pick the part from the player.** Play a song, move to your favourite moment in the Spotify player and press "Use this moment"; the page then starts that song there. (Needs a Spotify sign-in in that browser, because logged-out visitors only get Spotify's fixed 30-second preview.)

@@ -103,14 +103,15 @@ html.menuon .menubtn span:last-child{transform:translateY(-3px) rotate(-45deg)}
  box-shadow:0 -2px 0 color-mix(in srgb,var(--song) 85%,transparent),0 -30px 90px -10px color-mix(in srgb,var(--song) 40%,transparent);
  transition:transform .64s cubic-bezier(.76,0,.24,1),border-radius .64s cubic-bezier(.76,0,.24,1),box-shadow .64s}
 .curtain.in{transform:none;border-radius:0}
-.curtain.out{transform:translateY(-102%);border-radius:0 0 50% 50%/0 0 12vh 12vh;box-shadow:0 2px 0 color-mix(in srgb,var(--song) 85%,transparent),0 30px 90px -10px color-mix(in srgb,var(--song) 40%,transparent);transition-duration:.78s}
+.curtain.out{opacity:0;transition:opacity .7s cubic-bezier(.33,0,.2,1)}
 .curtain .cin{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px;text-align:center}
 .curtain .cn,.curtain .cw{display:block;overflow:clip;padding-bottom:.06em}
 .curtain .cni{display:block;font:400 14px/1 'Space Mono',monospace;color:var(--song)}
 .curtain .cwi{display:block;font:600 clamp(44px,10vw,128px)/1 Inter,sans-serif;letter-spacing:-.045em;color:var(--ink)}
 .curtain .cni,.curtain .cwi{transform:translateY(110%);transition:transform .7s var(--glide) .2s}
 .curtain.in .cni,.curtain.in .cwi{transform:none}
-.curtain.out .cni,.curtain.out .cwi{transform:translateY(-110%);transition:transform .45s cubic-bezier(.76,0,.24,1) 0s}
+.curtain .cin{transition:filter .7s,transform .7s var(--glide)}
+.curtain.out .cin{filter:blur(10px);transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){.menu,.mlinks a span,.mlinks a i,.menubtn span{transition:none!important}}
 /* hero */
 .hero-sec{margin-bottom:-100svh}
@@ -532,3 +533,8 @@ html.gswipe .gcard{width:calc(100vw - 48px);height:min(70svh,560px);scroll-snap-
 html.gswipe .gtext{opacity:1!important;transform:none!important}
 @media(max-width:760px){.sound{width:38px;padding:0;justify-content:center}.npbtn{display:none}.menubtn{display:inline-block}}
 @media(max-width:380px){.logo>span{display:none}}
+.bloom{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(120% 80% at 50% 105%,color-mix(in srgb,var(--song) 55%,transparent),transparent 65%)}
+.bloom.go{animation:bloom 2.8s cubic-bezier(.33,0,.2,1) forwards}
+@keyframes bloom{0%{opacity:0}30%{opacity:.32}100%{opacity:0}}
+html{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.col{transition:flex .75s var(--expo),min-height .75s var(--expo),background-color 1.2s}}

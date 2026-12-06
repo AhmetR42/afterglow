@@ -183,19 +183,23 @@ function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=s
  if(nowOpen){const SN=bass.spec.length;
   for(let j=0;j<SN;j++){const pos=j/(SN-1)*4,k=Math.min(3,Math.floor(pos)),f=pos-k;
    const t=(bass.disp[k]*(1-f)+bass.disp[k+1]*f)*(.8+.35*Math.sin(j*2.1+now/650))*(1-j/SN*.25);bass.spec[j]+=(t-bass.spec[j])*(t>bass.spec[j]?.8:Math.min(1,dt/100));}}
- dl.forEach((x,k)=>x.style.setProperty('--h',bass.disp[k].toFixed(3)));
- const kv=Math.max(bass.disp[0],bass.disp[1]);if(Math.abs(kv-lastKick)>.01){lastKick=kv;document.documentElement.style.setProperty('--kick',kv.toFixed(3));}}
+ dl.forEach((x,k)=>x.style.setProperty('--h',(bass.disp[k]*(typeof fin==='number'?fin:1)).toFixed(3)));
+ const kv=Math.max(bass.disp[0],bass.disp[1])*(typeof fin==='number'?fin:1);if(Math.abs(kv-lastKick)>.01){lastKick=kv;document.documentElement.style.setProperty('--kick',kv.toFixed(3));}}
 
 /* ===== frame loop: beat, light, lyric ===== */
 const sb=$$('.sound .bars i');let env=0,avg=0;
+/* songs fade in: the lights and meters swell up over the first seconds, and a soft glow in the song colour blooms once */
+let fin=1,finSong=null,finT=0;const bloomEl=$('#bloom');
 function frame(now){
  const at=clipTime();
- bassTick(now,at);sb.forEach((x,k)=>x.style.height=(3+bass.disp[k%5]*9).toFixed(1)+'px');
+ {const k=at!=null?sp.cur:null;if(k!==finSong){finSong=k;if(k){finT=now;if(bloomEl&&!reduce){bloomEl.classList.remove('go');void bloomEl.offsetWidth;bloomEl.classList.add('go');}}}
+  const x=Math.min(1,(now-finT)/3200);fin=reduce?1:1-Math.pow(1-x,3);}
+ bassTick(now,at);sb.forEach((x,k)=>x.style.height=(3+bass.disp[k%5]*fin*9).toFixed(1)+'px');
  A.forEach((a,i)=>{const s=a.songs[st[i]],c=cols[i],g=cards[i];const beat=60000/s.bpm,el=Math.max(0,now-t0[i]);
   const live=sp.cur===s&&at!=null;
   const ph=live?((at*s.bpm/60)%1+1)%1:(el%beat)/beat;
   /* the light pulses only while this song is actually playing; at rest everything holds still */
-  const p=reduce||!live?0:Math.exp(-ph*5);
+  const p=reduce||!live?0:Math.exp(-ph*5)*fin;
   const tt=live?((at%s.dur)+s.dur)%s.dur:(el/1000)%s.dur;
   if(i==active)document.documentElement.style.setProperty('--lp',p.toFixed(3));
   c.style.setProperty('--p',p);if(!reduce)c.style.setProperty('--r',(Math.sin(el/2600)*8).toFixed(2)+'deg');/* a slow sway, not a full spin: narrow columns can't hide a spinning layer's corners */
