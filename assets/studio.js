@@ -8,9 +8,9 @@ const S={
   name:'Your name',bio:'One line about your taste',accent:'Your colour',startq:'How do you want to start?',startfrom:'Start from {o}’s page',startempty:'Start empty',
   artist:'Artist',mood:'Mood, one word',delart:'Remove this artist',addart:'Add an artist',paste:'Paste a Spotify song link',add:'Add song',
   play:'Play',pause:'Pause',songtitle:'Song title',nobpm:'no tempo yet',edit:'Edit',done:'Done',up:'Move up',delsong:'Remove this song',
-  best:'Best part starts at (m:ss)',tempo:'Tempo (BPM)',tap:'Tap',colour:'Colour',style:'Typeface and entrance',album:'Album (optional)',credit:'Credit (optional)',creditph:'Artist ft. someone',
+  best:'Best part starts at (m:ss)',tempo:'Tempo (BPM)',tap:'Tap along',colour:'Colour',style:'Typeface and entrance',album:'Album (optional)',credit:'Credit (optional)',creditph:'Artist ft. someone',
   notes:'Three short notes in your own words (no lyrics)',note1:'What it sounds like',note2:'When you play it',note3:'The moment you wait for',
-  taphelp:'Press play, then tap along with the beat a few times. That sets the tempo and locks the meters to it.',
+  taphelp:'Or play the song, go to your favourite moment in the player and press Use this moment.',sug:'Suggestions (a guess):',sugplay:'Play the song to see suggestions that fit its length.',s0:'Intro',s1:'First chorus',s2:'Middle',s3:'Last chorus',extra:'More options (optional)',tempohelp:'Tempo is how fast the song goes. Set it and the lights on the page pulse with the beat: press Tap along, then tap the button on every beat for a few seconds. Leave it empty and the lights simply glow.',pick:'Use this moment',pickplay:'Play the song first, then move to the part you want in the Spotify player.',pickpreview:'Spotify plays a fixed 30-second preview until you sign in at spotify.com in this browser, so a part cannot be picked from it. You can still type the time.',picked:'Best part now starts at {t}.',
   copy:'Copy link',share:'Share',qr:'QR code',view:'Open my page',copied:'Link copied. Anyone who opens it sees your page.',needsong:'Add at least one song first.',
   badlink:'That is not a Spotify song link. In Spotify, use Share, then Copy song link.',other:'Only song links work here, not {x} links.',dup:'That song is already on your page.',
   removed:'Removed.',undo:'Undo',tapping:'Playing. Now tap along with the beat.',tapped:'Tempo set to {b} BPM.',qrlong:'Your page is too big for a QR code. Share the link instead.',
@@ -20,9 +20,9 @@ const S={
   name:'Je naam',bio:'Eén regel over je smaak',accent:'Jouw kleur',startq:'Hoe wil je beginnen?',startfrom:'Begin met de pagina van {o}',startempty:'Begin leeg',
   artist:'Artiest',mood:'Sfeer, één woord',delart:'Verwijder deze artiest',addart:'Artiest toevoegen',paste:'Plak een Spotify-link van een nummer',add:'Toevoegen',
   play:'Afspelen',pause:'Pauze',songtitle:'Titel',nobpm:'nog geen tempo',edit:'Bewerk',done:'Klaar',up:'Omhoog',delsong:'Verwijder dit nummer',
-  best:'Mooiste stuk begint op (m:ss)',tempo:'Tempo (BPM)',tap:'Tik',colour:'Kleur',style:'Lettertype en entree',album:'Album (optioneel)',credit:'Credit (optioneel)',creditph:'Artiest ft. iemand',
+  best:'Mooiste stuk begint op (m:ss)',tempo:'Tempo (BPM)',tap:'Tik mee',colour:'Kleur',style:'Lettertype en entree',album:'Album (optioneel)',credit:'Credit (optioneel)',creditph:'Artiest ft. iemand',
   notes:'Drie korte notities in je eigen woorden (geen songteksten)',note1:'Hoe het klinkt',note2:'Wanneer je het draait',note3:'Het moment waar je op wacht',
-  taphelp:'Druk op afspelen en tik een paar keer mee op de beat. Zo zet je het tempo en lopen de meters ermee gelijk.',
+  taphelp:'Of speel het nummer af, ga in de speler naar je favoriete moment en druk op Gebruik dit moment.',sug:'Voorstellen (een gok):',sugplay:'Speel het nummer af voor voorstellen die bij de lengte passen.',s0:'Intro',s1:'Eerste refrein',s2:'Midden',s3:'Laatste refrein',extra:'Meer opties (optioneel)',tempohelp:'Tempo is hoe snel het nummer gaat. Zet je het, dan pulseren de lichten op de pagina mee op de beat: druk op Tik mee en tik een paar seconden op elke tel. Laat je het leeg, dan gloeien de lichten gewoon.',pick:'Gebruik dit moment',pickplay:'Speel het nummer eerst af en ga in de Spotify-speler naar het stuk dat je wilt.',pickpreview:'Spotify speelt een vast fragment van 30 seconden tot je in deze browser inlogt op spotify.com, dus daaruit kun je geen stuk kiezen. Je kunt de tijd wel intypen.',picked:'Het mooiste stuk begint nu op {t}.',
   copy:'Kopieer link',share:'Delen',qr:'QR-code',view:'Open mijn pagina',copied:'Link gekopieerd. Iedereen die hem opent, ziet je pagina.',needsong:'Voeg eerst minstens één nummer toe.',
   badlink:'Dat is geen Spotify-link van een nummer. Kies in Spotify Delen en dan Link naar nummer kopiëren.',other:'Alleen links naar nummers werken hier, geen {x}-links.',dup:'Dat nummer staat al op je pagina.',
   removed:'Verwijderd.',undo:'Ongedaan maken',tapping:'Speelt af. Tik nu mee op de beat.',tapped:'Tempo staat op {b} BPM.',qrlong:'Je pagina is te groot voor een QR-code. Deel de link.',
@@ -45,19 +45,26 @@ function songRow(r,i,j){const[id,title,bpm,,start,f,c,notes,album,credit]=r,k=i+
  return `<li class="sts" data-s="${j}" style="--c:#${esc(c)}">
  <div class="stsrow"><button type="button" class="stplay" data-act="play" aria-label="${esc(on?t('pause'):t('play'))}" aria-pressed="${on}"><span aria-hidden="true">${on?'❚❚':'▶'}</span></button>
   <input class="stt" data-f="title" value="${esc(title)}" maxlength="${LIM.title}" aria-label="${esc(t('songtitle'))}" style="${fontOf(f)}">
-  <span class="stbpm">${bpm?bpm+' BPM':esc(t('nobpm'))}</span>
+  <span class="stbpm">${bpm?bpm+' BPM':''}</span>
   <button type="button" class="stmore" data-act="more" aria-expanded="${isOpen}">${esc(isOpen?t('done'):t('edit'))}</button>
   ${j?`<button type="button" class="stico" data-act="up" aria-label="${esc(t('up'))}">↑</button>`:''}
   <button type="button" class="stico" data-act="delsong" aria-label="${esc(t('delsong'))}">×</button></div>
  <div class="stdet"${isOpen?'':' hidden'}>
-  <label>${esc(t('best'))}<input data-f="start" value="${mmss(start)}" inputmode="numeric" placeholder="1:30"></label>
-  <label>${esc(t('tempo'))}<span class="sttempo"><input type="number" min="40" max="220" data-f="bpm" value="${bpm||''}" placeholder="–"><button type="button" class="sttap" data-act="tap">${esc(t('tap'))}</button></span></label>
+  <label class="stbest">${esc(t('best'))}<span class="sttempo"><input data-f="start" value="${mmss(start)}" inputmode="numeric" placeholder="0:50"><button type="button" class="sttap stpick" data-act="pick">${esc(t('pick'))}</button></span></label>
+  <div class="stsug" data-sug="${k}">${sugs(k,start)}</div>
   <label>${esc(t('colour'))}<input type="color" data-f="colour" value="#${esc(c)}"></label>
+  <details class="stextra"><summary>${esc(t('extra'))}</summary><div class="stdet2">
   <label>${esc(t('style'))}<select data-f="style">${STYLES.map((x,n)=>`<option value="${n}"${n===f?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
+  <label>${esc(t('tempo'))}<span class="sttempo"><input type="number" min="40" max="220" data-f="bpm" value="${bpm||''}" placeholder="–"><button type="button" class="sttap" data-act="tap">${esc(t('tap'))}</button></span></label>
+  <p class="sthelp">${esc(t('tempohelp'))}</p>
   <label>${esc(t('album'))}<input data-f="album" value="${esc(album)}" maxlength="${LIM.album}"></label>
   <label>${esc(t('credit'))}<input data-f="credit" value="${esc(credit)}" maxlength="${LIM.credit}" placeholder="${esc(t('creditph'))}"></label>
-  <fieldset class="stnotes"><legend>${esc(t('notes'))}</legend>${[0,1,2].map(n=>`<input data-f="note" data-k="${n}" value="${esc((notes||[])[n]||'')}" maxlength="${LIM.note}" placeholder="${esc(t('note'+(n+1)))}">`).join('')}</fieldset>
-  <p class="sthelp">${esc(t('taphelp'))}</p></div></li>`;}
+  <fieldset class="stnotes"><legend>${esc(t('notes'))}</legend>${[0,1,2].map(n=>`<input data-f="note" data-k="${n}" value="${esc((notes||[])[n]||'')}" maxlength="${LIM.note}" placeholder="${esc(t('note'+(n+1)))}">`).join('')}</fieldset></div></details></li>`;}
+/* suggested best parts: Afterglow may not analyse Spotify audio, so these are guesses from where songs usually peak.
+   With the song playing (and signed in) they follow its real length; otherwise typical times are offered */
+function sugTimes(k){const A=app(),d=pv&&pv.k===k&&A.sp.cur===pv.song&&!A.sp.preview&&A.sp.dur>40?A.sp.dur:0;
+ return {known:!!d,list:(d?[0,.27,.5,.72].map(x=>Math.round(d*x/5)*5):[0,50,95,140]).map((v,n)=>[v,'s'+n])};}
+function sugs(k,start){const g=sugTimes(k);return `<span class="sthelp">${esc(t('sug'))}</span><span class="stchips">${g.list.map(([v,l])=>`<button type="button" class="stchip${v===start?' on':''}" data-act="sug" data-v="${v}">${esc(t(l))} <b>${mmss(v)}</b></button>`).join('')}</span><span class="sthelp">${esc(t('taphelp'))}</span>`;}
 function artistCard(a,i){const[name,mood,songs]=a;
  return `<article class="sta" data-a="${i}">
  <div class="stahead"><input class="stname" data-f="aname" value="${esc(name)}" placeholder="${esc(t('artist'))}" aria-label="${esc(t('artist'))}" maxlength="${LIM.artist}">
@@ -102,7 +109,7 @@ root.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,
  if(!p){say('badlink');return;}if(p.other){say('other',{x:p.other});return;}
  if(D[1].some(x=>x[2].some(r=>r[0]===p.id))){say('dup');return;}if(a[2].length>=LIM.songs)return;
  const used=D[1].flatMap(x=>x[2].map(r=>r[5]));let f=0;while(used.includes(f)&&f<STYLES.length-1)f++;
- const row=[p.id,'…',0,0,0,f,AG.colourFor(p.id),[],'',''];a[2].push(row);inp.value='';openRow=i+'-'+(a[2].length-1);save();redraw();
+ const row=[p.id,'…',0,0,50,f,AG.colourFor(p.id),[],'',''];a[2].push(row);inp.value='';openRow=i+'-'+(a[2].length-1);save();redraw();
  const tt=await title(p.id);if(row[1]==='…'){row[1]=tt||t('untitled');save();redraw();}
  root.querySelector(`[data-a="${i}"] .stadd input`)?.focus({preventScroll:true});});
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const act=b.dataset.act,{i,j}=where(b),A=app();
@@ -124,6 +131,11 @@ root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
    r[2]=Math.round(bpm);const beat=60/r[2];r[3]=Math.round(((tc%beat)+beat)%beat*100)/100;pv.song.bpm=r[2];pv.song.off=r[3];
    const li=b.closest('.sts');li.querySelector('[data-f="bpm"]').value=r[2];li.querySelector('.stbpm').textContent=r[2]+' BPM';say('tapped',{b:r[2]});save();}
   return;}
+ if(act==='sug'){const k=i+'-'+j,r=D[1][i][2][j],v=+b.dataset.v;r[4]=v;b.closest('.sts').querySelector('[data-f="start"]').value=mmss(v);b.parentNode.querySelectorAll('.stchip').forEach(x=>x.classList.toggle('on',x===b));
+  if(pv&&pv.k===k&&A.sp.cur===pv.song){pv.song.start=v;if(!A.sp.preview)A.sp.ctrl.seek(v);}else{pv={k,song:songOf(i,j)};A.playSong(pv.song);setTimeout(redraw,400);}save();return;}
+ if(act==='pick'){const k=i+'-'+j,r=D[1][i][2][j];if(!(pv&&pv.k===k&&A.sp.cur===pv.song)){say('pickplay');return;}if(A.sp.preview){say('pickpreview');return;}
+  const pos=Math.max(0,Math.round(A.sp.pos+(A.sp.paused?0:(performance.now()-A.sp.stamp)/1000)));r[4]=pos;pv.song.start=pos;
+  b.closest('.sts').querySelector('[data-f="start"]').value=mmss(pos);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');say('picked',{t:mmss(pos)});save();return;}
  if(act==='copy'||act==='view'||act==='qr'){const p=AG.validate(JSON.parse(JSON.stringify(D)));if(!p){say('needsong');return;}const url=await AG.link(p);
   if(act==='view'){store.set(D);location.href=url;location.reload();return;}
   if(act==='copy'){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:(p[0]||'My')+' · Afterglow',url});return;}catch(err){if(err&&err.name==='AbortError')return;}}
@@ -138,7 +150,8 @@ function openStudio(){const A=app();if(!A||open)return;open=true;back=document.a
 function close(){if(!open)return;open=false;root.classList.remove('in');document.documentElement.classList.remove('ston');app().unpark&&app().unpark();store.set(D||null);if(!D)try{localStorage.removeItem(KEY);}catch(e){}
  setTimeout(()=>{if(!open)root.hidden=true;},400);if(location.hash==='#studio')history.replaceState(null,'',location.pathname+location.search);if(back&&back.focus)back.focus({preventScroll:true});match();}
 /* keep the play buttons honest while the studio is open, and leave room for the player above the studio on small screens */
-setInterval(()=>{if(!open)return;const A=app(),dk=document.getElementById('dock');root.style.setProperty('--dockh',dk&&dk.classList.contains('open')?dk.offsetHeight+'px':'0px');
+setInterval(()=>{if(!open)return;const A=app(),dk=document.getElementById('dock');root.style.setProperty('--dockh',dk&&dk.classList.contains('open')?Math.round(dk.getBoundingClientRect().bottom+8)+'px':'0px');
+ root.querySelectorAll('.stsug').forEach(el=>{const k=el.dataset.sug,g=sugTimes(k),key=g.list.map(x=>x[0]).join();if(el.dataset.key!==key){const[i,j]=k.split('-').map(Number),r=D&&D[1][i]&&D[1][i][2][j];if(!r)return;el.dataset.key=key;if(g.known&&r[4]===50&&pv&&pv.k===k){r[4]=g.list[1][0];pv.song.start=r[4];const inp=el.closest('.sts').querySelector('[data-f="start"]');if(inp&&document.activeElement!==inp)inp.value=mmss(r[4]);save();}el.innerHTML=sugs(k,r[4]);}});
  root.querySelectorAll('.stplay').forEach(b=>{const{i,j}=where(b),k=i+'-'+j,on=!!(pv&&pv.k===k&&A.sp.cur===pv.song&&!A.sp.paused);if(b.getAttribute('aria-pressed')!==String(on)){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?t('pause'):t('play'));b.firstElementChild.textContent=on?'❚❚':'▶';}});},400);
 
 /* taste match: the page being viewed against the one this visitor made in the studio */
