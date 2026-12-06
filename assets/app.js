@@ -405,9 +405,9 @@ function draw(now){raf=requestAnimationFrame(draw);const dt=Math.min(64,now-(las
 /* the player moves up out of the controls' way while the stage is open (compact on phones), and goes back after */
 let was=null;
 function open(){if(nowOpen)return;back=document.activeElement;nowOpen=true;was={c:corner,m:dock.classList.contains('mini')};document.documentElement.classList.add('npon');if(innerWidth<=760)dock.classList.remove('mini');place('tr');ov.hidden=false;document.documentElement.classList.add('npon');fit();key='';last=0;
- const s=cur();col.a=rgb(s.c[1]);col.b=rgb(s.c[2]);col.t=rgb(s.tint);raf=requestAnimationFrame(draw);requestAnimationFrame(()=>ov.classList.add('in'));$('#npx').focus({preventScroll:true});}
+ const s=cur();col.a=rgb(s.c[1]);col.b=rgb(s.c[2]);col.t=rgb(s.tint);raf=requestAnimationFrame(draw);void ov.offsetWidth;ov.classList.add('in');$('#npx').focus({preventScroll:true});}
 function close(){if(!nowOpen)return;nowOpen=false;document.documentElement.classList.remove('npon');if(was){dock.classList.toggle('mini',was.m);place(corner===was.c?was.c:corner);setTimeout(()=>{if(!nowOpen)place(corner);},750);}ov.classList.remove('in');cancelAnimationFrame(raf);
- setTimeout(()=>{if(!nowOpen)ov.hidden=true;},reduce?0:450);if(location.hash==='#playing')history.replaceState(null,'',location.pathname+location.search);if(back&&back.focus)back.focus({preventScroll:true});}
+ setTimeout(()=>{if(!nowOpen)ov.hidden=true;},reduce?0:600);if(location.hash==='#playing')history.replaceState(null,'',location.pathname+location.search);if(back&&back.focus)back.focus({preventScroll:true});}
 $$('[data-now]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open();}));
 /* phone menu: the header links in one full-screen list */
 function menuLbl(){const b=document.getElementById('menubtn');if(b)b.setAttribute('aria-label',txt(b.getAttribute('aria-expanded')==='true'?'menux':'menu'));}

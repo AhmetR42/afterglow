@@ -4,7 +4,7 @@
 
 **The songs I keep playing.** A personal music page where every song takes over the room: its colour, its typeface and the tempo everything moves to. Visitors can make their own page in the studio and share it with one link.
 
-**Version:** v1.2.1 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
+**Version:** v1.2.2 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
 
 **Live:** https://ahmetr42.github.io/afterglow/
 

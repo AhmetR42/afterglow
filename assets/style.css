@@ -379,8 +379,14 @@ html.menuon .menubtn span:last-child{transform:translateY(-3px) rotate(-45deg)}
 .npbtn:hover{background:var(--ink);color:#000}
 html.npon,html.npon body{overflow:hidden}
 .np[hidden]{display:none}
-.np{position:fixed;inset:0;z-index:55;opacity:0;transform:scale(1.03);transition:opacity .45s var(--glide),transform .6s var(--glide)}
-.np.in{opacity:1;transform:none}
+.np{position:fixed;inset:0;z-index:55;opacity:0;transition:opacity .55s cubic-bezier(.33,0,.2,1)}
+.np.in{opacity:1;transition-duration:.9s}
+/* the stage opens in steps: the record grows out of the dark, then the title, the meta line and the controls rise in */
+.np #npviz{opacity:0;transform:scale(1.1);transition:opacity .5s,transform .5s var(--glide)}
+.np.in #npviz{opacity:1;transform:none;transition:opacity 1.4s cubic-bezier(.33,0,.2,1) .1s,transform 1.6s var(--glide) .1s}
+.np .nptop,.np .npa,.np .npt,.np .npm,.np .npctl{opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
+.np.in .nptop,.np.in .npa,.np.in .npt,.np.in .npm,.np.in .npctl{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.33,0,.2,1),transform 1.1s var(--glide)}
+.np.in .nptop{transition-delay:.15s}.np.in .npa{transition-delay:.35s}.np.in .npt{transition-delay:.45s}.np.in .npm{transition-delay:.58s}.np.in .npctl{transition-delay:.7s}
 .np canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nptop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,16px)}
 .npk{font-size:14px;color:var(--muted)}
@@ -401,7 +407,7 @@ html.npon,html.npon body{overflow:hidden}
 @keyframes taphit{0%{transform:scale(2.4);box-shadow:0 0 12px var(--song)}100%{transform:none}}
 .npc:hover,.nptap:hover{background:var(--panel)}
 @media(max-width:760px){.npfoot{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}.npctl{width:100%}.nptap{margin-left:auto}}
-@media(prefers-reduced-motion:reduce){.np{transition:opacity .2s;transform:none}}
+@media(prefers-reduced-motion:reduce){.np,.np.in{transition:opacity .2s}.np #npviz,.np .nptop,.np .npa,.np .npt,.np .npm,.np .npctl{transform:none!important;transition:opacity .2s!important}}
 html.npon .replay{display:none}
 /* phones: the Spotify player becomes part of the stage, a clean strip under the top bar, still fully visible (Spotify's terms) */
 @media(max-width:760px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){

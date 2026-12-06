@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.2.2 (6 December 2026)
+
+- **Now playing opens slowly.** The stage fades in, the record comes out of the dark, then the title, the details and the controls rise in one after another. It fades out when closed.
+
 ## v1.2.1 (6 December 2026)
 
 - **Songs fade in.** When a song starts, the lights and meters swell up over the first three seconds and a soft glow in the song's colour blooms once from the bottom of the screen. (The sound itself cannot fade: Spotify's player has no volume control.)
