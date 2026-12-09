@@ -61,3 +61,12 @@ test('example pages open as shared pages',async({page})=>{
  await page.waitForFunction(()=>window.AGAPP&&AGAPP.SHARED,null,{timeout:15000});
  expect(await page.evaluate(()=>AGAPP.OWNER)).toBe('Mila');
 });
+
+test('story image downloads as a 1080x1920 PNG', async ({ page }) => {
+  await open(page);
+  const size = await page.evaluate(async () => { const cv = await AGSTORY.draw(AGSTORY.current()); return [cv.width, cv.height]; });
+  expect(size).toEqual([1080, 1920]);
+  const dl = page.waitForEvent('download');
+  await page.evaluate(() => AGSTORY.save(AGSTORY.current(), null));
+  expect((await dl).suggestedFilename()).toMatch(/^afterglow-.*\.png$/);
+});

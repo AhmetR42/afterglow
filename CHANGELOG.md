@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.7 (9 December 2026)
+
+- **Story image.** One tap turns a page into a 1080×1920 picture for Instagram, WhatsApp or Snapchat stories: the name, every song as a coloured bar, the artists and the site address. On a phone it opens the share menu; on a computer it downloads. It is in "Make your own" for the page you are looking at, and in the studio for your draft.
+
 ## v1.6 (9 December 2026)
 
 - **Automated tests.** 21 browser tests run on a desktop and a phone screen after every update (42 runs in all), plus a Lighthouse check of accessibility, best practices, SEO and speed. A red mark on GitHub now catches a broken section link, curtain or player before anyone sees it.

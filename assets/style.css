@@ -645,3 +645,4 @@ html.jolt main{animation:jolt .45s cubic-bezier(.3,.7,.4,1)}
 .curtain[hidden]{display:none}
 /* tempo dots: a finger-sized target around the small dot */
 .dot{min-width:24px;min-height:24px;justify-content:center}
+.mkbtns{flex-wrap:wrap}
