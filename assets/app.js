@@ -285,7 +285,7 @@ else{
   gsap.to('#loader .lw',{yPercent:0,duration:1,ease:'power2.inOut',delay:.5,stagger:.1,onComplete:()=>gsap.to('#loader .lw',{delay:1.2,opacity:0,duration:1,ease:'power2.inOut'})});
   const tl=gsap.timeline();tl.to(loader,{delay:3,yPercent:-100,duration:1,ease:'power2.inOut',onStart:()=>setTimeout(heroIn,120)});
   tl.to(lp,{duration:1,attr:{d:p.to},ease:'power2.inOut',onComplete:()=>gsap.set(loader,{display:'none'})},'<20%');}
- intro();$('#replay').addEventListener('click',intro);addEventListener('pageshow',e=>{if(e.persisted){scrollTo(0,0);intro();}});
+ intro();addEventListener('pageshow',e=>{if(e.persisted){scrollTo(0,0);intro();}});
  /* the hero steps back and fades out completely as the Artists panel slides over it, so the two never mix */
  gsap.to('#hero',{scrollTrigger:{trigger:'#artists',start:'top bottom',end:'top 25%',scrub:.6},opacity:0,scale:.9,ease:'power1.in'});
  gsap.from('#what .w',{scrollTrigger:{trigger:'#what',start:'top 85%',toggleActions:'play none none reverse'},y:60,opacity:0,rotate:2,duration:1.25,ease:'expo.out',stagger:.08});

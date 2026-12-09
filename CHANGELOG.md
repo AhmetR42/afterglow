@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.5.1 (9 December 2026)
+
+- **Removed the "Replay intro" button.** It covered the links at the bottom of the page, such as Privacy.
+
 ## v1.5 (9 December 2026)
 
 - **Your own file.** Play a music file from your device (in Now playing, or "Your own file" in the phone menu) and the page reacts to the real sound: the meters follow the actual bass, snare and hi-hats, the lights hit on each detected beat, and a big jump in the music sends a shockwave. The file is played and analysed only in your browser and never uploaded. Spotify songs are still never analysed; the Spotify player pauses while your file plays.
