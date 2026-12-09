@@ -26,3 +26,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&box&&!box.hidden)hide();});
 
 /* installable app: keep the page's own files on the device so it opens offline */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* calm look: fewer moving parts, remembered on this device. The page reloads so every animation starts in the new mode */
+(()=>{const b=document.getElementById('calmbtn');if(!b)return;const on=document.documentElement.classList.contains('calm');b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);
+ b.addEventListener('click',()=>{try{localStorage.setItem('afterglow-calm',on?'0':'1');}catch(e){}location.reload();});})();
+/* install button: Android/desktop Chrome offer a real install prompt; iPhone gets the steps */
+(()=>{const btns=[...document.querySelectorAll('[data-install]')];if(!btns.length)return;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let ask=null;
+ const show=()=>btns.forEach(b=>{b.hidden=false;const w=b.closest('.instwrap');if(w)w.hidden=false;});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show();});
+ addEventListener('appinstalled',()=>btns.forEach(b=>{b.hidden=true;const w=b.closest('.instwrap');if(w)w.hidden=true;}));
+ if(ios)show();
+ btns.forEach(b=>b.addEventListener('click',async()=>{if(ask){ask.prompt();await ask.userChoice.catch(()=>{});ask=null;return;}
+  let tip=document.getElementById('installtip');if(!tip){tip=document.createElement('p');tip.id='installtip';tip.className='installtip';tip.setAttribute('role','status');tip.setAttribute('data-i','insthelp');}
+  tip.textContent=(window.AGAPP&&AGAPP.txt)?AGAPP.txt('insthelp'):tip.textContent;b.closest('.mkbtns,.ofoot')?.after(tip);}));})();

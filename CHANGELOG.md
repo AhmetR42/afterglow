@@ -2,6 +2,12 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.9 (9 December 2026)
+
+- **Install app button.** On Android and in desktop Chrome it installs Afterglow in one tap. On iPhone it shows the two steps. It sits in "Make your own" and in the footer, and hides once the app is installed.
+- **Reorder artists in the studio.** Drag an artist by the ⠿ handle, or use the ↑ button.
+- **Calm look.** A switch in the footer turns off the beat pulse, glows and moving effects. Colours still change with each song. Your choice is remembered on this device.
+
 ## v1.8 (9 December 2026)
 
 - **Install it on your phone.** Afterglow can now be added to the home screen like an app (Android: "Install app"; iPhone: Share → "Add to Home Screen"). It opens full screen with its own icon, and the page itself opens even without internet. Songs still need a connection, because Spotify plays them.

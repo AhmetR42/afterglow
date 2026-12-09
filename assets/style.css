@@ -477,7 +477,7 @@ html.ston .replay{display:none}
 .stwide{width:100%;margin-top:14px;border:1px dashed var(--outline);background:none}
 .starts{display:grid;gap:14px}
 .sta{border-radius:20px;background:color-mix(in srgb,var(--panel) 70%,transparent);padding:14px}
-.stahead{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;align-items:center}
+.stahead{display:grid;grid-template-columns:auto 1.4fr 1fr auto auto;gap:8px;align-items:center}
 .stname{font-weight:600!important;font-size:17px!important}
 .stico{flex:none;width:36px;height:36px;border:0;border-radius:9999px;background:var(--capsule);color:var(--ink);font-size:16px;cursor:pointer}
 .stico:hover{background:var(--raised)}
@@ -523,7 +523,7 @@ html.ston .replay{display:none}
 @media(max-width:640px){
  .sthead{padding:18px 16px 14px}.stbody{padding-left:16px;padding-right:16px}.stfoot{padding-left:16px;padding-right:16px}
  .stprof{grid-template-columns:1fr auto}.stprof label:nth-child(2){grid-column:1/-1;order:3}
- .stahead{grid-template-columns:1fr auto}.stmood{grid-column:1/-1;order:3}
+ .stahead{grid-template-columns:auto 1fr auto auto}.stmood{grid-column:1/-1;order:3}
  .stdet,.stdet2{grid-template-columns:1fr}
  .stbpm{display:none}
  .stfoot .stbtns{width:100%;flex-wrap:nowrap}.stfoot .stbtns>*{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 12px;font-size:14px}
@@ -646,3 +646,22 @@ html.jolt main{animation:jolt .45s cubic-bezier(.3,.7,.4,1)}
 /* tempo dots: a finger-sized target around the small dot */
 .dot{min-width:24px;min-height:24px;justify-content:center}
 .mkbtns{flex-wrap:wrap}
+.stgrip{cursor:grab;touch-action:none;font-size:18px;letter-spacing:-2px}.sta.drag{position:relative;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.45);outline:1px solid var(--song);cursor:grabbing}
+.sta.drag .stgrip{cursor:grabbing}
+.installtip{margin:12px 0 0;font-size:14px;color:#c9c9cf;max-width:42ch}
+/* calm look (footer switch): the same as the system's reduce-motion setting */
+html.calm .mark .glint{animation:none}html.calm .mark .halo{transform:none}
+html.calm .mark .sun{transform:none;filter:none}
+html.calm .menu,html.calm .mlinks a span,html.calm .mlinks a i,html.calm .menubtn span{transition:none!important}
+html.calm .name .ch{animation:none;top:0}
+html.calm .ly .u{animation:none!important}html.calm .ly{transform:none!important}html.calm .fx-type::after{animation:none}
+html.calm .eq i{animation:none;height:8px}
+html.calm .dot.on .o::before{transform:scale(1.15)}
+html.calm .dock,html.calm .dock.open{filter:none;transition:opacity .3s}html.calm .dock.live::before,html.calm .dock.live::after{animation:none}
+html.calm .np,html.calm .np.in{transition:opacity .2s}html.calm .np #npviz,html.calm .np .nptop,html.calm .np .npa,html.calm .np .npt,html.calm .np .npm,html.calm .np .npctl{transform:none!important;transition:opacity .2s!important}
+html.calm .studio,html.calm .stbox{transition:none}html.calm .stbox{transform:none}
+html.calm .excard,html.calm .exstripes i{transition:none;transform:none}
+html.calm .exgrid.wait .excard{opacity:1;transform:none}html.calm .exgrid.seen .excard{animation:none}
+html.calm .beatglow,html.calm .shock{display:none}html.calm.jolt main{animation:none}
+[data-install][hidden],.instwrap[hidden]{display:none!important}
+#calmbtn.on{color:var(--ink)}

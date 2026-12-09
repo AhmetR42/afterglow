@@ -70,3 +70,23 @@ test('story image downloads as a 1080x1920 PNG', async ({ page }) => {
   await page.evaluate(() => AGSTORY.save(AGSTORY.current(), null));
   expect((await dl).suggestedFilename()).toMatch(/^afterglow-.*\.png$/);
 });
+
+test('artists can be reordered by dragging and with the up arrow', async ({ page }) => {
+  await studio(page);
+  for (const n of ['One', 'Two', 'Three']) {
+    if (n !== 'One') await page.locator('[data-act=addart]').click();
+    await page.locator('.sta').last().locator('.stname').fill(n);
+  }
+  const names = () => page.locator('.stname').evaluateAll(els => els.map(e => e.value));
+  await expect.poll(names).toEqual(['One', 'Two', 'Three']);
+  await page.locator('.sta[data-a="2"] [data-act=artup]').click();
+  await expect.poll(names).toEqual(['One', 'Three', 'Two']);
+  const grip = page.locator('.sta[data-a="0"] [data-grip]'), last = page.locator('.sta[data-a="2"]');
+  await grip.scrollIntoViewIfNeeded();
+  const g = await grip.boundingBox(), l = await last.boundingBox();
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
+  await page.mouse.down();
+  for (let k = 1; k <= 12; k++) await page.mouse.move(g.x + g.width / 2, g.y + (l.y + l.height - 10 - g.y) * k / 12);
+  await page.mouse.up();
+  await expect.poll(names).toEqual(['Three', 'Two', 'One']);
+});

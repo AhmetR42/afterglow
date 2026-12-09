@@ -75,3 +75,14 @@ test('installable: manifest, icons and offline start', async ({ page, context })
   await expect(page.locator('#hdr .logo')).toBeVisible();
   await context.setOffline(false);
 });
+
+test('calm look is remembered and stops the beat effects', async ({ page }) => {
+  await open(page);
+  await page.locator('#calmbtn').click();
+  await page.waitForLoadState('load');
+  await expect(page.locator('html')).toHaveClass(/calm/);
+  await expect(page.locator('#calmbtn')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#calmbtn').click();
+  await page.waitForLoadState('load');
+  await expect(page.locator('html')).not.toHaveClass(/calm/);
+});

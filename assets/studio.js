@@ -6,7 +6,7 @@
 const S={
  en:{kick:'Studio',beta:'Beta',title:'Make your own Afterglow',sub:'Your artists, your songs, your colours. It all stays in this browser until you share the link.',close:'Close the studio',
   name:'Your name',bio:'One line about your taste',accent:'Your colour',startq:'How do you want to start?',startfrom:'Start from {o}’s page',startempty:'Start empty',
-  artist:'Artist',mood:'Mood, one word',delart:'Remove this artist',addart:'Add an artist',paste:'Paste one or more Spotify song links',addedmany:'Added {n} songs.',addedsome:'Added {n} songs. {m} did not fit: an artist can have up to 6.',add:'Add song',
+  artist:'Artist',mood:'Mood, one word',delart:'Remove this artist',drag:'Drag to reorder',artup:'Move artist up',addart:'Add an artist',paste:'Paste one or more Spotify song links',addedmany:'Added {n} songs.',addedsome:'Added {n} songs. {m} did not fit: an artist can have up to 6.',add:'Add song',
   play:'Play',pause:'Pause',songtitle:'Song title',nobpm:'no tempo yet',edit:'Edit',done:'Done',up:'Move up',delsong:'Remove this song',
   best:'Best part starts at (m:ss)',tempo:'Tempo (BPM)',tap:'Tap along',colour:'Colour',style:'Typeface and entrance',album:'Album (optional)',credit:'Credit (optional)',creditph:'Artist ft. someone',
   notes:'Three short notes in your own words (no lyrics)',note1:'What it sounds like',note2:'When you play it',note3:'The moment you wait for',
@@ -18,7 +18,7 @@ const S={
   legal:'Only add songs that are on Spotify. Your name, line and notes appear on your page for anyone with the link, so keep them in your own words.'},
  nl:{kick:'Studio',beta:'Bèta',title:'Maak je eigen Afterglow',sub:'Jouw artiesten, jouw nummers, jouw kleuren. Alles blijft in deze browser tot je de link deelt.',close:'Sluit de studio',
   name:'Je naam',bio:'Eén regel over je smaak',accent:'Jouw kleur',startq:'Hoe wil je beginnen?',startfrom:'Begin met de pagina van {o}',startempty:'Begin leeg',
-  artist:'Artiest',mood:'Sfeer, één woord',delart:'Verwijder deze artiest',addart:'Artiest toevoegen',paste:'Plak een of meer Spotify-links van nummers',addedmany:'{n} nummers toegevoegd.',addedsome:'{n} nummers toegevoegd. {m} pasten er niet meer bij: een artiest kan er maximaal 6 hebben.',add:'Toevoegen',
+  artist:'Artiest',mood:'Sfeer, één woord',delart:'Verwijder deze artiest',drag:'Sleep om te verplaatsen',artup:'Artiest omhoog',addart:'Artiest toevoegen',paste:'Plak een of meer Spotify-links van nummers',addedmany:'{n} nummers toegevoegd.',addedsome:'{n} nummers toegevoegd. {m} pasten er niet meer bij: een artiest kan er maximaal 6 hebben.',add:'Toevoegen',
   play:'Afspelen',pause:'Pauze',songtitle:'Titel',nobpm:'nog geen tempo',edit:'Bewerk',done:'Klaar',up:'Omhoog',delsong:'Verwijder dit nummer',
   best:'Mooiste stuk begint op (m:ss)',tempo:'Tempo (BPM)',tap:'Tik mee',colour:'Kleur',style:'Lettertype en entree',album:'Album (optioneel)',credit:'Credit (optioneel)',creditph:'Artiest ft. iemand',
   notes:'Drie korte notities in je eigen woorden (geen songteksten)',note1:'Hoe het klinkt',note2:'Wanneer je het draait',note3:'Het moment waar je op wacht',
@@ -67,9 +67,9 @@ function sugTimes(k){const A=app(),d=pv&&pv.k===k&&A.sp.cur===pv.song&&!A.sp.pre
 function sugs(k,start){const g=sugTimes(k);return `<span class="sthelp">${esc(t('sug'))}</span><span class="stchips">${g.list.map(([v,l])=>`<button type="button" class="stchip${v===start?' on':''}" data-act="sug" data-v="${v}">${esc(t(l))} <b>${mmss(v)}</b></button>`).join('')}</span><span class="sthelp">${esc(t('taphelp'))}</span>`;}
 function artistCard(a,i){const[name,mood,songs]=a;
  return `<article class="sta" data-a="${i}">
- <div class="stahead"><input class="stname" data-f="aname" value="${esc(name)}" placeholder="${esc(t('artist'))}" aria-label="${esc(t('artist'))}" maxlength="${LIM.artist}">
+ <div class="stahead"><button type="button" class="stico stgrip" data-grip aria-label="${esc(t('drag'))}" title="${esc(t('drag'))}">⠿</button><input class="stname" data-f="aname" value="${esc(name)}" placeholder="${esc(t('artist'))}" aria-label="${esc(t('artist'))}" maxlength="${LIM.artist}">
   <input class="stmood" data-f="amood" value="${esc(mood)}" placeholder="${esc(t('mood'))}" aria-label="${esc(t('mood'))}" maxlength="${LIM.mood}">
-  <button type="button" class="stico" data-act="delart" aria-label="${esc(t('delart'))}">×</button></div>
+  ${i?`<button type="button" class="stico" data-act="artup" aria-label="${esc(t('artup'))}">↑</button>`:''}<button type="button" class="stico" data-act="delart" aria-label="${esc(t('delart'))}">×</button></div>
  <ol class="stsongs">${songs.map((r,j)=>songRow(r,i,j)).join('')}</ol>
  ${songs.length<LIM.songs?`<form class="stadd" data-act="addsong"><input placeholder="${esc(t('paste'))}" aria-label="${esc(t('paste'))}" autocomplete="off" spellcheck="false" inputmode="url"><button class="stbtn">${esc(t('add'))}</button></form>`:''}</article>`;}
 function render(){const A=app(),o=A.OWNER||'Ahmet';
@@ -124,6 +124,15 @@ root.addEventListener('submit',e=>{e.preventDefault();const form=e.target,inp=fo
 /* pasting several links adds them straight away */
 root.addEventListener('paste',e=>{const inp=e.target;if(!inp.closest||!inp.closest('.stadd'))return;const v=(e.clipboardData||window.clipboardData)?.getData('text')||'';
  if(linksIn(v).ids?.length>1){e.preventDefault();addLinks(where(inp).i,v,inp);}});
+/* drag an artist card by its grip to change the order */
+root.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;e.preventDefault();
+ const card=g.closest('.sta'),list=card.parentNode,from=+card.dataset.a;card.classList.add('drag');
+ const move=ev=>{const others=[...list.querySelectorAll(":scope>.sta")].filter(o=>o!==card),before=others.filter(o=>{const r=o.getBoundingClientRect();return r.top+r.height/2<ev.clientY;}).length;
+  const ref=others[before]||null;const at=ref||others[others.length-1].nextElementSibling;if(card.nextElementSibling!==at)list.insertBefore(card,at);
+  const sc=root.querySelector('.stbody')||list.closest('[class*="stbox"]');if(sc){const r=sc.getBoundingClientRect();if(ev.clientY<r.top+60)sc.scrollTop-=12;else if(ev.clientY>r.bottom-60)sc.scrollTop+=12;}};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);card.classList.remove('drag');const order=[...list.querySelectorAll(":scope>.sta")].map(o=>+o.dataset.a);
+  if(order.some((v,k)=>v!==k)){D[1]=order.map(k=>D[1][k]);openRow='';save();}redraw();};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);});
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const act=b.dataset.act,{i,j}=where(b),A=app();
  if(act==='close')return close();
  if(act==='startfrom'){D=A.SHARED?JSON.parse(JSON.stringify(A.SHARED)):AG.compactFrom(window.AFTERGLOW_SONGS,'','','b48cff');if(!A.SHARED)D[0]='';save();return redraw();}
@@ -132,6 +141,7 @@ root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
  if(act==='delart'){undo=JSON.stringify(D);D[1].splice(i,1);if(!D[1].length)D[1].push(['','',[]]);openRow='';save();redraw();return say('removed',null,'undo');}
  if(act==='delsong'){undo=JSON.stringify(D);D[1][i][2].splice(j,1);openRow='';save();redraw();return say('removed',null,'undo');}
  if(act==='undo'){if(undo){D=JSON.parse(undo);undo=null;save();redraw();}return;}
+ if(act==='artup'){const a=D[1];[a[i-1],a[i]]=[a[i],a[i-1]];openRow='';save();return redraw();}
  if(act==='up'){const s=D[1][i][2];[s[j-1],s[j]]=[s[j],s[j-1]];openRow='';save();return redraw();}
  if(act==='more'){openRow=openRow===i+'-'+j?'':i+'-'+j;return redraw();}
  if(act==='play'){const k=i+'-'+j;if(pv&&pv.k===k&&A.sp.cur===pv.song){if(A.sp.paused)A.sp.ctrl.resume();else A.sp.ctrl.pause();}else{pv={k,song:songOf(i,j)};A.playSong(pv.song);}taps=[];setTimeout(redraw,400);return;}
