@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.8 (9 December 2026)
+
+- **Install it on your phone.** Afterglow can now be added to the home screen like an app (Android: "Install app"; iPhone: Share → "Add to Home Screen"). It opens full screen with its own icon, and the page itself opens even without internet. Songs still need a connection, because Spotify plays them.
+
 ## v1.7 (9 December 2026)
 
 - **Story image.** One tap turns a page into a 1080×1920 picture for Instagram, WhatsApp or Snapchat stories: the name, every song as a coloured bar, the artists and the site address. On a phone it opens the share menu; on a computer it downloads. It is in "Make your own" for the page you are looking at, and in the studio for your draft.

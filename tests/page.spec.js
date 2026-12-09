@@ -61,3 +61,17 @@ test('phone menu opens, closes and stays out of the way on desktop',async({page}
  await page.keyboard.press('Escape');
  await expect(page.locator('#menu')).toBeHidden();
 });
+
+test('installable: manifest, icons and offline start', async ({ page, context }) => {
+  await open(page);
+  const m = await (await page.request.get('/manifest.webmanifest')).json();
+  expect(m.display).toBe('standalone');
+  for (const i of m.icons) expect((await page.request.get('/' + i.src)).ok()).toBe(true);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#hdr .logo')).toBeVisible();
+  await context.setOffline(false);
+});

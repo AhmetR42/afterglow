@@ -23,3 +23,6 @@ function hide(){if(!box)return;box.classList.remove('in');document.documentEleme
 btn.addEventListener('click',show);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&box&&!box.hidden)hide();});
 })();
+
+/* installable app: keep the page's own files on the device so it opens offline */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

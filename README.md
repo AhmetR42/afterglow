@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml/badge.svg)](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml)
 
-**Version:** v1.7 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
+**Version:** v1.8 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
 
 **Live:** https://ahmetr42.github.io/afterglow/
 
