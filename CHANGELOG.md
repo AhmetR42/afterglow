@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.5.2 (9 December 2026)
+
+- **Fixed the section curtain** sliding back up after it had gone down. It now drops in, goes down and is gone.
+
 ## v1.5.1 (9 December 2026)
 
 - **Removed the "Replay intro" button.** It covered the links at the bottom of the page, such as Privacy.

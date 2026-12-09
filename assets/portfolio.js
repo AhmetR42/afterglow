@@ -5,7 +5,7 @@
    [name, [[artist, mood, [[id, title, bpm, offset, start, style, colour, [notes], album, credit], ...]], ...], bio, accent colour] */
 "use strict";
 window.AG=(()=>{
-const VERSION='1.5.1';/* bump with every release, and add a line to CHANGELOG.md */
+const VERSION='1.5.2';/* bump with every release, and add a line to CHANGELOG.md */
 /* the typefaces and entrances, taken from the original songs; a song picks one of these */
 const STYLES=[
  {n:'Drift',font:'Fraunces,serif',w:300,fx:'drift',it:1,up:0,fs:1.15},
