@@ -1,0 +1,14 @@
+{
+  "name": "afterglow",
+  "private": true,
+  "description": "Tests for the Afterglow site (the site itself needs no build).",
+  "scripts": {
+    "serve": "python3 -m http.server 8766",
+    "test": "playwright test",
+    "lighthouse": "lhci autorun"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.14.0",
+    "@playwright/test": "1.63.0"
+  }
+}

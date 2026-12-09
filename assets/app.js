@@ -42,7 +42,8 @@ function lineAt(s,t){let k=-1;for(let n=0;n<s.lyr.length;n++){if(s.lyr[n].t<=t)k
 /* ===== audio: Spotify's official embedded player (iFrame API). No music files are hosted here. ===== */
 const sp={ctrl:null,ready:false,cur:null,pos:0,paused:true,stamp:0,want:null,preview:false};
 const dock=$('#dock'),sbtn=$('#sound');
-function setBtn(){const on=!sp.paused;sbtn.setAttribute('aria-pressed',on);const l=sbtn.querySelector('.lbl');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];}
+function setBtn(){const on=!sp.paused;sbtn.setAttribute('aria-pressed',on);const l=sbtn.querySelector('.lbl');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];sbtn.setAttribute('aria-label',l.textContent);}
+setBtn();
 /* the player loads only after the visitor presses play, so nothing from Spotify (or its cookies) reaches visitors who never listen */
 let spLoading=false,spTimer;
 function loadSpotify(){if(spLoading)return;spLoading=true;
@@ -105,7 +106,7 @@ function select(i,j,play=true){const changed=st[i]!==j;st[i]=j;if(changed)t0[i]=
  cols.forEach((c,k)=>{c.classList.toggle('on',k==i);});
  const c=cols[i];c.style.setProperty('--bgimg',light(s.c));c.style.setProperty('--deep',s.c[0]);c.querySelectorAll('.chip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));c._k=null;
  const g=cards[i];if(g){g.querySelector('.gmove').style.setProperty('--bgimg',light(s.c,.15));g.style.setProperty('--deep',s.c[0]);g.querySelectorAll('.gchip').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));g._k=null;g.querySelector('.gsong').textContent=withBpm(s.t,s);}
- $$('.dot').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));if(typeof fitLabels==='function')requestAnimationFrame(fitLabels);$$('.trk').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));
+ $$('.dot').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));if(typeof fitLabels==='function'){requestAnimationFrame(fitLabels);setTimeout(fitLabels,60);setTimeout(fitLabels,400);}$$('.trk').forEach(d=>d.classList.toggle('on',d.dataset.id==s.id));
  $('#nowt').textContent=s.t+' · '+A[i].name;
  if(play)playSong(s);}
 const playing=s=>sp.cur===s&&!sp.paused;
@@ -146,7 +147,7 @@ addEventListener('scroll',()=>{vel+=Math.abs(scrollY-lastY)*.08;lastY=scrollY;},
 
 /* ===== tempo map ===== */
 const BPMS=A.flatMap(a=>a.songs.map(s=>s.bpm)).filter(Boolean),BMIN=Math.min(55,Math.floor((Math.min(...BPMS,999)-5)/5)*5),BMAX=Math.max(140,Math.ceil((Math.max(...BPMS,0)+5)/5)*5),pos=b=>((b-BMIN)/(BMAX-BMIN)*100).toFixed(2)+'%';
-$('#map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<div class="lane"><span class="ln"><b>${esc(a.name)}</b>${esc(a.mood)}</span>${a.songs.map((s,j)=>s.bpm?`<button class="dot" data-id="${s.id}" data-a="${i}" data-j="${j}" style="left:${pos(s.bpm)};--c:${s.c[1]};--d:${(60/s.bpm).toFixed(3)}s"><span class="o"></span><span class="t">${esc(s.t)} · ${s.bpm}</span></button>`:'').join('')}</div>`).join(''));
+$('#map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<div class="lane"><span class="ln"><b>${esc(a.name)}</b>${esc(a.mood)}</span>${a.songs.map((s,j)=>s.bpm?`<button class="dot" data-id="${s.id}" data-a="${i}" data-j="${j}" aria-label="${esc(s.t)}, ${s.bpm} BPM" style="left:${pos(s.bpm)};--c:${s.c[1]};--d:${(60/s.bpm).toFixed(3)}s"><span class="o"></span><span class="t">${esc(s.t)} · ${s.bpm}</span></button>`:'').join('')}</div>`).join(''));
 $('#grid').innerHTML=Array.from({length:Math.floor(BMAX/20)-Math.ceil(BMIN/20)+1},(_,k)=>(Math.ceil(BMIN/20)+k)*20).map(b=>`<i style="left:${pos(b)}"><span>${b}</span></i>`).join('');
 $$('.lane').forEach(l=>{const d=[...l.querySelectorAll('.dot')].sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));let k=0;d.forEach((x,n)=>{if(n&&parseFloat(x.style.left)-parseFloat(d[n-1].style.left)<16){d[n-1].classList.remove('alt2');d[n-1].classList.add('alt');x.classList.add('alt2');}});});
 $$('.dot').forEach(b=>{if(parseFloat(b.style.left)>72&&!b.classList.contains('alt'))b.classList.add('rt');});
@@ -252,7 +253,7 @@ wsplit($('#what'));wsplit($('#reveal'));
 /* ===== language ===== */
 const tog=$('#toggle');
 function setLang(l){lang=l;tog.dataset.lang=l;tog.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
- $$('[data-i]').forEach(el=>{el.textContent=txt(el.dataset.i);if(el.classList.contains('split')){split(el);if(window.gsap)gsap.set(el.querySelectorAll('.ch'),{yPercent:0});}if(el.id=='what'||el.id=='reveal'){wsplit(el);if(el.id=='reveal'&&window.bindReveal)bindReveal();}});notes();if(window.menuLbl)window.menuLbl();}
+ $$('[data-i]').forEach(el=>{el.textContent=txt(el.dataset.i);if(el.classList.contains('split')){split(el);if(window.gsap)gsap.set(el.querySelectorAll('.ch'),{yPercent:0});}if(el.id=='what'||el.id=='reveal'){wsplit(el);if(el.id=='reveal'&&window.bindReveal)bindReveal();}});notes();if(window.menuLbl)window.menuLbl();setBtn();}
 tog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 /* fill in the counts and the owner's wording before the intro splits the text into letters */
 $('#onrot b').textContent=$('.count b').textContent=String(A.length).padStart(2,'0');$('#gcount').textContent='01 / '+String(A.length).padStart(2,'0');
@@ -304,7 +305,7 @@ const phoneG=matchMedia('(max-width:760px)').matches;
  /* lyric wall heading: words slide in sideways, a different motion from the panels above */
  gsap.from('#wallh',{scrollTrigger:{trigger:'#wall',start:'top 75%',toggleActions:'play none none reverse'},x:-80,opacity:0,duration:1.4,ease:'expo.out'});
  /* tempo dots drop into their lanes, slowest first */
- gsap.from('.dot',{scrollTrigger:{trigger:'#map',start:'top 75%',toggleActions:'play none none reverse'},scale:0,opacity:0,duration:1,ease:'back.out(2)',stagger:{each:.06,from:'start'}});
+ gsap.from('.dot .o',{scrollTrigger:{trigger:'#map',start:'top 75%',toggleActions:'play none none reverse'},scale:0,opacity:0,duration:1,ease:'back.out(2)',stagger:{each:.06,from:'start'}});
  gsap.from('.grid i',{scrollTrigger:{trigger:'#map',start:'top 80%',toggleActions:'play none none reverse'},scaleY:0,transformOrigin:'top',duration:1.2,ease:'expo.out',stagger:.08});
  /* liner notes: the paper sheet rises, rows print one by one */
  gsap.from('#notes',{scrollTrigger:{trigger:'#notes',start:'top bottom',end:'top 40%',scrub:true},borderRadius:'120px 120px 0 0',scale:.94});

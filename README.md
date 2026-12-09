@@ -4,7 +4,9 @@
 
 **The songs I keep playing.** A personal music page where every song takes over the room: its colour, its typeface and the tempo everything moves to. Visitors can make their own page in the studio and share it with one link.
 
-**Version:** v1.5.2 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
+[![Tests](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml/badge.svg)](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml)
+
+**Version:** v1.6 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
 
 **Live:** https://ahmetr42.github.io/afterglow/
 
@@ -54,6 +56,22 @@ assets/
 ```
 
 Run it locally with any static server, for example `python3 -m http.server`, then open http://localhost:8000.
+
+## Tests
+
+Every push runs two checks on GitHub Actions:
+
+- **Browser tests** (Playwright, 21 tests on a desktop and a phone screen): the page loads without errors and never scrolls sideways, every section link lands on its section and the curtain only moves down, the page moves with the beat and stops when Spotify stops, tempo labels and song buttons stay inside their boxes, your own file drives the page, several links can be pasted at once, a studio page survives the trip through its link, broken or hostile links are refused, and the example pages open. Spotify is replaced by a small stand-in, so the tests need no network.
+- **Lighthouse** on the main page and the privacy page: accessibility, best practices and SEO must score at least 90.
+
+Run them yourself:
+
+```
+npm ci
+npx playwright install chromium
+npm test
+npm run lighthouse
+```
 
 ## Music, privacy and rights
 

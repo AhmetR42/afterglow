@@ -1,0 +1,63 @@
+const {test,expect}=require('@playwright/test');
+const {open}=require('./helpers');
+
+async function studio(page){
+ await open(page);
+ await page.evaluate(()=>document.querySelector('#make [data-studio]').click());
+ await page.locator('[data-act=startempty]').click();}
+
+test('several Spotify links pasted at once are all added',async({page})=>{
+ await studio(page);
+ const ids=['0VjIjW4GlUZAMYd2vXMi3b','69kOkLUCkxIZYexIgSG8rq','2cGxRwrMyEAp8dEbuZaVv6'];
+ /* text fields drop line breaks, so links arrive glued together */
+ await page.fill('[data-a="0"] .stadd input',ids.map(i=>'https://open.spotify.com/track/'+i+'?si=x').join(''));
+ await page.locator('[data-a="0"] .stadd button').click();
+ await expect(page.locator('[data-a="0"] .stt')).toHaveCount(3);
+ await expect(page.locator('[data-a="0"] .stt').first()).toHaveValue('Song 0VjI');
+ await expect(page.locator('#stmsg')).toContainText('3');
+});
+
+test('a new song starts at a suggested best part, and the chips change it',async({page})=>{
+ await studio(page);
+ await page.fill('[data-a="0"] .stadd input','https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b');
+ await page.locator('[data-a="0"] .stadd button').click();
+ const row=page.locator('[data-a="0"] [data-s="0"]');
+ await expect(row.locator('[data-f=start]')).toHaveValue('0:50');
+ await expect(row.locator('.stextra')).not.toHaveAttribute('open','');
+ await row.locator('.stchip').nth(2).click();
+ await expect(row.locator('[data-f=start]')).toHaveValue('1:35');
+});
+
+test('a page made in the studio survives the trip through its link',async({page})=>{
+ await studio(page);
+ await page.fill('[data-f=owner]','Sam');
+ await page.fill('[data-a="0"] .stname','Test Artist');
+ await page.fill('[data-a="0"] .stadd input','https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b');
+ await page.locator('[data-a="0"] .stadd button').click();
+ await page.waitForTimeout(600);
+ const link=await page.evaluate(()=>AG.link(AG.validate(JSON.parse(localStorage.getItem('afterglow-mine')))));
+ await page.goto(link);await page.reload();
+ await page.waitForFunction(()=>window.AGAPP&&AGAPP.SHARED,null,{timeout:15000});
+ expect(await page.evaluate(()=>[AGAPP.OWNER,AGAPP.A[0].name])).toEqual(['Sam','Test Artist']);
+});
+
+test('broken or hostile links are refused safely',async({page})=>{
+ await open(page);
+ expect(await page.evaluate(()=>AG.validate([1,2,3]))).toBe(null);
+ const v=await page.evaluate(()=>AG.validate(['<img src=x onerror=alert(1)>',[['<b>A</b>','m',[['0VjIjW4GlUZAMYd2vXMi3b','<script>',500,9,99999,99,'zzz',[],'','']]]]]));
+ expect(v[1][0][2][0][2]).toBe(0);/* tempo out of range dropped */
+ expect(v[1][0][2][0][5]).toBe(0);/* unknown style dropped */
+ expect(v[1][0][2][0][6]).toMatch(/^[0-9a-f]{6}$/);/* bad colour replaced */
+ expect(v[1][0][2][0][4]).toBe(0);/* start time out of range dropped */
+ await page.goto('/#p=2.garbage');await page.reload();
+ await page.waitForFunction(()=>window.AGAPP,null,{timeout:15000});
+ expect(await page.evaluate(()=>AGAPP.SHARED)).toBeFalsy();
+});
+
+test('example pages open as shared pages',async({page})=>{
+ await open(page);
+ await expect(page.locator('.excard')).toHaveCount(3);
+ await page.locator('[data-ex="0"]').evaluate(b=>b.click());
+ await page.waitForFunction(()=>window.AGAPP&&AGAPP.SHARED,null,{timeout:15000});
+ expect(await page.evaluate(()=>AGAPP.OWNER)).toBe('Mila');
+});

@@ -2,6 +2,12 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.6 (9 December 2026)
+
+- **Automated tests.** 21 browser tests run on a desktop and a phone screen after every update (42 runs in all), plus a Lighthouse check of accessibility, best practices, SEO and speed. A red mark on GitHub now catches a broken section link, curtain or player before anyone sees it.
+- **Accessibility:** the play button and the tempo dots now have names for screen readers, and the tempo dots are easier to hit with a finger.
+- **Fixed** the tempo map label on phones briefly sticking out of the map while the dots grew in.
+
 ## v1.5.2 (9 December 2026)
 
 - **Fixed the section curtain** sliding back up after it had gone down. It now drops in, goes down and is gone.

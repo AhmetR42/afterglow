@@ -643,3 +643,5 @@ html.jolt main{animation:jolt .45s cubic-bezier(.3,.7,.4,1)}
 @media(max-width:760px){.ownp{top:72px;bottom:auto;transform:translate(-50%,-180%)}.ownp.in{transform:translate(-50%,0)}}
 /* hidden must really hide it: otherwise, when it is reset, the curtain would slide back up across the page */
 .curtain[hidden]{display:none}
+/* tempo dots: a finger-sized target around the small dot */
+.dot{min-width:24px;min-height:24px;justify-content:center}
