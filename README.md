@@ -65,7 +65,6 @@ Run it locally with any static server, for example `python3 -m http.server`, the
 
 ## Credits
 
-- The intro loader curve and the hero to panel slide-over were inspired by [Ebraheem Alhetari's portfolio](https://github.com/Hetari/portfolio) (UI design by Huy Nguyen) and rebuilt from scratch in plain JavaScript.
 - Fonts: Inter, Instrument Serif, Fraunces, Cormorant Garamond, DM Serif Display, Cinzel, Syne, Unbounded, Anton, Bebas Neue, Caveat and Space Mono under the SIL Open Font License, and Special Elite under the Apache License 2.0, all from Google Fonts. See `assets/fonts/LICENSES.txt`.
 - QR codes: qrcode-generator by Kazuhiko Arase, MIT licence.
 
