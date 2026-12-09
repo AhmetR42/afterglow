@@ -6,11 +6,11 @@
 const S={
  en:{kick:'Studio',beta:'Beta',title:'Make your own Afterglow',sub:'Your artists, your songs, your colours. It all stays in this browser until you share the link.',close:'Close the studio',
   name:'Your name',bio:'One line about your taste',accent:'Your colour',startq:'How do you want to start?',startfrom:'Start from {o}’s page',startempty:'Start empty',
-  artist:'Artist',mood:'Mood, one word',delart:'Remove this artist',addart:'Add an artist',paste:'Paste a Spotify song link',add:'Add song',
+  artist:'Artist',mood:'Mood, one word',delart:'Remove this artist',addart:'Add an artist',paste:'Paste one or more Spotify song links',addedmany:'Added {n} songs.',addedsome:'Added {n} songs. {m} did not fit: an artist can have up to 6.',add:'Add song',
   play:'Play',pause:'Pause',songtitle:'Song title',nobpm:'no tempo yet',edit:'Edit',done:'Done',up:'Move up',delsong:'Remove this song',
   best:'Best part starts at (m:ss)',tempo:'Tempo (BPM)',tap:'Tap along',colour:'Colour',style:'Typeface and entrance',album:'Album (optional)',credit:'Credit (optional)',creditph:'Artist ft. someone',
   notes:'Three short notes in your own words (no lyrics)',note1:'What it sounds like',note2:'When you play it',note3:'The moment you wait for',
-  taphelp:'Or play the song, go to your favourite moment in the player and press Use this moment.',sug:'Suggestions (a guess):',sugplay:'Play the song to see suggestions that fit its length.',s0:'Intro',s1:'First chorus',s2:'Middle',s3:'Last chorus',extra:'More options (optional)',tempohelp:'Tempo is how fast the song goes. Set it and the lights on the page pulse with the beat: press Tap along, then tap the button on every beat for a few seconds. Leave it empty and the lights simply glow.',pick:'Use this moment',pickplay:'Play the song first, then move to the part you want in the Spotify player.',pickpreview:'Spotify plays a fixed 30-second preview until you sign in at spotify.com in this browser, so a part cannot be picked from it. You can still type the time.',picked:'Best part now starts at {t}.',
+  taphelp:'Or play the song, go to your favourite moment in the player and press Use this moment.',sug:'Suggestions (a guess):',sugplay:'Play the song to see suggestions that fit its length.',s0:'Intro',s1:'First chorus',s2:'Middle',s3:'Last chorus',extra:'More options (optional)',tempohelp:'Tempo is how fast the song goes. Type it and the page moves with the beat. You can look it up by searching the song name with \"BPM\". Leave it empty and the lights simply glow.',pick:'Use this moment',pickplay:'Play the song first, then move to the part you want in the Spotify player.',pickpreview:'Spotify plays a fixed 30-second preview until you sign in at spotify.com in this browser, so a part cannot be picked from it. You can still type the time.',picked:'Best part now starts at {t}.',
   copy:'Copy link',share:'Share',qr:'QR code',view:'Open my page',copied:'Link copied. Anyone who opens it sees your page.',needsong:'Add at least one song first.',
   badlink:'That is not a Spotify song link. In Spotify, use Share, then Copy song link.',other:'Only song links work here, not {x} links.',dup:'That song is already on your page.',
   removed:'Removed.',undo:'Undo',tapping:'Playing. Now tap along with the beat.',tapped:'Tempo set to {b} BPM.',qrlong:'Your page is too big for a QR code. Share the link instead.',
@@ -18,11 +18,11 @@ const S={
   legal:'Only add songs that are on Spotify. Your name, line and notes appear on your page for anyone with the link, so keep them in your own words.'},
  nl:{kick:'Studio',beta:'Bèta',title:'Maak je eigen Afterglow',sub:'Jouw artiesten, jouw nummers, jouw kleuren. Alles blijft in deze browser tot je de link deelt.',close:'Sluit de studio',
   name:'Je naam',bio:'Eén regel over je smaak',accent:'Jouw kleur',startq:'Hoe wil je beginnen?',startfrom:'Begin met de pagina van {o}',startempty:'Begin leeg',
-  artist:'Artiest',mood:'Sfeer, één woord',delart:'Verwijder deze artiest',addart:'Artiest toevoegen',paste:'Plak een Spotify-link van een nummer',add:'Toevoegen',
+  artist:'Artiest',mood:'Sfeer, één woord',delart:'Verwijder deze artiest',addart:'Artiest toevoegen',paste:'Plak een of meer Spotify-links van nummers',addedmany:'{n} nummers toegevoegd.',addedsome:'{n} nummers toegevoegd. {m} pasten er niet meer bij: een artiest kan er maximaal 6 hebben.',add:'Toevoegen',
   play:'Afspelen',pause:'Pauze',songtitle:'Titel',nobpm:'nog geen tempo',edit:'Bewerk',done:'Klaar',up:'Omhoog',delsong:'Verwijder dit nummer',
   best:'Mooiste stuk begint op (m:ss)',tempo:'Tempo (BPM)',tap:'Tik mee',colour:'Kleur',style:'Lettertype en entree',album:'Album (optioneel)',credit:'Credit (optioneel)',creditph:'Artiest ft. iemand',
   notes:'Drie korte notities in je eigen woorden (geen songteksten)',note1:'Hoe het klinkt',note2:'Wanneer je het draait',note3:'Het moment waar je op wacht',
-  taphelp:'Of speel het nummer af, ga in de speler naar je favoriete moment en druk op Gebruik dit moment.',sug:'Voorstellen (een gok):',sugplay:'Speel het nummer af voor voorstellen die bij de lengte passen.',s0:'Intro',s1:'Eerste refrein',s2:'Midden',s3:'Laatste refrein',extra:'Meer opties (optioneel)',tempohelp:'Tempo is hoe snel het nummer gaat. Zet je het, dan pulseren de lichten op de pagina mee op de beat: druk op Tik mee en tik een paar seconden op elke tel. Laat je het leeg, dan gloeien de lichten gewoon.',pick:'Gebruik dit moment',pickplay:'Speel het nummer eerst af en ga in de Spotify-speler naar het stuk dat je wilt.',pickpreview:'Spotify speelt een vast fragment van 30 seconden tot je in deze browser inlogt op spotify.com, dus daaruit kun je geen stuk kiezen. Je kunt de tijd wel intypen.',picked:'Het mooiste stuk begint nu op {t}.',
+  taphelp:'Of speel het nummer af, ga in de speler naar je favoriete moment en druk op Gebruik dit moment.',sug:'Voorstellen (een gok):',sugplay:'Speel het nummer af voor voorstellen die bij de lengte passen.',s0:'Intro',s1:'Eerste refrein',s2:'Midden',s3:'Laatste refrein',extra:'Meer opties (optioneel)',tempohelp:'Tempo is hoe snel het nummer gaat. Vul je het in, dan beweegt de pagina mee op de beat. Je vindt het door de titel met \"BPM\" op te zoeken. Laat je het leeg, dan gloeien de lichten gewoon.',pick:'Gebruik dit moment',pickplay:'Speel het nummer eerst af en ga in de Spotify-speler naar het stuk dat je wilt.',pickpreview:'Spotify speelt een vast fragment van 30 seconden tot je in deze browser inlogt op spotify.com, dus daaruit kun je geen stuk kiezen. Je kunt de tijd wel intypen.',picked:'Het mooiste stuk begint nu op {t}.',
   copy:'Kopieer link',share:'Delen',qr:'QR-code',view:'Open mijn pagina',copied:'Link gekopieerd. Iedereen die hem opent, ziet je pagina.',needsong:'Voeg eerst minstens één nummer toe.',
   badlink:'Dat is geen Spotify-link van een nummer. Kies in Spotify Delen en dan Link naar nummer kopiëren.',other:'Alleen links naar nummers werken hier, geen {x}-links.',dup:'Dat nummer staat al op je pagina.',
   removed:'Verwijderd.',undo:'Ongedaan maken',tapping:'Speelt af. Tik nu mee op de beat.',tapped:'Tempo staat op {b} BPM.',qrlong:'Je pagina is te groot voor een QR-code. Deel de link.',
@@ -55,7 +55,7 @@ function songRow(r,i,j){const[id,title,bpm,,start,f,c,notes,album,credit]=r,k=i+
   <label>${esc(t('colour'))}<input type="color" data-f="colour" value="#${esc(c)}"></label>
   <details class="stextra"><summary>${esc(t('extra'))}</summary><div class="stdet2">
   <label>${esc(t('style'))}<select data-f="style">${STYLES.map((x,n)=>`<option value="${n}"${n===f?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
-  <label>${esc(t('tempo'))}<span class="sttempo"><input type="number" min="40" max="220" data-f="bpm" value="${bpm||''}" placeholder="–"><button type="button" class="sttap" data-act="tap">${esc(t('tap'))}</button></span></label>
+  <label>${esc(t('tempo'))}<span class="sttempo"><input type="number" min="40" max="220" data-f="bpm" value="${bpm||''}" placeholder="–"></span></label>
   <p class="sthelp">${esc(t('tempohelp'))}</p>
   <label>${esc(t('album'))}<input data-f="album" value="${esc(album)}" maxlength="${LIM.album}"></label>
   <label>${esc(t('credit'))}<input data-f="credit" value="${esc(credit)}" maxlength="${LIM.credit}" placeholder="${esc(t('creditph'))}"></label>
@@ -105,13 +105,25 @@ root.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!f||!D)ret
  else if(f==='bpm'){const b=Math.round(+v);r[2]=b>=40&&b<=220?b:0;el.closest('.sts').querySelector('.stbpm').textContent=r[2]?r[2]+' BPM':t('nobpm');}
  save();});
 root.addEventListener('change',e=>{const el=e.target;if(el.dataset.f!=='start')return;const{i,j}=where(el),s=secs(el.value),r=D[1][i][2][j];if(s!=null&&s<=3600)r[4]=s;el.value=mmss(r[4]);save();});
-root.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,inp=form.querySelector('input'),{i}=where(form),a=D[1][i],p=AG.parseLink(inp.value);
- if(!p){say('badlink');return;}if(p.other){say('other',{x:p.other});return;}
- if(D[1].some(x=>x[2].some(r=>r[0]===p.id))){say('dup');return;}if(a[2].length>=LIM.songs)return;
- const used=D[1].flatMap(x=>x[2].map(r=>r[5]));let f=0;while(used.includes(f)&&f<STYLES.length-1)f++;
- const row=[p.id,'…',0,0,50,f,AG.colourFor(p.id),[],'',''];a[2].push(row);inp.value='';openRow=i+'-'+(a[2].length-1);save();redraw();
- const tt=await title(p.id);if(row[1]==='…'){row[1]=tt||t('untitled');save();redraw();}
- root.querySelector(`[data-a="${i}"] .stadd input`)?.focus({preventScroll:true});});
+/* one link or many: copy several songs in Spotify (select them with Ctrl/Cmd or Shift, then Ctrl/Cmd+C) and paste them at once */
+function linksIn(v){const ids=[],seen=new Set();for(const m of String(v).matchAll(/(?:track[/:])([A-Za-z0-9]{22})/g))if(!seen.has(m[1])){seen.add(m[1]);ids.push(m[1]);}
+ if(!ids.length){const p=AG.parseLink(v);if(p&&p.id)ids.push(p.id);else if(p&&p.other)return{other:p.other};}return{ids};}
+async function addLinks(i,v,inp){const a=D[1][i],got=linksIn(v);
+ if(got.other){say('other',{x:got.other});return;}if(!got.ids.length){say('badlink');return;}
+ const fresh=got.ids.filter(id=>!D[1].some(x=>x[2].some(r=>r[0]===id)));
+ if(!fresh.length){say('dup');return;}
+ const room=LIM.songs-a[2].length;if(room<=0){say('more');return;}
+ const take=fresh.slice(0,room),rows=[];
+ for(const id of take){const used=D[1].flatMap(x=>x[2].map(r=>r[5]));let f=0;while(used.includes(f)&&f<STYLES.length-1)f++;
+  const row=[id,'…',0,0,50,f,AG.colourFor(id),[],'',''];a[2].push(row);rows.push(row);}
+ if(inp)inp.value='';openRow=take.length===1?i+'-'+(a[2].length-1):'';save();redraw();
+ await Promise.all(rows.map(async row=>{const tt=await title(row[0]);if(row[1]==='…'){row[1]=tt||t('untitled');}}));save();redraw();
+ if(take.length>1||fresh.length>take.length)say(fresh.length>take.length?'addedsome':'addedmany',{n:take.length,m:fresh.length-take.length});
+ root.querySelector(`[data-a="${i}"] .stadd input`)?.focus({preventScroll:true});}
+root.addEventListener('submit',e=>{e.preventDefault();const form=e.target,inp=form.querySelector('input'),{i}=where(form);addLinks(i,inp.value,inp);});
+/* pasting several links adds them straight away */
+root.addEventListener('paste',e=>{const inp=e.target;if(!inp.closest||!inp.closest('.stadd'))return;const v=(e.clipboardData||window.clipboardData)?.getData('text')||'';
+ if(linksIn(v).ids?.length>1){e.preventDefault();addLinks(where(inp).i,v,inp);}});
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const act=b.dataset.act,{i,j}=where(b),A=app();
  if(act==='close')return close();
  if(act==='startfrom'){D=A.SHARED?JSON.parse(JSON.stringify(A.SHARED)):AG.compactFrom(window.AFTERGLOW_SONGS,'','','b48cff');if(!A.SHARED)D[0]='';save();return redraw();}

@@ -99,19 +99,19 @@ html.menuon .menubtn span:last-child{transform:translateY(-3px) rotate(-45deg)}
 .menu.in .mlinks a span,.menu.in .mlinks a i{transform:none;transition:transform .8s var(--glide) calc(var(--i)*55ms + 60ms),color .3s}
 .mlinks a:active span{color:var(--song)}
 /* section curtain */
-.curtain{position:fixed;inset:0;z-index:70;pointer-events:none;display:grid;place-items:center;background:var(--raised);transform:translateY(102%);border-radius:50% 50% 0 0/12vh 12vh 0 0;
- box-shadow:0 -2px 0 color-mix(in srgb,var(--song) 85%,transparent),0 -30px 90px -10px color-mix(in srgb,var(--song) 40%,transparent);
+.curtain{position:fixed;inset:0;z-index:70;pointer-events:none;display:grid;place-items:center;background:var(--raised);transform:translateY(-102%);border-radius:0 0 50% 50%/0 0 12vh 12vh;
+ box-shadow:0 2px 0 color-mix(in srgb,var(--song) 85%,transparent),0 30px 90px -10px color-mix(in srgb,var(--song) 40%,transparent);
  transition:transform .64s cubic-bezier(.76,0,.24,1),border-radius .64s cubic-bezier(.76,0,.24,1),box-shadow .64s}
 .curtain.in{transform:none;border-radius:0}
-.curtain.out{opacity:0;transition:opacity .7s cubic-bezier(.33,0,.2,1)}
+.curtain.out{transform:translateY(102%);border-radius:50% 50% 0 0/12vh 12vh 0 0;box-shadow:0 -2px 0 color-mix(in srgb,var(--song) 85%,transparent),0 -30px 90px -10px color-mix(in srgb,var(--song) 40%,transparent);transition-duration:.78s}
 .curtain .cin{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px;text-align:center}
 .curtain .cn,.curtain .cw{display:block;overflow:clip;padding-bottom:.06em}
 .curtain .cni{display:block;font:400 14px/1 'Space Mono',monospace;color:var(--song)}
 .curtain .cwi{display:block;font:600 clamp(44px,10vw,128px)/1 Inter,sans-serif;letter-spacing:-.045em;color:var(--ink)}
-.curtain .cni,.curtain .cwi{transform:translateY(110%);transition:transform .7s var(--glide) .2s}
+.curtain .cni,.curtain .cwi{transform:translateY(-110%);transition:transform .7s var(--glide) .2s}
 .curtain.in .cni,.curtain.in .cwi{transform:none}
 .curtain .cin{transition:filter .7s,transform .7s var(--glide)}
-.curtain.out .cin{filter:blur(10px);transform:scale(1.06)}
+.curtain.out .cin{transform:translateY(30vh);opacity:0;transition:transform .78s cubic-bezier(.76,0,.24,1),opacity .5s}
 @media(prefers-reduced-motion:reduce){.menu,.mlinks a span,.mlinks a i,.menubtn span{transition:none!important}}
 /* hero */
 .hero-sec{margin-bottom:-100svh}
@@ -539,7 +539,7 @@ html.gswipe .gcard{width:calc(100vw - 48px);height:min(70svh,560px);scroll-snap-
 html.gswipe .gtext{opacity:1!important;transform:none!important}
 @media(max-width:760px){.sound{width:38px;padding:0;justify-content:center}.npbtn{display:none}.menubtn{display:inline-block}}
 @media(max-width:380px){.logo>span{display:none}}
-.bloom{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(120% 80% at 50% 105%,color-mix(in srgb,var(--song) 55%,transparent),transparent 65%)}
+.bloom{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(120% 80% at 50% 105%,color-mix(in srgb,var(--song) 55%,transparent),transparent 65%)}
 .bloom.go{animation:bloom 2.8s cubic-bezier(.33,0,.2,1) forwards}
 @keyframes bloom{0%{opacity:0}30%{opacity:.32}100%{opacity:0}}
 html{-webkit-tap-highlight-color:transparent}
@@ -596,12 +596,11 @@ body{font-size:16px}
 @keyframes exin{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.exgrid.wait .excard{opacity:1;transform:none}.exgrid.seen .excard{animation:none}}
 /* live mode: --bt is the beat pulse (0 at rest, up to 1 on the first beat of a bar) */
-.beatglow{position:fixed;inset:0;z-index:44;pointer-events:none;mix-blend-mode:screen;opacity:calc(var(--bt,0)*.22);
+.beatglow{position:fixed;inset:0;z-index:44;pointer-events:none;will-change:opacity;opacity:calc(var(--bt,0)*.2);
  background:radial-gradient(90% 55% at 50% 110%,var(--song),transparent 70%),radial-gradient(60% 40% at 50% -10%,color-mix(in srgb,var(--song) 70%,transparent),transparent 70%)}
 .name{scale:calc(1 + var(--bt,0)*.012)}
 #hdr .logo .mark{scale:calc(1 + var(--bt,0)*.18)}
 .sound .bars{scale:calc(1 + var(--bt,0)*.2)}
-.col.on,.excard,.gcard{box-shadow:0 0 calc(var(--bt,0)*38px) color-mix(in srgb,var(--song) 35%,transparent)}
 .dot.on .o{scale:calc(1 + var(--bt,0)*.5)}
 .shock{position:fixed;left:50%;top:50%;z-index:44;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;opacity:0;
  border:2px solid var(--song);box-shadow:0 0 40px var(--song),inset 0 0 40px color-mix(in srgb,var(--song) 50%,transparent)}
@@ -610,3 +609,35 @@ body{font-size:16px}
 html.jolt main{animation:jolt .45s cubic-bezier(.3,.7,.4,1)}
 @keyframes jolt{0%{translate:0 0}20%{translate:0 6px}45%{translate:0 -3px}70%{translate:0 1px}100%{translate:0 0}}
 @media(prefers-reduced-motion:reduce){.beatglow,.shock{display:none}html.jolt main{animation:none}}
+.nptap,.nptap[hidden]{display:none!important}
+.light,.gmove{will-change:transform}
+.name{will-change:scale}
+#viz{image-rendering:auto}
+/* song buttons in an artist card wrap onto a second line instead of running off the edge */
+.chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.chip{padding:9px 13px;font-size:12.5px}
+.newsbtn{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--song);text-underline-offset:3px;cursor:pointer}
+.news{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(6,6,8,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .4s var(--glide)}
+.news.in{opacity:1}.news[hidden]{display:none}
+.newsbox{display:flex;flex-direction:column;width:min(640px,100%);max-height:min(80svh,720px);background:var(--raised);border:1px solid var(--line);border-radius:24px;overflow:hidden;transform:translateY(24px);transition:transform .6s var(--glide)}
+.news.in .newsbox{transform:none}
+.newshead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.newshead h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.newsbody{overflow:auto;overscroll-behavior:contain;padding:4px 22px 24px;font-size:15px;line-height:1.55;color:#d6d6db}
+.newsbody h3{margin:22px 0 8px;font:400 13px/1 "Space Mono",monospace;color:var(--song);letter-spacing:.06em}
+.newsbody ul{margin:0;padding-left:18px}.newsbody li{margin:6px 0}.newsbody b{color:var(--ink);font-weight:600}
+.npown{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px;border:0;border-radius:9999px;background:var(--capsule);color:var(--ink);font:500 14px/1 Inter,sans-serif;cursor:pointer;transition:background-color .3s}
+.npown:hover{background:var(--panel)}.npown .owni{color:var(--song)}
+@media(max-width:760px){.npown{margin-left:auto}}
+.ownp{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:57;display:flex;align-items:center;gap:12px;width:min(520px,calc(100vw - 32px));padding:10px 10px 10px 16px;border-radius:9999px;
+ background:rgba(22,22,24,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px -16px rgba(0,0,0,.7);transform:translate(-50%,140%);transition:transform .7s var(--glide)}
+.ownp.in{transform:translate(-50%,0)}.ownp[hidden]{display:none}
+.owndot{flex:none;width:10px;height:10px;border-radius:9999px;background:var(--song);box-shadow:0 0 calc(4px + var(--bt,0)*18px) var(--song)}
+.ownt{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.ownn{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ownl{font-size:11px;color:var(--muted)}
+.ownbar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.12);cursor:pointer;margin-top:2px}
+.ownbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--song)}
+.ownb{flex:none;height:38px;padding:0 16px;border:0;border-radius:9999px;background:var(--ink);color:#000;font:500 14px/1 Inter,sans-serif;cursor:pointer}
+.ownp .dx{width:38px;height:38px}
+@media(max-width:760px){.ownp{top:72px;bottom:auto;transform:translate(-50%,-180%)}.ownp.in{transform:translate(-50%,0)}}

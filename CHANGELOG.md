@@ -2,6 +2,18 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.5 (9 December 2026)
+
+- **Your own file.** Play a music file from your device (in Now playing, or "Your own file" in the phone menu) and the page reacts to the real sound: the meters follow the actual bass, snare and hi-hats, the lights hit on each detected beat, and a big jump in the music sends a shockwave. The file is played and analysed only in your browser and never uploaded. Spotify songs are still never analysed; the Spotify player pauses while your file plays.
+- **Add many songs at once.** In Spotify, select several songs (Ctrl or Cmd, or Shift), copy them, and paste them into an artist in the studio: all of them are added in one go.
+- **Follows Spotify.** When you pause inside the Spotify player, or a 30-second preview ends, the page stops too instead of carrying on.
+- **Faster.** Sections that are off screen are no longer updated every frame, the background waves are drawn lighter, and the beat effects only restyle the parts that move.
+- **Songs without a tempo** now breathe slowly while they play instead of standing still, and no longer show "– BPM".
+- **Removed Tap the beat** from Now playing and the studio. The tempo can still be typed under "More options".
+- **Song buttons** in an artist card wrap onto a second line instead of running off the edge.
+- **Section curtain** now only moves down: it drops in from the top and keeps going down to reveal the section.
+- **What's new** link next to the version at the bottom of the page shows these notes.
+
 ## v1.4 (9 December 2026)
 
 - **Live mode.** While a song plays, the whole page moves with its beat: a glow in the song colour breathes from the top and bottom of the screen, the title, logo, play button, cards and the tempo dot pulse on every beat (harder on the first beat of each bar), and every eighth bar a shockwave rings out from the middle of the screen and the page gives a small jolt. It runs on the song's tempo and the player's position only, never on the audio, as Spotify's rules require. Nothing moves when nothing plays, and visitors who prefer reduced motion do not get it.
