@@ -595,3 +595,18 @@ body{font-size:16px}
 .exgrid.seen .excard{animation:exin 1.2s var(--glide) calc(var(--i)*.12s) backwards}
 @keyframes exin{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.exgrid.wait .excard{opacity:1;transform:none}.exgrid.seen .excard{animation:none}}
+/* live mode: --bt is the beat pulse (0 at rest, up to 1 on the first beat of a bar) */
+.beatglow{position:fixed;inset:0;z-index:44;pointer-events:none;mix-blend-mode:screen;opacity:calc(var(--bt,0)*.22);
+ background:radial-gradient(90% 55% at 50% 110%,var(--song),transparent 70%),radial-gradient(60% 40% at 50% -10%,color-mix(in srgb,var(--song) 70%,transparent),transparent 70%)}
+.name{scale:calc(1 + var(--bt,0)*.012)}
+#hdr .logo .mark{scale:calc(1 + var(--bt,0)*.18)}
+.sound .bars{scale:calc(1 + var(--bt,0)*.2)}
+.col.on,.excard,.gcard{box-shadow:0 0 calc(var(--bt,0)*38px) color-mix(in srgb,var(--song) 35%,transparent)}
+.dot.on .o{scale:calc(1 + var(--bt,0)*.5)}
+.shock{position:fixed;left:50%;top:50%;z-index:44;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;opacity:0;
+ border:2px solid var(--song);box-shadow:0 0 40px var(--song),inset 0 0 40px color-mix(in srgb,var(--song) 50%,transparent)}
+.shock.go{animation:shock 1.3s cubic-bezier(.15,.7,.25,1) forwards}
+@keyframes shock{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(90)}}
+html.jolt main{animation:jolt .45s cubic-bezier(.3,.7,.4,1)}
+@keyframes jolt{0%{translate:0 0}20%{translate:0 6px}45%{translate:0 -3px}70%{translate:0 1px}100%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.beatglow,.shock{display:none}html.jolt main{animation:none}}

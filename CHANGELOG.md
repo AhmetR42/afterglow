@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.4 (9 December 2026)
+
+- **Live mode.** While a song plays, the whole page moves with its beat: a glow in the song colour breathes from the top and bottom of the screen, the title, logo, play button, cards and the tempo dot pulse on every beat (harder on the first beat of each bar), and every eighth bar a shockwave rings out from the middle of the screen and the page gives a small jolt. It runs on the song's tempo and the player's position only, never on the audio, as Spotify's rules require. Nothing moves when nothing plays, and visitors who prefer reduced motion do not get it.
+
 ## v1.3 (9 December 2026)
 
 - **Example pages.** A new "Examples" section shows three made-up pages in different moods (night drive, quiet headphones, big choruses). Each opens with one tap as a normal shared link, and if you made your own page, each card says how many artists and songs you share.

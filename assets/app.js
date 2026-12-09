@@ -188,13 +188,25 @@ function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=s
 
 /* ===== frame loop: beat, light, lyric ===== */
 const sb=$$('.sound .bars i');let env=0,avg=0;
+/* live mode: the whole page moves with the beat of the playing song. It runs on the song's tempo and the player's
+   position only (no audio is read, as Spotify's rules require). Every beat gives a small pulse, the first beat of a bar
+   a bigger one, and every eighth bar (a usual phrase length) sends a shockwave through the page */
+let lastBeat=null,btOut=-1;const shockEl=$('#shock'),rootSt=document.documentElement.style;
+function liveTick(at){const s=sp.cur;let k=0;
+ if(s&&at!=null&&s.bpm&&!reduce){const b=(at-(s.off||0))*s.bpm/60,bi=Math.floor(b),ph=b-bi,bar=((bi%4)+4)%4;
+  k=Math.exp(-ph*6)*(bar===0?1:.5)*(typeof fin==='number'?fin:1);
+  if(bi!==lastBeat){const first=lastBeat===null;lastBeat=bi;if(!first&&bi>0&&bi%32===0)shock();}}
+ else lastBeat=null;
+ if(Math.abs(k-btOut)>.004||(k===0&&btOut!==0)){btOut=k;rootSt.setProperty('--bt',k.toFixed(3));}}
+function shock(){if(!shockEl)return;shockEl.classList.remove('go');void shockEl.offsetWidth;shockEl.classList.add('go');
+ document.documentElement.classList.remove('jolt');void document.documentElement.offsetWidth;document.documentElement.classList.add('jolt');}
 /* songs fade in: the lights and meters swell up over the first seconds, and a soft glow in the song colour blooms once */
 let fin=1,finSong=null,finT=0;const bloomEl=$('#bloom');
 function frame(now){
  const at=clipTime();
  {const k=at!=null?sp.cur:null;if(k!==finSong){finSong=k;if(k){finT=now;if(bloomEl&&!reduce){bloomEl.classList.remove('go');void bloomEl.offsetWidth;bloomEl.classList.add('go');}}}
   const x=Math.min(1,(now-finT)/3200);fin=reduce?1:1-Math.pow(1-x,3);}
- bassTick(now,at);sb.forEach((x,k)=>x.style.height=(3+bass.disp[k%5]*fin*9).toFixed(1)+'px');
+ liveTick(at);bassTick(now,at);sb.forEach((x,k)=>x.style.height=(3+bass.disp[k%5]*fin*9).toFixed(1)+'px');
  A.forEach((a,i)=>{const s=a.songs[st[i]],c=cols[i],g=cards[i];const beat=60000/s.bpm,el=Math.max(0,now-t0[i]);
   const live=sp.cur===s&&at!=null;
   const ph=live?((at*s.bpm/60)%1+1)%1:(el%beat)/beat;
