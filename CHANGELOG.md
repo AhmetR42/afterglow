@@ -2,6 +2,11 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.3 (9 December 2026)
+
+- **Example pages.** A new "Examples" section shows three made-up pages in different moods (night drive, quiet headphones, big choruses). Each opens with one tap as a normal shared link, and if you made your own page, each card says how many artists and songs you share.
+- **Calmer scale.** Smaller headings and text, and tighter space between sections, so the page fills the eye less.
+
 ## v1.2.2 (6 December 2026)
 
 - **Now playing opens slowly.** The stage fades in, the record comes out of the dark, then the title, the details and the controls rise in one after another. It fades out when closed.

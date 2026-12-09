@@ -4,7 +4,7 @@
 
 **The songs I keep playing.** A personal music page where every song takes over the room: its colour, its typeface and the tempo everything moves to. Visitors can make their own page in the studio and share it with one link.
 
-**Version:** v1.2.2 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
+**Version:** v1.3 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
 
 **Live:** https://ahmetr42.github.io/afterglow/
 
@@ -15,7 +15,7 @@
 - **Four artists, 13 songs:** Low Roar, Tame Impala, Cage the Elephant and Arctic Monkeys.
 - **Best part first.** Clicking a song starts Spotify's official player at the moment I like most.
 - **The room follows the song.** The background colour, the light, the font and the entrance animation all change per song. The pulse runs at the song's BPM and is locked to the player's position.
-- **Sections:** an intro loader, a hero stage of artist columns, a pinned sideways gallery (swiped with a finger on phones), a scrolling song wall, a tempo map (every song placed by BPM), liner notes, the studio invitation and an outro that fills with colour. Section links lift a curtain with the section name instead of snapping; phones get a full-screen menu.
+- **Sections:** an intro loader, a hero stage of artist columns, a pinned sideways gallery (swiped with a finger on phones), a scrolling song wall, a tempo map (every song placed by BPM), liner notes, example pages (made-up visitors, opened with one tap), the studio invitation and an outro that fills with colour. Section links lift a curtain with the section name instead of snapping; phones get a full-screen menu.
 - **Studio (beta):** make your own Afterglow. Add up to six artists with six Spotify songs each (titles come from Spotify's oEmbed endpoint), set the best part (suggested picks, typed, or taken from the player with "Use this moment") and a colour; typeface (13 styles), tempo (tap along), album, credit and three short notes are optional under "More options". The draft stays in `localStorage`.
 - **Share by link:** the whole page is JSON, compressed with `CompressionStream('deflate-raw')` and base64url-encoded into the link after `#p=`. Browsers never send that part to a server, so there is no backend, no account and nothing stored. Every field from a link is validated and length-limited, and all text is escaped. A QR code can be shown for small pages.
 - **Taste match:** opening someone's page after making your own shows the overlap in artists and songs.

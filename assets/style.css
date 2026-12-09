@@ -544,3 +544,54 @@ html.gswipe .gtext{opacity:1!important;transform:none!important}
 @keyframes bloom{0%{opacity:0}30%{opacity:.32}100%{opacity:0}}
 html{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.col{transition:flex .75s var(--expo),min-height .75s var(--expo),background-color 1.2s}}
+.exs{position:relative;z-index:2;background:rgba(14,14,14,.8);padding-top:clamp(72px,9vw,140px);padding-bottom:clamp(24px,3vw,48px)}
+.exs .kick{font:400 13px/1 "Space Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:0 0 22px}
+.exs h2{margin:0;font-weight:600;font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+.exp{max-width:560px;color:var(--muted);margin:20px 0 0}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:48px}
+.excard{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:28px;background:var(--panel);overflow:hidden;isolation:isolate;transition:transform .7s var(--glide)}
+.excard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 60%);opacity:.6;transition:opacity .7s var(--glide)}
+.excard:hover{transform:translateY(-4px)}.excard:hover::before{opacity:1}
+.exstripes{display:flex;gap:4px;height:64px;margin-bottom:10px}
+.exstripes i{flex:1;border-radius:9999px;background:var(--c);transform-origin:bottom;transform:scaleY(.35);transition:transform .9s var(--glide)}
+.excard:hover .exstripes i{transform:scaleY(1)}
+.exstripes i:nth-child(3n+1){transition-delay:.04s}.exstripes i:nth-child(3n+2){transition-delay:.09s}
+.exwho{margin:0;display:flex;align-items:center;gap:8px;font:400 13px/1 "Space Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.exdot{width:8px;height:8px;border-radius:9999px;background:var(--ac)}
+.exbio{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.12;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.exarts{margin:0;color:var(--ink);opacity:.8;font-size:15px}
+.excount{margin:0;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.exshare{color:var(--ac)}
+.exopen{margin-top:auto;align-self:flex-start;height:44px;padding:0 18px;border-radius:9999px;border:0;background:var(--ink);color:#000;font:500 15px/1 Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .3s,transform .3s}
+.exopen:hover{background:var(--ac)}.exopen:disabled{opacity:.6;cursor:wait}
+@media(hover:none){.exstripes{height:28px}.exstripes i{transform:none}}
+@media(prefers-reduced-motion:reduce){.excard,.exstripes i{transition:none;transform:none}}
+/* calmer scale (v1.3): smaller type and tighter sections, so the page fills the eye less */
+body{font-size:16px}
+.name{font-size:min(20.4vw,190px)}
+.who{font-size:clamp(16px,1.25vw,18px)}
+.h1{font-size:clamp(44px,6.4vw,96px)}
+.reveal{font-size:clamp(24px,2.7vw,40px)}
+.gname{font-size:clamp(34px,4.6vw,68px)}
+.gcard .ly{font-size:calc(var(--fs,1)*clamp(19px,2vw,30px))}
+.phr{font-size:clamp(32px,4.6vw,72px)}
+.thead h2{font-size:clamp(38px,5vw,76px)}
+.notes h2{font-size:clamp(52px,7.4vw,120px)}
+.trk .ti{font-size:clamp(19px,1.7vw,24px)}
+.npt{font-size:clamp(30px,4.2vw,58px)}
+.make h2,.exs h2{font-size:clamp(34px,4.4vw,64px)}
+.exbio{font-size:clamp(20px,1.8vw,24px)}
+.match .mtop{font-size:clamp(20px,1.8vw,24px)}
+.curtain .cwi{font-size:clamp(40px,7vw,96px)}
+#loader h3{font-size:clamp(36px,4.6vw,56px)}
+#loader p{font-size:clamp(16px,1.8vw,22px)}
+.artist{font-size:clamp(20px,6.4cqw,36px)}
+.col .ly{font-size:calc(var(--fs,1)*clamp(16px,4.4cqw,24px))}
+.tempo,.notes,.make{padding-top:clamp(56px,6.5vw,104px);padding-bottom:clamp(56px,6.5vw,104px)}
+.exs{padding-top:clamp(56px,6.5vw,104px)}
+.wall{padding:clamp(60px,7vw,116px) 0}
+.panel{padding-top:clamp(40px,4.5vw,72px);padding-bottom:clamp(44px,6vw,88px)}
+.exgrid.wait .excard{opacity:0;transform:translateY(60px)}
+.exgrid.seen .excard{animation:exin 1.2s var(--glide) calc(var(--i)*.12s) backwards}
+@keyframes exin{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.exgrid.wait .excard{opacity:1;transform:none}.exgrid.seen .excard{animation:none}}
