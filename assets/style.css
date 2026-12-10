@@ -665,3 +665,14 @@ html.calm .exgrid.wait .excard{opacity:1;transform:none}html.calm .exgrid.seen .
 html.calm .beatglow,html.calm .shock{display:none}html.calm.jolt main{animation:none}
 [data-install][hidden],.instwrap[hidden]{display:none!important}
 #calmbtn.on{color:var(--ink)}
+.sts.drag{position:relative;z-index:2;background:var(--raised);box-shadow:0 12px 30px rgba(0,0,0,.45);outline:1px solid var(--song);border-radius:12px}
+.stsrow .stgrip{width:28px;height:36px;background:none;color:var(--muted)}
+.storypick,.keyhelp{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(5,5,6,.72)}
+.stpickbox,.keybox{width:min(560px,100%);background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:16px 18px 20px}
+.stpickhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.stpicks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stpicks button{display:flex;flex-direction:column;gap:8px;align-items:center;border:1px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:8px;font:inherit;font-size:14px;cursor:pointer}
+.stpicks button:hover,.stpicks button:focus-visible{border-color:var(--song)}
+.stpimg{display:block;width:100%;aspect-ratio:9/16;border-radius:8px;background:var(--capsule);overflow:hidden}.stpimg img{width:100%;height:100%;display:block}
+.keybox dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:12px 0 0;font-size:15px}.keybox dt{text-align:right}
+.keybox kbd{font:400 13px "Space Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;background:var(--capsule)}

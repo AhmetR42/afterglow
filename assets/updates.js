@@ -41,3 +41,20 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  btns.forEach(b=>b.addEventListener('click',async()=>{if(ask){ask.prompt();await ask.userChoice.catch(()=>{});ask=null;return;}
   let tip=document.getElementById('installtip');if(!tip){tip=document.createElement('p');tip.id='installtip';tip.className='installtip';tip.setAttribute('role','status');tip.setAttribute('data-i','insthelp');}
   tip.textContent=(window.AGAPP&&AGAPP.txt)?AGAPP.txt('insthelp'):tip.textContent;b.closest('.mkbtns,.ofoot')?.after(tip);}));})();
+
+/* keyboard shortcuts: space plays or pauses, arrows move between songs, ? shows the list */
+(()=>{const S={en:{title:'Keyboard shortcuts',play:'Play or pause',next:'Next song',prev:'Previous song',help:'Show this list',close:'Close'},
+ nl:{title:'Sneltoetsen',play:'Afspelen of pauzeren',next:'Volgend nummer',prev:'Vorig nummer',help:'Deze lijst tonen',close:'Sluiten'}};
+ const T=k=>(S[(window.AGAPP&&AGAPP.lang)||'en']||S.en)[k];
+ const busy=e=>e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable],button,a,iframe')&&e.key===' '||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('#studio.in,#stpick,.news.in,#playing:not([hidden]) input');
+ const list=()=>{const A=window.AGAPP;return A?A.A.flatMap(a=>a.songs):[];};
+ function go(d){const A=window.AGAPP,L=list();if(!A||!L.length)return;const i=L.indexOf(A.sp.cur);A.playSong(L[i<0?0:(i+d+L.length)%L.length]);}
+ function help(){let b=document.getElementById('keyhelp');if(b){b.remove();return;}b=document.createElement('div');b.id='keyhelp';b.className='keyhelp';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label',T('title'));
+  b.innerHTML=`<div class="keybox"><div class="stpickhead"><b>${T('title')}</b><button type="button" class="stico" aria-label="${T('close')}">×</button></div><dl><dt><kbd>Space</kbd></dt><dd>${T('play')}</dd><dt><kbd>→</kbd></dt><dd>${T('next')}</dd><dt><kbd>←</kbd></dt><dd>${T('prev')}</dd><dt><kbd>?</kbd></dt><dd>${T('help')}</dd></dl></div>`;
+  document.body.appendChild(b);b.addEventListener('click',e=>{if(e.target===b||e.target.closest('button'))b.remove();});b.querySelector('button').focus();}
+ addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('keyhelp')?.remove();return;}
+  if(document.getElementById('keyhelp')&&e.key!=='?')return;if(busy(e))return;const A=window.AGAPP;if(!A)return;
+  if(e.key===' '){e.preventDefault();if(A.sp.cur&&A.sp.ctrl){A.sp.paused?A.sp.ctrl.resume():A.sp.ctrl.pause();}else go(0);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}else if(e.key==='?'){e.preventDefault();help();}});
+ document.getElementById('keysbtn')?.addEventListener('click',help);
+ window.AGKEYS={help};})();

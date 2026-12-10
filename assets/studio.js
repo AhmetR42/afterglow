@@ -43,7 +43,7 @@ function say(k,o,act){const el=root.querySelector('#stmsg');if(!el)return;clearT
 
 function songRow(r,i,j){const[id,title,bpm,,start,f,c,notes,album,credit]=r,k=i+'-'+j,isOpen=openRow===k,on=pv&&pv.k===k&&app().sp.cur===pv.song&&!app().sp.paused;
  return `<li class="sts" data-s="${j}" style="--c:#${esc(c)}">
- <div class="stsrow"><button type="button" class="stplay" data-act="play" aria-label="${esc(on?t('pause'):t('play'))}" aria-pressed="${on}"><span aria-hidden="true">${on?'❚❚':'▶'}</span></button>
+ <div class="stsrow"><button type="button" class="stico stgrip" data-grip aria-label="${esc(t('drag'))}" title="${esc(t('drag'))}">⠿</button><button type="button" class="stplay" data-act="play" aria-label="${esc(on?t('pause'):t('play'))}" aria-pressed="${on}"><span aria-hidden="true">${on?'❚❚':'▶'}</span></button>
   <input class="stt" data-f="title" value="${esc(title)}" maxlength="${LIM.title}" aria-label="${esc(t('songtitle'))}" style="${fontOf(f)}">
   <span class="stbpm">${bpm?bpm+' BPM':''}</span>
   <button type="button" class="stmore" data-act="more" aria-expanded="${isOpen}">${esc(isOpen?t('done'):t('edit'))}</button>
@@ -126,12 +126,12 @@ root.addEventListener('paste',e=>{const inp=e.target;if(!inp.closest||!inp.close
  if(linksIn(v).ids?.length>1){e.preventDefault();addLinks(where(inp).i,v,inp);}});
 /* drag an artist card by its grip to change the order */
 root.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;e.preventDefault();
- const card=g.closest('.sta'),list=card.parentNode,from=+card.dataset.a;card.classList.add('drag');
- const move=ev=>{const others=[...list.querySelectorAll(":scope>.sta")].filter(o=>o!==card),before=others.filter(o=>{const r=o.getBoundingClientRect();return r.top+r.height/2<ev.clientY;}).length;
+ const song=!!g.closest('.sts'),sel=song?':scope>.sts':':scope>.sta',key=song?'s':'a',card=g.closest(song?'.sts':'.sta'),list=card.parentNode,ai=+card.closest('.sta').dataset.a;card.classList.add('drag');
+ const move=ev=>{const others=[...list.querySelectorAll(sel)].filter(o=>o!==card);if(!others.length)return;const before=others.filter(o=>{const r=o.getBoundingClientRect();return r.top+r.height/2<ev.clientY;}).length;
   const ref=others[before]||null;const at=ref||others[others.length-1].nextElementSibling;if(card.nextElementSibling!==at)list.insertBefore(card,at);
   const sc=root.querySelector('.stbody')||list.closest('[class*="stbox"]');if(sc){const r=sc.getBoundingClientRect();if(ev.clientY<r.top+60)sc.scrollTop-=12;else if(ev.clientY>r.bottom-60)sc.scrollTop+=12;}};
- const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);card.classList.remove('drag');const order=[...list.querySelectorAll(":scope>.sta")].map(o=>+o.dataset.a);
-  if(order.some((v,k)=>v!==k)){D[1]=order.map(k=>D[1][k]);openRow='';save();}redraw();};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);card.classList.remove('drag');const order=[...list.querySelectorAll(sel)].map(o=>+o.dataset[key]);
+  if(order.some((v,k)=>v!==k)){if(song){const L=D[1][ai][2];D[1][ai][2]=order.map(k=>L[k]);}else D[1]=order.map(k=>D[1][k]);openRow='';pv=null;save();}redraw();};
  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);});
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM')return;const act=b.dataset.act,{i,j}=where(b),A=app();
  if(act==='close')return close();
@@ -158,7 +158,7 @@ root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
  if(act==='pick'){const k=i+'-'+j,r=D[1][i][2][j];if(!(pv&&pv.k===k&&A.sp.cur===pv.song)){say('pickplay');return;}if(A.sp.preview){say('pickpreview');return;}
   const pos=Math.max(0,Math.round(A.sp.pos+(A.sp.paused?0:(performance.now()-A.sp.stamp)/1000)));r[4]=pos;pv.song.start=pos;
   b.closest('.sts').querySelector('[data-f="start"]').value=mmss(pos);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');say('picked',{t:mmss(pos)});save();return;}
- if(act==='story'){const p=AG.validate(JSON.parse(JSON.stringify(D)));if(!p){say('needsong');return;}if(window.AGSTORY)AGSTORY.save(p,k=>{root.querySelector('#stmsg').textContent=k;});return;}
+ if(act==='story'){const p=AG.validate(JSON.parse(JSON.stringify(D)));if(!p){say('needsong');return;}if(window.AGSTORY)AGSTORY.pick(p,k=>{root.querySelector('#stmsg').textContent=k;});return;}
  if(act==='copy'||act==='view'||act==='qr'){const p=AG.validate(JSON.parse(JSON.stringify(D)));if(!p){say('needsong');return;}const url=await AG.link(p);
   if(act==='view'){store.set(D);location.href=url;location.reload();return;}
   if(act==='copy'){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:(p[0]||'My')+' · Afterglow',url});return;}catch(err){if(err&&err.name==='AbortError')return;}}

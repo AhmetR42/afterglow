@@ -90,3 +90,27 @@ test('artists can be reordered by dragging and with the up arrow', async ({ page
   await page.mouse.up();
   await expect.poll(names).toEqual(['Three', 'Two', 'One']);
 });
+
+test('songs can be reordered by dragging their handle', async ({ page }) => {
+  await studio(page);
+  const ids = ['0VjIjW4GlUZAMYd2vXMi3b', '69kOkLUCkxIZYexIgSG8rq', '2cGxRwrMyEAp8dEbuZaVv6'];
+  await page.fill('.sta[data-a="0"] .stadd input', ids.map(i => 'https://open.spotify.com/track/' + i).join(''));
+  await page.locator('.sta[data-a="0"] .stadd button').click();
+  const titles = () => page.locator('.sta[data-a="0"] .stt').evaluateAll(e => e.map(x => x.value));
+  await expect.poll(titles).toEqual(['Song 0VjI', 'Song 69kO', 'Song 2cGx']);
+  const g = await page.locator('.sts[data-s="0"] [data-grip]').boundingBox(), l = await page.locator('.sts[data-s="2"]').boundingBox();
+  await page.mouse.move(g.x + 10, g.y + 10); await page.mouse.down();
+  for (let k = 1; k <= 12; k++) await page.mouse.move(g.x + 10, g.y + 10 + (l.y + l.height - 6 - g.y - 10) * k / 12);
+  await page.mouse.up();
+  await expect.poll(titles).toEqual(['Song 69kO', 'Song 2cGx', 'Song 0VjI']);
+});
+
+test('story image offers three looks', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => AGSTORY.pick(AGSTORY.current(), null));
+  await expect(page.locator('#stpick [data-look]')).toHaveCount(3);
+  await expect(page.locator('#stpick img')).toHaveCount(3, { timeout: 15000 });
+  const dl = page.waitForEvent('download');
+  await page.locator('#stpick [data-look=record]').click();
+  expect((await dl).suggestedFilename()).toMatch(/\.png$/);
+});

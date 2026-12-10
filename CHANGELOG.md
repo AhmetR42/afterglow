@@ -2,6 +2,12 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.10 (10 December 2026)
+
+- **Reorder songs in the studio.** Drag a song by its ⠿ handle, the same way as artists.
+- **Keyboard shortcuts.** Space plays or pauses, ← and → move to the previous or next song, and ? shows the list. There is also a "Shortcuts" link in the footer.
+- **Three looks for the story image.** Glow, Paper and Record. You see a small preview of each before you save.
+
 ## v1.9 (9 December 2026)
 
 - **Install app button.** On Android and in desktop Chrome it installs Afterglow in one tap. On iPhone it shows the two steps. It sits in "Make your own" and in the footer, and hides once the app is installed.

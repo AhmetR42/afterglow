@@ -55,3 +55,14 @@ test('your own file plays, drives the page and pauses Spotify',async({page})=>{
  await page.click('#sound');
  await expect.poll(()=>page.evaluate(()=>AGLOCAL.on)).toBe(false);
 });
+
+test('keyboard: ? shows the shortcuts and the arrow plays a song', async ({ page }) => {
+  await open(page);
+  await page.locator('body').click({ position: { x: 5, y: 300 } }).catch(() => {});
+  await page.keyboard.press('?');
+  await expect(page.locator('#keyhelp')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#keyhelp')).toHaveCount(0);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => page.evaluate(() => !!AGAPP.sp.cur)).toBe(true);
+});
