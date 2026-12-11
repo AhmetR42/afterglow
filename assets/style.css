@@ -676,3 +676,10 @@ html.calm .beatglow,html.calm .shock{display:none}html.calm.jolt main{animation:
 .stpimg{display:block;width:100%;aspect-ratio:9/16;border-radius:8px;background:var(--capsule);overflow:hidden}.stpimg img{width:100%;height:100%;display:block}
 .keybox dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:12px 0 0;font-size:15px}.keybox dt{text-align:right}
 .keybox kbd{font:400 13px "Space Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;background:var(--capsule)}
+.matchform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}.matchform label{flex:1 1 240px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.matchform input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--capsule);color:var(--ink);padding:0 12px;font:inherit}
+.matchmsg{min-height:1em;margin:8px 0 0;font-size:14px;color:#ff9b9b}
+.matchscore{display:flex;align-items:baseline;gap:12px;margin-top:8px}.matchscore b{font:600 56px/1 Inter,sans-serif;color:var(--song)}.matchscore span{color:var(--muted)}
+.matchwho{margin:4px 0 0;font-size:15px}.matchbox h4{margin:16px 0 8px;font:400 13px/1 "Space Mono",monospace;color:var(--song);letter-spacing:.06em;text-transform:uppercase}
+.matchchips{display:flex;flex-wrap:wrap;gap:8px;margin:0}.matchchips span{padding:6px 12px;border-radius:999px;background:var(--capsule);font-size:14px}
+.matchsongs{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:30svh;overflow:auto}.matchsongs i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.matchsongs small{color:var(--muted)}

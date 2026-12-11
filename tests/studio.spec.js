@@ -11,7 +11,7 @@ test('several Spotify links pasted at once are all added',async({page})=>{
  const ids=['0VjIjW4GlUZAMYd2vXMi3b','69kOkLUCkxIZYexIgSG8rq','2cGxRwrMyEAp8dEbuZaVv6'];
  /* text fields drop line breaks, so links arrive glued together */
  await page.fill('[data-a="0"] .stadd input',ids.map(i=>'https://open.spotify.com/track/'+i+'?si=x').join(''));
- await page.locator('[data-a="0"] .stadd button').click();
+ await page.locator('[data-a="0"] .stadd button:not([data-act])').click();
  await expect(page.locator('[data-a="0"] .stt')).toHaveCount(3);
  await expect(page.locator('[data-a="0"] .stt').first()).toHaveValue('Song 0VjI');
  await expect(page.locator('#stmsg')).toContainText('3');
@@ -20,7 +20,7 @@ test('several Spotify links pasted at once are all added',async({page})=>{
 test('a new song starts at a suggested best part, and the chips change it',async({page})=>{
  await studio(page);
  await page.fill('[data-a="0"] .stadd input','https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b');
- await page.locator('[data-a="0"] .stadd button').click();
+ await page.locator('[data-a="0"] .stadd button:not([data-act])').click();
  const row=page.locator('[data-a="0"] [data-s="0"]');
  await expect(row.locator('[data-f=start]')).toHaveValue('0:50');
  await expect(row.locator('.stextra')).not.toHaveAttribute('open','');
@@ -33,7 +33,7 @@ test('a page made in the studio survives the trip through its link',async({page}
  await page.fill('[data-f=owner]','Sam');
  await page.fill('[data-a="0"] .stname','Test Artist');
  await page.fill('[data-a="0"] .stadd input','https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b');
- await page.locator('[data-a="0"] .stadd button').click();
+ await page.locator('[data-a="0"] .stadd button:not([data-act])').click();
  await page.waitForTimeout(600);
  const link=await page.evaluate(()=>AG.link(AG.validate(JSON.parse(localStorage.getItem('afterglow-mine')))));
  await page.goto(link);await page.reload();
@@ -95,7 +95,7 @@ test('songs can be reordered by dragging their handle', async ({ page }) => {
   await studio(page);
   const ids = ['0VjIjW4GlUZAMYd2vXMi3b', '69kOkLUCkxIZYexIgSG8rq', '2cGxRwrMyEAp8dEbuZaVv6'];
   await page.fill('.sta[data-a="0"] .stadd input', ids.map(i => 'https://open.spotify.com/track/' + i).join(''));
-  await page.locator('.sta[data-a="0"] .stadd button').click();
+  await page.locator('.sta[data-a="0"] .stadd button:not([data-act])').click();
   const titles = () => page.locator('.sta[data-a="0"] .stt').evaluateAll(e => e.map(x => x.value));
   await expect.poll(titles).toEqual(['Song 0VjI', 'Song 69kO', 'Song 2cGx']);
   const g = await page.locator('.sts[data-s="0"] [data-grip]').boundingBox(), l = await page.locator('.sts[data-s="2"]').boundingBox();
@@ -113,4 +113,26 @@ test('story image offers three looks', async ({ page }) => {
   const dl = page.waitForEvent('download');
   await page.locator('#stpick [data-look=record]').click();
   expect((await dl).suggestedFilename()).toMatch(/\.png$/);
+});
+
+test('compare with a friend shows a match score and what is shared', async ({ page }) => {
+  await open(page);
+  const link = await page.evaluate(async () => { const p = JSON.parse(JSON.stringify(AGSTORY.current())); p[0] = 'Friend'; p[1] = p[1].slice(0, 2); return AG.link(p); });
+  const r = await page.evaluate(() => AGMATCH.compare(AGSTORY.current(), AGEX[0]));
+  expect(r.score).toBeGreaterThanOrEqual(0);
+  await page.evaluate(() => AGMATCH.open());
+  await page.fill('#matchbox input', 'not a link');
+  await page.locator('#matchbox .btn').click();
+  await page.fill('#matchbox input', link);
+  await page.locator('#matchbox .btn').click();
+  await expect(page.locator('.matchscore b')).toHaveText('100%');
+  await expect(page.locator('.matchchips span')).toHaveCount(2);
+});
+
+test('find on Spotify opens Spotify search with the typed name', async ({ page, context }) => {
+  await studio(page);
+  await page.locator('.sta[data-a="0"] .stname').fill('Low Roar');
+  const popup = context.waitForEvent('page');
+  await page.locator('.sta[data-a="0"] [data-act=find]').click();
+  expect((await popup).url()).toContain('open.spotify.com/search/Low%20Roar');
 });

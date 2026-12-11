@@ -2,6 +2,12 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.11 (11 December 2026)
+
+- **Compare with a friend.** Paste another Afterglow link and see how well your pages match: a score, the artists you share and the songs you both picked. It all happens in your browser.
+- **Find on Spotify.** In the studio, type a song or artist and press "Find on Spotify". Spotify's search opens; copy the song link there and paste it back.
+- **Paper story image:** the small coloured text is darker now, so it is easier to read.
+
 ## v1.10 (10 December 2026)
 
 - **Reorder songs in the studio.** Drag a song by its ⠿ handle, the same way as artists.

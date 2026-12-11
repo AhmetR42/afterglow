@@ -6,6 +6,8 @@ const W=1080,H=1920;
 const S={en:{title:"{o}'s Afterglow",mine:'My Afterglow',pick:'Choose a look',glow:'Glow',plain:'Paper',record:'Record',close:'Close',songs:'{n} songs on repeat',make:'Make yours',saving:'Drawing your story image…',done:'Story image saved.'},
  nl:{title:'Afterglow van {o}',mine:'Mijn Afterglow',pick:'Kies een stijl',glow:'Gloed',plain:'Papier',record:'Plaat',close:'Sluiten',songs:'{n} nummers op repeat',make:'Maak de jouwe',saving:'Je story-afbeelding wordt gemaakt…',done:'Story-afbeelding opgeslagen.'}};
 const L=()=>(window.AGAPP&&AGAPP.lang)||'en',t=(k,o={})=>{let v=(S[L()]||S.en)[k];for(const x in o)v=v.replace('{'+x+'}',o[x]);return v;};
+/* a darker shade of a colour, so accent text stays readable on the light Paper look */
+const dark=h=>{const n=parseInt(String(h).replace('#',''),16),f=x=>Math.round(x*.45).toString(16).padStart(2,'0');return '#'+f(n>>16&255)+f(n>>8&255)+f(n&255);};
 const hex=h=>'#'+String(h||'b48cff').replace('#','');
 /* text that does not fit is shortened with an ellipsis */
 function fit(cx,s,max){if(cx.measureText(s).width<=max)return s;while(s.length>1&&cx.measureText(s+'…').width>max)s=s.slice(0,-1);return s.trim()+'…';}
@@ -35,19 +37,19 @@ async function draw(p,style='glow'){
   cx.globalAlpha=1;cx.fillStyle=ac;cx.beginPath();cx.arc(X,Y,120,0,Math.PI*2);cx.fill();cx.fillStyle='#09090b';cx.beginPath();cx.arc(X,Y,14,0,Math.PI*2);cx.fill();}
  /* heading */
  cx.fillStyle=ink;cx.textBaseline='alphabetic';
- cx.font='400 30px "Space Mono", monospace';cx.fillStyle=ac;cx.fillText('AFTERGLOW',80,150);
+ cx.font='400 30px "Space Mono", monospace';cx.fillStyle=plain?dark(ac):ac;cx.fillText('AFTERGLOW',80,150);
  cx.fillStyle=ink;cx.font='600 112px Inter, sans-serif';
  const head=owner?t('title',{o:owner}):t('mine');lines(cx,head,W-160,2).forEach((s,k)=>cx.fillText(s,80,290+k*118));
  if(bio){cx.font='400 40px Inter, sans-serif';cx.fillStyle=fade(.82);lines(cx,bio,W-160,2).forEach((s,k)=>cx.fillText(s,80,(head.length>14?540:420)+k*52));}
  /* the artists and their songs */
- let y=1310;cx.font='500 30px "Space Mono", monospace';cx.fillStyle=fade(.6);cx.fillText(t('songs',{n:songs.length}).toUpperCase(),80,y);y+=40;
+ let y=1310;cx.font='500 30px "Space Mono", monospace';cx.fillStyle=fade(plain?.8:.6);cx.fillText(t('songs',{n:songs.length}).toUpperCase(),80,y);y+=40;
  for(const a of arts){if(y>1700)break;y+=60;cx.font='600 46px Inter, sans-serif';cx.fillStyle=ink;cx.fillText(fit(cx,a[0],W-160),80,y);
   y+=44;cx.font='400 32px Inter, sans-serif';const ss=a[2].map(r=>r[1]).join('  ·  ');
-  let x=80;cx.fillStyle=hex(a[2][0][6]);cx.beginPath();cx.arc(x+8,y-11,8,0,Math.PI*2);cx.fill();cx.fillStyle=fade(.72);cx.fillText(fit(cx,ss,W-190),x+30,y);
+  let x=80;cx.fillStyle=hex(a[2][0][6]);cx.beginPath();cx.arc(x+8,y-11,8,0,Math.PI*2);cx.fill();cx.fillStyle=fade(plain?.85:.72);cx.fillText(fit(cx,ss,W-190),x+30,y);
  }
  /* footer */
- cx.fillStyle=fade(.55);cx.font='400 28px "Space Mono", monospace';cx.fillText(location.host+location.pathname.replace(/index\.html$/,''),80,H-70);
- cx.textAlign='right';cx.fillStyle=ac;cx.fillText(t('make')+' →',W-80,H-70);
+ cx.fillStyle=fade(plain?.75:.55);cx.font='400 28px "Space Mono", monospace';cx.fillText(location.host+location.pathname.replace(/index\.html$/,''),80,H-70);
+ cx.textAlign='right';cx.fillStyle=plain?dark(ac):ac;cx.fillText(t('make')+' →',W-80,H-70);
  return cv;}
 async function save(p,say,style){if(say)say(t('saving'));const cv=await draw(p,style);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='afterglow-'+((p[0]||'mine').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'mine')+'.png';
