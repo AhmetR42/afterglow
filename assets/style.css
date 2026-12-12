@@ -683,3 +683,9 @@ html.calm .beatglow,html.calm .shock{display:none}html.calm.jolt main{animation:
 .matchwho{margin:4px 0 0;font-size:15px}.matchbox h4{margin:16px 0 8px;font:400 13px/1 "Space Mono",monospace;color:var(--song);letter-spacing:.06em;text-transform:uppercase}
 .matchchips{display:flex;flex-wrap:wrap;gap:8px;margin:0}.matchchips span{padding:6px 12px;border-radius:999px;background:var(--capsule);font-size:14px}
 .matchsongs{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:30svh;overflow:auto}.matchsongs i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.matchsongs small{color:var(--muted)}
+.btnwrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.radiobtn.on,.npown[data-radio].on{background:var(--song);color:#0b0a0f}
+.npown[hidden]{display:none}
+.agtoast{position:fixed;left:50%;bottom:20px;z-index:95;transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:12px 16px;border-radius:18px;background:var(--raised);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:15px}
+.agtoast.in{transform:translate(-50%,0);opacity:1}.agtoast.wide{flex-wrap:wrap}.agtoast input{width:min(70vw,420px);height:38px;border-radius:10px;border:1px solid var(--line);background:var(--capsule);color:var(--ink);padding:0 10px}
+@media(prefers-reduced-motion:reduce){.agtoast{transition:opacity .2s}}html.calm .agtoast{transition:opacity .2s}
+@media(max-width:600px){.btnwrap{display:none}}

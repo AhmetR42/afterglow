@@ -64,3 +64,26 @@ test('keyboard: ? shows the shortcuts and the arrow plays a song', async ({ page
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => page.evaluate(() => !!AGAPP.sp.cur)).toBe(true);
 });
+
+test('radio plays best parts one after another and stops when a song is picked by hand', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => AGRADIO.start(3)); /* 3-second parts keep the test short */
+  await expect.poll(() => page.evaluate(() => !!AGAPP.sp.cur && !AGAPP.sp.paused), { timeout: 8000 }).toBe(true);
+  const first = await page.evaluate(() => AGAPP.sp.cur.id);
+  await expect.poll(() => page.evaluate(() => AGAPP.sp.cur.id), { timeout: 10000 }).not.toBe(first);
+  await expect(page.locator('[data-radio]').first()).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => { const L = AGAPP.A.flatMap(a => a.songs); AGAPP.playSong(L.find(s => s !== AGAPP.sp.cur)); });
+  await expect.poll(() => page.evaluate(() => AGRADIO.on), { timeout: 5000 }).toBe(false);
+});
+
+test('a song moment link offers that song from that second', async ({ page, context }) => {
+  await open(page);
+  const id = await page.evaluate(() => AGAPP.A[1].songs[0].id);
+  await open(page, '/index.html#s=' + id + '.42');
+  await expect(page.locator('#agtoast.in')).toBeVisible();
+  await page.locator('#agtoast [data-go]').click();
+  await expect.poll(() => page.evaluate(() => AGAPP.sp.cur && [AGAPP.sp.cur.id, AGAPP.sp.cur.start]), { timeout: 8000 }).toEqual([id, 42]);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const link = await page.evaluate(() => AGRADIO.momentLink());
+  expect(link).toMatch(new RegExp('#s=' + id + '\\.\\d+$'));
+});

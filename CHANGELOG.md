@@ -2,6 +2,11 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.13 (12 December 2026)
+
+- **Radio.** One button plays the best part of every song, 30 seconds each, in a shuffled order, with a countdown to the next one. Pick a song yourself and the radio steps aside. It is next to "Start listening" and in Now playing.
+- **Share this moment.** While a song plays, Now playing has a button that copies a link to that song at that exact second. Whoever opens it gets a small note with a "Play it" button.
+
 ## v1.12 (12 December 2026)
 
 - **A look before you open it.** The project page on GitHub now shows a short animation and screenshots of the studio, the story image, Compare with a friend and the phone view.
