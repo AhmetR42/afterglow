@@ -6,11 +6,19 @@
 
 [![Tests](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml/badge.svg)](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml)
 
-**Version:** v1.11 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
+**Version:** v1.12 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
 
 **Live:** https://ahmetr42.github.io/afterglow/
 
-![Afterglow hero](docs/hero.jpg)
+![Afterglow playing a song: the room takes the song's colour and pulses on its tempo](docs/screens/demo.gif)
+
+| Studio | Story image | Compare with a friend |
+|---|---|---|
+| ![The studio: artists and songs with drag handles, Find on Spotify](docs/screens/studio.jpg) | ![Choosing one of three story image looks](docs/screens/story.jpg) | ![Match score with shared artists and songs](docs/screens/compare.jpg) |
+
+| On a phone | Desktop |
+|---|---|
+| <img src="docs/screens/phone.jpg" width="260" alt="Afterglow on a phone"> | ![The hero with a song playing](docs/screens/playing.jpg) |
 
 ## What it does
 

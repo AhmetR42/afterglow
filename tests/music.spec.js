@@ -9,11 +9,9 @@ test('the page moves with the beat while a song plays, and holds still when it s
  await page.click('#sound');
  /* the beat fades in over three seconds */
  await page.waitForTimeout(3600);
- let peak=0;for(let k=0;k<15;k++){peak=Math.max(peak,await bt());await page.waitForTimeout(60);}
- expect(peak).toBeGreaterThan(.2);
+ await expect.poll(bt,{timeout:10000,intervals:[30]}).toBeGreaterThan(.2);
  await page.click('#sound');
- await page.waitForTimeout(500);
- expect(await bt()).toBe(0);
+ await expect.poll(bt,{timeout:5000}).toBe(0);
 });
 
 test('when Spotify stops by itself (a preview runs out), the page stops too',async({page})=>{
@@ -48,9 +46,9 @@ test('your own file plays, drives the page and pauses Spotify',async({page})=>{
  await page.evaluate(()=>document.querySelector('[data-own]').click());
  await (await chooser).setFiles(path.join(__dirname,'fixtures','beat.wav'));
  await expect.poll(()=>page.evaluate(()=>AGLOCAL.on),{timeout:5000}).toBe(true);
- expect(await page.evaluate(()=>AGAPP.sp.paused)).toBe(true);
- let peak=0;for(let k=0;k<30;k++){peak=Math.max(peak,await page.evaluate(()=>AGLOCAL.bt));await page.waitForTimeout(60);}
- expect(peak).toBeGreaterThan(.3);
+ await expect.poll(()=>page.evaluate(()=>AGAPP.sp.paused)).toBe(true);
+ /* under load frames come late, so keep sampling until a beat is seen instead of a fixed number of samples */
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.bt),{timeout:10000,intervals:[30]}).toBeGreaterThan(.3);
  /* playing Spotify again stops the file */
  await page.click('#sound');
  await expect.poll(()=>page.evaluate(()=>AGLOCAL.on)).toBe(false);

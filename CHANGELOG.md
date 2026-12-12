@@ -2,6 +2,11 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.12 (12 December 2026)
+
+- **A look before you open it.** The project page on GitHub now shows a short animation and screenshots of the studio, the story image, Compare with a friend and the phone view.
+- **Steadier checks.** Two tests that sometimes failed on a busy computer now wait for the beat instead of sampling a fixed number of times.
+
 ## v1.11 (11 December 2026)
 
 - **Compare with a friend.** Paste another Afterglow link and see how well your pages match: a score, the artists you share and the songs you both picked. It all happens in your browser.
