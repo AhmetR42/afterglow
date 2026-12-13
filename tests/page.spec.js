@@ -86,3 +86,14 @@ test('calm look is remembered and stops the beat effects', async ({ page }) => {
   await page.waitForLoadState('load');
   await expect(page.locator('html')).not.toHaveClass(/calm/);
 });
+
+test('first visit shows a short tour once', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  await open(page);
+  await expect(page.locator('.tbox')).toBeVisible({ timeout: 8000 });
+  for (let k = 0; k < 4 && await page.locator('.tbox').count(); k++) await page.locator('.tbox .tnext').click();
+  await expect(page.locator('.tbox')).toHaveCount(0);
+  await open(page, '/index.html');
+  await page.waitForTimeout(3500);
+  await expect(page.locator('.tbox')).toHaveCount(0);
+});

@@ -2,6 +2,12 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.15 (13 December 2026)
+
+- **Favourites.** A ♡ in Now playing keeps the song in your favourites.
+- **Your listening.** A new link in the footer shows how many minutes you listened, your most played songs, your top artist and your favourites, each with a play button. It is counted only on this device and can be cleared with one tap.
+- **A short tour on the first visit.** Four small bubbles point at the artists, Radio, the play button and "Make your own". Skip it any time; it does not come back.
+
 ## v1.14 (13 December 2026)
 
 - **Fixed: the wrong song on screen.** With your own file playing, Now playing still showed the last Spotify song and a Play button. It now shows the file, and Play/Pause (in Now playing and at the top) controls the file. The radio and shared moments now also move the page to the song that is actually playing.

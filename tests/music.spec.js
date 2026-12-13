@@ -124,3 +124,16 @@ test('a song moment link offers that song from that second', async ({ page, cont
   const link = await page.evaluate(() => AGRADIO.momentLink());
   expect(link).toMatch(new RegExp('#s=' + id + '\\.\\d+$'));
 });
+
+test('favourites and listening time show up in Your listening', async ({ page }) => {
+  await open(page);
+  await page.click('#sound');
+  await expect.poll(() => page.evaluate(() => !!AGAPP.sp.cur && !AGAPP.sp.paused), { timeout: 8000 }).toBe(true);
+  await page.evaluate(() => document.querySelector('[data-now]').click());
+  await page.locator('.npfav').click();
+  await expect(page.locator('.npfav')).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => AGSTATS.open());
+  await expect(page.locator('#listenbox .lstats')).toBeVisible();
+  await expect(page.locator('#listenbox ul.matchsongs li')).toHaveCount(1);
+});
