@@ -220,7 +220,7 @@ html.menuon .menubtn span:last-child{transform:translateY(-3px) rotate(-45deg)}
 .count{grid-column:9 / span 4;justify-self:end;display:inline-flex;gap:10px;align-items:center;background:var(--panel);border-radius:9999px;padding:10px 16px;font-size:14px;color:var(--muted);white-space:nowrap}
 .count b{color:var(--ink);font-weight:600}
 .reveal{margin:clamp(32px,4vw,64px) 0 0;max-width:24ch;font-size:clamp(28px,3.6vw,56px);line-height:1.12;font-weight:600;letter-spacing:-.02em}
-.reveal .w{opacity:.18}
+.reveal .w{opacity:.42}
 @media(max-width:800px){.h1,.count{grid-column:1 / -1;justify-self:start}}
 /* gallery */
 .gallery{position:relative;z-index:2;background:rgba(14,14,14,.6);height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
@@ -715,3 +715,6 @@ html.calm .tring,html.calm .tbox{transition:none}@media(prefers-reduced-motion:r
  .npctl:has(.npown[data-moment]:not([hidden])) .npown[data-radio]{grid-column:span 1}.npctl:has(.npown[data-moment]:not([hidden])) .npown[data-moment]{grid-column:span 3}}
 .listenbox h4{margin:16px 0 8px;font:400 13px/1 "Space Mono",monospace;color:var(--song);letter-spacing:.06em;text-transform:uppercase}
 .lstats{grid-template-columns:1fr 1fr}.lstats div:last-child{grid-column:span 2}
+/* phones: the example pages sit side by side and are swiped, instead of six tall cards in a column */
+@media(max-width:760px){.exgrid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-16px;padding:0 16px 8px;scroll-padding-inline:16px}
+ .exgrid::-webkit-scrollbar{display:none}.exgrid .excard{scroll-snap-align:start}}

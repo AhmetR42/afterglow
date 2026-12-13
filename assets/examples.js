@@ -29,5 +29,27 @@ window.AGEX=[
   ['Billie Eilish','Dark',[
    ['2Fxmhks0bxGSBdJ92vM42m','bad guy',135,0,30,9,'c6ff3a',['a bassline you feel in your chest'],'WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?',''],
    ['6dOtVTDdiauQNBQEDOtlAB','BIRDS OF A FEATHER',105,0,40,4,'7fb2ff',['soft, then it sticks for days'],'HIT ME HARD AND SOFT','']]]
- ],'Choruses made for singing along, badly','9be15d']
+ ],'Choruses made for singing along, badly','9be15d'],
+ ['Sami',[
+  ['Kendrick Lamar','Sharp',[
+   ['7KXjTSCq5nL1LoYtL7XAwS','HUMBLE.',150,0,45,8,'e8e8e8',['a piano note that hits like a door'],'DAMN.',''],
+   ['3iVcZ5G6tvkXZkZKlMpIUs','Alright',110,0,60,3,'ffcc33',['a hook that feels like hope'],'To Pimp A Butterfly','']]],
+  ['Childish Gambino','Funk',[['0wXuerDYiBnERgIpbb3JBR','Redbone',80,0,85,5,'d1495b',['the slowest, warmest groove'],'"Awaken, My Love!"','']]],
+  ['Tyler, The Creator','Pastel',[['5hVghJ4KaYES3BFUATCYn0','EARFQUAKE',80,0,40,4,'8ee3f5',['soft keys, then the drums land'],'IGOR','']]],
+  ['Mac Miller','Drift',[['5bJ1DrEM4hNCafcDd1oxHx','Self Care',0,0,170,1,'7d9cff',['the beat switch into the dark'],'Swimming','']]]
+ ],'Headphones on, the world off','ffcc33'],
+ ['Lena',[
+  ['Avicii','Euphoria',[
+   ['5UqCQaDshqbIk3pkhy4Pjg','Levels',126,0,60,11,'3ad6ff',['the whole room jumps at once'],'Levels',''],
+   ['0nrRP2bk19rLc0orkWPQk2','Wake Me Up',124,0,70,2,'f5a742',['a folk song that turns into a festival'],'True','']]],
+  ['Kavinsky','Night',[['0U0ldCRmgCqhVvD6ksG63j','Nightcall',91,0,35,7,'ff4f8b',['neon on a wet road'],'OutRun','']]],
+  ['WALK THE MOON','Dance',[['4kbj5MwxO1bq9wjT5g9HaA','Shut Up and Dance',128,0,40,9,'ff7a3d',['impossible to stand still'],'TALKING IS HARD','']]]
+ ],'The last hour of the party','3ad6ff'],
+ ['Eva',[
+  ['Lorde','Teen',[['2MvvoeRt8NcOXWESkxWn3g','Ribs',128,0,95,1,'c7b8ff',['getting older, all at once'],'Melodrama','']]],
+  ['Phoebe Bridgers','Ache',[['5xo8RrjJ9CVNrtRg2S3B1R','Motion Sickness',0,0,60,0,'9ec9e8',['sad words, happy guitar'],'Stranger in the Alps','']]],
+  ['Mitski','Alone',[['2P5yIMu2DNeMXTyOANKS6k','Nobody',0,0,30,6,'ff7a7a',['dancing about being lonely'],'Be the Cowboy','']]],
+  ['Tom Odell','Piano',[['3JvKfv6T31zO0ini8iNItO','Another Love',0,0,150,10,'e8c39e',['the piano gets louder and louder'],'Long Way Down','']]],
+  ['Hozier','Choir',[['1CS7Sd1u5tWkstBhpssyjP','Take Me to Church',129,0,60,2,'b56a4a',['a voice that fills a cathedral'],'Hozier','']]]
+ ],'Songs I sing in the shower, loudly','c7b8ff']
 ];

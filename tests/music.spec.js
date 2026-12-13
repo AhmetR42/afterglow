@@ -137,3 +137,11 @@ test('favourites and listening time show up in Your listening', async ({ page })
   await expect(page.locator('#listenbox .lstats')).toBeVisible();
   await expect(page.locator('#listenbox ul.matchsongs li')).toHaveCount(1);
 });
+
+test('the browser tab shows the song that plays', async ({ page }) => {
+  await open(page);
+  await page.click('#sound');
+  await expect.poll(() => page.title(), { timeout: 8000 }).toMatch(/^▶ .+ · Afterglow$/);
+  await page.click('#sound');
+  await expect.poll(() => page.title(), { timeout: 5000 }).not.toMatch(/^▶/);
+});

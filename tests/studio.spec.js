@@ -56,7 +56,8 @@ test('broken or hostile links are refused safely',async({page})=>{
 
 test('example pages open as shared pages',async({page})=>{
  await open(page);
- await expect(page.locator('.excard')).toHaveCount(3);
+ await expect(page.locator('.excard')).toHaveCount(await page.evaluate(()=>AGEX.length));
+ expect(await page.evaluate(()=>AGEX.length)).toBe(6);
  await page.locator('[data-ex="0"]').evaluate(b=>b.click());
  await page.waitForFunction(()=>window.AGAPP&&AGAPP.SHARED,null,{timeout:15000});
  expect(await page.evaluate(()=>AGAPP.OWNER)).toBe('Mila');

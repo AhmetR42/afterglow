@@ -32,4 +32,11 @@ function open(){let box=document.getElementById('listenbox');if(box)box.remove()
  box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-x]'))return shut();const p=e.target.closest('[data-play]');if(p){const o=find(p.dataset.play);if(o){A.playSong(o.s);shut();}}
   if(e.target.closest('[data-reset]')){D={s:{},f:[]};save();sync();open();}});box.querySelector('[data-x]').focus();}
 document.getElementById('listenbtn')?.addEventListener('click',open);
+/* the browser tab follows the music: the song's name in the title and a small record in its colour as the icon */
+const T0=document.title,ico=document.querySelector('link[rel=icon]'),I0=ico&&ico.href;let tabKey='';
+setInterval(()=>{const s=A.sp.cur,on=!!s&&!A.sp.paused,k=on?s.id:'';if(k===tabKey)return;tabKey=k;
+ if(!on){document.title=T0;if(ico)ico.href=I0;return;}
+ document.title='▶ '+s.t+' · Afterglow';if(!ico)return;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+ x.fillStyle='#0e0e0e';x.beginPath();x.arc(32,32,31,0,Math.PI*2);x.fill();x.strokeStyle='rgba(245,245,247,.25)';x.lineWidth=1.5;[24,19].forEach(r=>{x.beginPath();x.arc(32,32,r,0,Math.PI*2);x.stroke();});
+ x.fillStyle=s.c[1];x.beginPath();x.arc(32,32,12,0,Math.PI*2);x.fill();x.fillStyle='#0e0e0e';x.beginPath();x.arc(32,32,2.5,0,Math.PI*2);x.fill();ico.href=c.toDataURL('image/png');},700);
 window.AGSTATS={open,get data(){return D;}};})();

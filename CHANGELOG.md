@@ -2,6 +2,13 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.16 (13 December 2026)
+
+- **Three more example pages:** Sami (hip-hop for headphones), Lena (the last hour of the party) and Eva (songs for singing in the shower). Every song was checked against Spotify.
+- **Examples on phones are swiped sideways** instead of six tall cards in a column.
+- **The browser tab follows the music:** the song's name in the title and a small record in its colour as the tab icon.
+- **Easier to read:** the slowly revealed sentence under the artists starts brighter.
+
 ## v1.15 (13 December 2026)
 
 - **Favourites.** A ♡ in Now playing keeps the song in your favourites.
