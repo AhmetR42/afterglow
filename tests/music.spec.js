@@ -165,3 +165,30 @@ test('on a computer the player does not cover the hero buttons', async ({ page }
     return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; });
   expect(overlap).toBe(false);
 });
+
+test('your own file gets a beat grid, and the meter style can be changed and is remembered',async({page})=>{
+ await open(page);
+ const chooser=page.waitForEvent('filechooser');
+ await page.evaluate(()=>document.querySelector('[data-own]').click());
+ await (await chooser).setFiles(path.join(__dirname,'fixtures','beat.wav'));
+ /* the file is listened to once on this device and the beats come out on a steady grid */
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.bpm),{timeout:15000}).toBeGreaterThan(60);
+ const g=await page.evaluate(()=>AGLOCAL.grid);
+ expect(g.times.length).toBeGreaterThan(4);
+ const gaps=g.times.slice(1).map((t,i)=>t-g.times[i]),mean=gaps.reduce((a,b)=>a+b)/gaps.length;
+ expect(Math.max(...gaps.map(x=>Math.abs(x-mean)))).toBeLessThan(.05);
+ await expect(page.locator('.ownp .ownl')).toContainText('BPM');
+ /* Now playing: four meter styles, cycled with the button or M, kept after a reload */
+ await page.evaluate(()=>document.querySelector('[data-now]').click());
+ const m=page.locator('#npmeter');
+ await expect(m).toHaveAttribute('data-m','rays');
+ for(const s of ['bars','wave','rings']){await m.click();await expect(m).toHaveAttribute('data-m',s);await page.waitForTimeout(150);}
+ await page.keyboard.press('m');await expect(m).toHaveAttribute('data-m','rays');
+ await page.keyboard.press('m');await expect(m).toHaveAttribute('data-m','bars');
+ await expect(m).toHaveAttribute('aria-label',/Bars/);
+ await page.evaluate(()=>AGLOCAL.stop());
+ await open(page,'/index.html');
+ await expect(page.locator('#npmeter')).toHaveAttribute('data-m','bars');
+ await page.evaluate(()=>document.querySelector('#toggle [data-l=nl]').click());
+ await expect(page.locator('#npmeter .mlbl')).toHaveText('Balken');
+});

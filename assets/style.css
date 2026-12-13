@@ -718,3 +718,8 @@ html.calm .tring,html.calm .tbox{transition:none}@media(prefers-reduced-motion:r
 /* phones: the example pages sit side by side and are swiped, instead of six tall cards in a column */
 @media(max-width:760px){.exgrid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-16px;padding:0 16px 8px;scroll-padding-inline:16px}
  .exgrid::-webkit-scrollbar{display:none}.exgrid .excard{scroll-snap-align:start}}
+/* meter style switch in the Now playing top bar */
+.npmeter{display:inline-flex;align-items:center;gap:7px;height:32px;margin:0 auto 0 14px;padding:0 13px 0 11px;border:1px solid rgba(245,245,247,.14);border-radius:9999px;background:rgba(18,17,20,.35);color:var(--ink);font:500 13px/1 Inter,sans-serif;cursor:pointer;transition:background-color .3s,border-color .3s}
+.npmeter:hover{background:var(--capsule);border-color:rgba(245,245,247,.28)}.npmeter svg{width:15px;height:15px;color:var(--song)}
+.npmeter svg>g>*{display:none}.npmeter[data-m=rays] .mi-rays,.npmeter[data-m=bars] .mi-bars,.npmeter[data-m=wave] .mi-wave,.npmeter[data-m=rings] .mi-rings{display:inline}
+.npmeter:focus-visible{outline:2px solid var(--song);outline-offset:2px}

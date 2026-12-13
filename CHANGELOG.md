@@ -2,6 +2,13 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.19 (13 December 2026)
+
+- **Your own file is now on the beat.** The page listens to the whole file once, right on your device, finds the tempo and every beat, and pulses exactly when you hear them. It also waits for the delay of your speakers or headphones (Bluetooth included). The file panel shows the tempo, for example "On the beat · 124 BPM".
+- **The real sound, in 40 bands.** For your own file the meter in Now playing shows the song's actual spectrum, and a hit stands out instead of everything filling up.
+- **Four meter styles in Now playing:** Rays, Bars, Wave and Rings (a ring goes out on every beat). Change it with the button at the top or the M key. Your choice is remembered.
+- Calm look and reduced motion still keep everything still.
+
 ## v1.18 (13 December 2026)
 
 - **Fixed for real: old files on phones.** Some phones kept running last version's scripts from the offline copy, so your own file still showed the wrong song and was not saved. Every file now carries the version in its address, and if a phone still mixes versions, the page clears its stored copy once and reloads by itself.
