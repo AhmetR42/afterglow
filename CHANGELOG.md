@@ -2,6 +2,10 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.17 (13 December 2026)
+
+- **The music keeps going.** When a song (or a 30-second preview) ends by itself, the next song starts, with a short "Up next" note. Pausing still stops everything.
+
 ## v1.16 (13 December 2026)
 
 - **Three more example pages:** Sami (hip-hop for headphones), Lena (the last hour of the party) and Eva (songs for singing in the shower). Every song was checked against Spotify.

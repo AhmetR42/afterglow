@@ -2,8 +2,8 @@
    Song moments: a link that opens this page and offers one song from one exact second. */
 "use strict";
 (()=>{const A=window.AGAPP;if(!A)return;
-const S={en:{radio:'Radio',radioon:'Radio on',next:'next in {s}s',stop:'Stop radio',moment:'Share this moment',copied:'Link copied. Paste it anywhere.',shared:'Someone shared a moment with you:',play:'Play it',close:'Close'},
- nl:{radio:'Radio',radioon:'Radio aan',next:'volgende over {s}s',stop:'Radio stoppen',moment:'Deel dit moment',copied:'Link gekopieerd. Plak hem waar je wilt.',shared:'Iemand deelde een moment met je:',play:'Speel af',close:'Sluiten'}};
+const S={en:{radio:'Radio',radioon:'Radio on',upnext:'Up next:',next:'next in {s}s',stop:'Stop radio',moment:'Share this moment',copied:'Link copied. Paste it anywhere.',shared:'Someone shared a moment with you:',play:'Play it',close:'Close'},
+ nl:{radio:'Radio',radioon:'Radio aan',upnext:'Hierna:',next:'volgende over {s}s',stop:'Radio stoppen',moment:'Deel dit moment',copied:'Link gekopieerd. Plak hem waar je wilt.',shared:'Iemand deelde een moment met je:',play:'Speel af',close:'Sluiten'}};
 const t=(k,o={})=>{let v=(S[A.lang]||S.en)[k];for(const x in o)v=v.replace('{'+x+'}',o[x]);return v;};
 const esc=A.esc,songs=()=>A.A.flatMap(a=>a.songs.map(s=>({s,a})));
 /* ---- small notice at the bottom of the screen */
@@ -32,4 +32,8 @@ const m=/[#&]s=([A-Za-z0-9]{22})\.(\d+)/.exec(location.hash);
 if(m){const hit=songs().find(o=>o.s.id===m[1]);if(hit){const sec=Math.min(+m[2],3600),mm=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
  const n=toast(`<span>${esc(t('shared'))} <b>${esc(hit.s.t)}</b> · ${esc(hit.a.name)} · ${mm}</span><button type="button" class="btn" data-go>${esc(t('play'))}</button><button type="button" class="stico" data-x aria-label="${esc(t('close'))}">×</button>`,0);
  n.classList.add('wide');n.querySelector('[data-go]').addEventListener('click',()=>{hit.s.start=sec;A.playSong(hit.s);n.classList.remove('in');});n.querySelector('[data-x]').addEventListener('click',()=>n.classList.remove('in'));}}
+/* when a song reaches its end by itself, the next one starts, so the music keeps going (the radio has its own timing) */
+let ended=null;
+setInterval(()=>{const s=A.sp.cur;if(on||!s||!A.sp.paused||!A.sp.len||A.sp.pos<A.sp.len-1.2||ended===s)return;if(window.AGLOCAL&&AGLOCAL.loaded)return;
+ ended=s;const L=songs().map(o=>o.s),nx=L[(L.indexOf(s)+1)%L.length];if(nx&&nx!==s){A.playSong(nx);toast(esc(t('upnext'))+' <b>'+esc(nx.t)+'</b>',2600);}},500);
 window.AGRADIO={start,stop,momentLink,get on(){return on;}};})();

@@ -145,3 +145,13 @@ test('the browser tab shows the song that plays', async ({ page }) => {
   await page.click('#sound');
   await expect.poll(() => page.title(), { timeout: 5000 }).not.toMatch(/^▶/);
 });
+
+test('when a song ends by itself, the next song starts', async ({ page }) => {
+  await open(page);
+  await page.click('#sound');
+  await expect.poll(() => page.evaluate(() => !!AGAPP.sp.cur && !AGAPP.sp.paused), { timeout: 8000 }).toBe(true);
+  const first = await page.evaluate(() => AGAPP.sp.cur.id);
+  await page.evaluate(() => AGAPP.sp.ctrl.seek(299.4));
+  await expect.poll(() => page.evaluate(() => AGAPP.sp.cur.id), { timeout: 8000 }).not.toBe(first);
+  await expect(page.locator('#agtoast.in')).toContainText('Up next');
+});
