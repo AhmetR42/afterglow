@@ -42,7 +42,7 @@ function lineAt(s,t){let k=-1;for(let n=0;n<s.lyr.length;n++){if(s.lyr[n].t<=t)k
 /* ===== audio: Spotify's official embedded player (iFrame API). No music files are hosted here. ===== */
 const sp={ctrl:null,ready:false,cur:null,pos:0,paused:true,stamp:0,want:null,preview:false};
 const dock=$('#dock'),sbtn=$('#sound');
-function setBtn(){const on=!sp.paused;sbtn.setAttribute('aria-pressed',on);const l=sbtn.querySelector('.lbl');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];sbtn.setAttribute('aria-label',l.textContent);}
+function setBtn(){const LO=window.AGLOCAL,on=LO&&LO.loaded?LO.playing:!sp.paused;sbtn.setAttribute('aria-pressed',on);const l=sbtn.querySelector('.lbl');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];sbtn.setAttribute('aria-label',l.textContent);}
 setBtn();
 /* the player loads only after the visitor presses play, so nothing from Spotify (or its cookies) reaches visitors who never listen */
 let spLoading=false,spTimer;
@@ -57,7 +57,9 @@ function loadSpotify(){if(spLoading)return;spLoading=true;
  spTimer=setTimeout(()=>{if(!sp.ready)failSpotify();},10000);}
 /* blocked by an ad blocker, offline, or Spotify changed its API: offer a plain link instead */
 function failSpotify(){dock.classList.add('failed');const s=sp.want||cur();$('#dockfb').href='https://open.spotify.com/track/'+s.id;spLoading=false;}
-function playSong(s){if(window.AGLOCAL&&AGLOCAL.on)AGLOCAL.stop();if(!dock.classList.contains('open')){place(nowOpen||parked?'tr':corner);requestAnimationFrame(()=>dock.classList.add('open'));}$('#dockt').textContent=s.t;$('#docka').textContent=(A.find(a=>a.songs.includes(s))||{name:s.artist||''}).name;
+function playSong(s){if(window.AGLOCAL&&AGLOCAL.loaded)AGLOCAL.stop();
+ /* the page always shows the song that plays (radio, shared moments and the studio start songs directly) */
+ if(s!==cur()){for(let i=0;i<A.length;i++){const j=A[i].songs.indexOf(s);if(j>=0){select(i,j,false);break;}}}if(!dock.classList.contains('open')){place(nowOpen||parked?'tr':corner);requestAnimationFrame(()=>dock.classList.add('open'));}$('#dockt').textContent=s.t;$('#docka').textContent=(A.find(a=>a.songs.includes(s))||{name:s.artist||''}).name;
  $('#dockfb').href='https://open.spotify.com/track/'+s.id;
  if(!sp.ready){sp.want=s;loadSpotify();return;}
  if(sp.cur!==s){sp.cur=s;sp.ctrl.loadUri('spotify:track:'+s.id,false,sp.preview?0:s.start);setTimeout(()=>{sp.ctrl.play();},350);
@@ -167,7 +169,7 @@ notes();
 /* ===== bass: the meters follow the low end =====
    Spotify gives web pages no access to its audio, and its developer policy forbids analysing it,
    so a drum pattern on the song's tempo, locked to the player's position, drives every meter. */
-const bass={disp:new Float32Array(5),spec:new Float32Array(40)};let nowOpen=false,lastKick=0;const kickEls=$$('#map'),markEls=$$('.mark'),btEls=$$('.name,#hdr .logo,.sound,.beatglow,#map');let lastLp=-1;
+const bass={disp:new Float32Array(5),spec:new Float32Array(40),cap:new Float32Array(40)};let nowOpen=false,lastKick=0;const kickEls=$$('#map'),markEls=$$('.mark'),btEls=$$('.name,#hdr .logo,.sound,.beatglow,#map');let lastLp=-1;
 const dl=$$('.dlive i');
 let bt=performance.now();
 function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=sp.cur===s&&at!=null;let sd=0;for(const ch of s.id)sd=(sd*31+ch.charCodeAt(0))%997;sd/=997;
@@ -184,11 +186,13 @@ function bassTick(now,at){const dt=Math.min(64,now-bt);bt=now;const s=cur(),on=s
   const shim=Math.exp(-e16*12)*(.25+.5*h(i16+11));
   const T=[kick,bassn*.9,snare,hat,shim];
   const LO=window.AGLOCAL,lo=LO&&LO.on;
-  for(let k=0;k<5;k++){const t=reduce?0:lo?Math.min(1,.08+LO.bands[k]*.95):on?Math.min(1,.12+T[k]*.95):0;bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.75:Math.min(1,dt/85));}}
+  for(let k=0;k<5;k++){const t=reduce?0:lo?Math.min(1,.1+Math.pow(LO.bands[k],.7)*1.05):on?Math.min(1,.14+Math.pow(T[k],.8)*1.0):0;bass.disp[k]+=(t-bass.disp[k])*(t>bass.disp[k]?.85:Math.min(1,dt/130));}}
  /* a 40-band ring for the Now playing stage, drawn from the five meters */
  if(nowOpen){const SN=bass.spec.length;
   for(let j=0;j<SN;j++){const pos=j/(SN-1)*4,k=Math.min(3,Math.floor(pos)),f=pos-k;
-   const t=(bass.disp[k]*(1-f)+bass.disp[k+1]*f)*(.8+.35*Math.sin(j*2.1+now/650))*(1-j/SN*.25);bass.spec[j]+=(t-bass.spec[j])*(t>bass.spec[j]?.8:Math.min(1,dt/100));}}
+   const t=(bass.disp[k]*(1-f)+bass.disp[k+1]*f)*(.8+.35*Math.sin(j*2.1+now/650))*(1-j/SN*.25);bass.spec[j]+=(t-bass.spec[j])*(t>bass.spec[j]?.85:Math.min(1,dt/120));
+   /* a small cap on each bar that floats down slowly after a hit */
+   bass.cap[j]=Math.max(bass.spec[j],(bass.cap[j]||0)-dt/1400);}}
  dl.forEach((x,k)=>x.style.setProperty('--h',(bass.disp[k]*(typeof fin==='number'?fin:1)).toFixed(3)));
  const kv=Math.max(bass.disp[0],bass.disp[1])*(typeof fin==='number'?fin:1);if(Math.abs(kv-lastKick)>.01){lastKick=kv;kickEls.forEach(e=>e.style.setProperty('--kick',kv.toFixed(3)));}}
 
@@ -401,11 +405,12 @@ const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 const col={a:[0,0,0],b:[0,0,0],t:[0,0,0]};
 const flat=[];A.forEach((a,i)=>a.songs.forEach((x,j)=>flat.push([i,j])));
 function fit(){dpr=Math.min(devicePixelRatio||1,2);W=ov.clientWidth;H=ov.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);}
-function meta(s,on){tap.hidden=!(SHARED||!s.bpm);$('#npt').textContent=s.t;$('#npa').textContent=A[active].name;$('#npm').textContent=[bpmT(s),A[active].mood].filter(Boolean).join(' · ');
+function meta(s,on){const LO=window.AGLOCAL;if(LO&&LO.loaded){tap.hidden=true;$('#npt').textContent=LO.name;$('#npa').textContent=LO.t('own');$('#npm').textContent=LO.t('device');on=LO.playing;}
+ else{tap.hidden=!(SHARED||!s.bpm);$('#npt').textContent=s.t;$('#npa').textContent=A[active].name;$('#npm').textContent=[bpmT(s),A[active].mood].filter(Boolean).join(' · ');}
  const l=pb.querySelector('[data-i]');l.dataset.i=on?'pause':'play';l.textContent=T[lang][l.dataset.i];pb.setAttribute('aria-pressed',on);
 }
 function draw(now){raf=requestAnimationFrame(draw);const dt=Math.min(64,now-(last||now));last=now;
- const s=cur(),on=sp.cur===s&&!sp.paused,k2=s.id+on+lang+s.bpm;if(k2!==key){key=k2;meta(s,on);}
+ const s=cur(),on=sp.cur===s&&!sp.paused,LO=window.AGLOCAL,k2=s.id+on+lang+s.bpm+(LO&&LO.loaded?LO.name+LO.playing:'');if(k2!==key){key=k2;meta(s,on);}
  const kf=1-Math.exp(-dt/400),tg={a:rgb(s.c[1]),b:rgb(s.c[2]),t:rgb(s.tint)};for(const n in col)for(let i=0;i<3;i++)col[n][i]+=(tg[n][i]-col[n][i])*kf;
  const kk=reduce?0:Math.max(bass.disp[0],bass.disp[1]);hit+=(kk-hit)*(1-Math.exp(-dt/(kk>hit?30:260)));
  if(on&&!reduce)ang+=dt/1000*Math.PI*2*(33.3/60);
@@ -419,10 +424,11 @@ function draw(now){raf=requestAnimationFrame(draw);const dt=Math.min(64,now-(las
  cx.fillStyle=css(col.t,1);cx.fillRect(0,0,W,H);
  const g=cx.createRadialGradient(X,Y,R0*.5,X,Y,Math.max(W,H)*.75);g.addColorStop(0,css(col.a,.2+.25*hit));g.addColorStop(.45,css(col.a,.05+.06*hit));g.addColorStop(1,css(col.a,0));cx.fillStyle=g;cx.fillRect(0,0,W,H);
  /* the rhythm ring: lows at the top, mirrored left and right, highs meeting at the bottom */
- const bw=Math.max(3,Math.PI*2*R0*1.2/N*.55);cx.lineCap='round';cx.lineWidth=bw;
+ const bw=Math.max(3,Math.PI*2*R0*1.2/N*.55);cx.lineCap='round';cx.lineWidth=bw;L*=W<=760?1.1:1.25;
  for(let i=0;i<N;i++){const j=i<SN?i:N-1-i,v=bass.spec[j],a=-Math.PI/2+(i+.5)/N*Math.PI*2,r1=R0*1.2,r2=r1+4+v*L;
   const t=j/(SN-1),c=[col.a[0]+(col.b[0]-col.a[0])*t,col.a[1]+(col.b[1]-col.a[1])*t,col.a[2]+(col.b[2]-col.a[2])*t];
-  cx.strokeStyle=css(c,.45+.55*Math.min(1,v*1.4));cx.beginPath();cx.moveTo(X+Math.cos(a)*r1,Y+Math.sin(a)*r1);cx.lineTo(X+Math.cos(a)*r2,Y+Math.sin(a)*r2);cx.stroke();}
+  cx.strokeStyle=css(c,.45+.55*Math.min(1,v*1.4));cx.beginPath();cx.moveTo(X+Math.cos(a)*r1,Y+Math.sin(a)*r1);cx.lineTo(X+Math.cos(a)*r2,Y+Math.sin(a)*r2);cx.stroke();
+  const cp=bass.cap[j]||0;if(cp>.05&&!reduce){const r3=r1+10+cp*L;cx.fillStyle=css(c,.35+.4*cp);cx.beginPath();cx.arc(X+Math.cos(a)*r3,Y+Math.sin(a)*r3,bw*.42,0,Math.PI*2);cx.fill();}}
  /* a ring of light that answers each bass hit */
  cx.lineWidth=1.5+5*hit;cx.strokeStyle=css(col.a,.18+.6*hit);cx.beginPath();cx.arc(X,Y,R0*1.08+hit*R0*.04,0,Math.PI*2);cx.stroke();
  /* the record */

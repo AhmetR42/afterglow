@@ -2,6 +2,14 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.14 (13 December 2026)
+
+- **Fixed: the wrong song on screen.** With your own file playing, Now playing still showed the last Spotify song and a Play button. It now shows the file, and Play/Pause (in Now playing and at the top) controls the file. The radio and shared moments now also move the page to the song that is actually playing.
+- **Your own files are kept.** The last five files you played (up to 80 MB each) stay on this device, so you can play them again after a reload. "Your own file" shows them in a list; × removes one. Nothing is uploaded.
+- **Livelier meters.** The ring in Now playing reaches further, rises quickly and falls softly, with small caps that float down after each hit. The Calm look still turns all of it off.
+- **Fixed: buttons without text after an update.** The installed app could mix new pages with last version's scripts. It now always loads the newest files and uses the stored copy only offline.
+- **Tidier Now playing on phones:** the buttons line up in a grid, and the file panel no longer covers the controls.
+
 ## v1.13 (12 December 2026)
 
 - **Radio.** One button plays the best part of every song, 30 seconds each, in a shuffled order, with a countdown to the next one. Pick a song yourself and the radio steps aside. It is next to "Start listening" and in Now playing.

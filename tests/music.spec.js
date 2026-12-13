@@ -49,9 +49,46 @@ test('your own file plays, drives the page and pauses Spotify',async({page})=>{
  await expect.poll(()=>page.evaluate(()=>AGAPP.sp.paused)).toBe(true);
  /* under load frames come late, so keep sampling until a beat is seen instead of a fixed number of samples */
  await expect.poll(()=>page.evaluate(()=>AGLOCAL.bt),{timeout:10000,intervals:[30]}).toBeGreaterThan(.3);
- /* playing Spotify again stops the file */
+ /* while a file is loaded, the play button controls the file */
+ await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true');
  await page.click('#sound');
- await expect.poll(()=>page.evaluate(()=>AGLOCAL.on)).toBe(false);
+ await expect.poll(()=>page.evaluate(()=>[AGLOCAL.on,AGLOCAL.loaded])).toEqual([false,true]);
+ await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','false');
+ /* Now playing names the file, not a Spotify song */
+ await page.evaluate(()=>document.querySelector('[data-now]').click());
+ await expect(page.locator('#npt')).toHaveText('beat');
+ await page.click('#npplay');
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.on)).toBe(true);
+ /* picking a Spotify song stops the file and Now playing shows that song */
+ await page.click('#npnext');
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.loaded)).toBe(false);
+ await expect.poll(()=>page.evaluate(()=>document.getElementById('npt').textContent===AGAPP.sp.cur.t),{timeout:5000}).toBe(true);
+});
+
+test('a file played before is kept and can be played again after a reload',async({page})=>{
+ await open(page);
+ const chooser=page.waitForEvent('filechooser');
+ await page.evaluate(()=>document.querySelector('[data-own]').click());
+ await (await chooser).setFiles(path.join(__dirname,'fixtures','beat.wav'));
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.on),{timeout:5000}).toBe(true);
+ await page.waitForTimeout(500);
+ await open(page,'/index.html');
+ await page.evaluate(()=>document.querySelector('[data-own]').click());
+ await expect(page.locator('#ownmenu [data-pick]')).toHaveCount(1);
+ await page.locator('#ownmenu [data-pick]').click();
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.on),{timeout:5000}).toBe(true);
+ await page.evaluate(()=>AGLOCAL.stop());
+ await page.evaluate(()=>document.querySelector('[data-own]').click());
+ await page.locator('#ownmenu [data-del]').click();
+ await expect(page.locator('#ownmenu')).toHaveCount(0);
+});
+
+test('the page shows the song the radio is playing',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>AGRADIO.start(3));
+ await expect.poll(()=>page.evaluate(()=>!!AGAPP.sp.cur),{timeout:8000}).toBe(true);
+ await page.evaluate(()=>document.querySelector('[data-now]').click());
+ await expect.poll(()=>page.evaluate(()=>document.getElementById('npt').textContent===AGAPP.sp.cur.t),{timeout:8000}).toBe(true);
 });
 
 test('keyboard: ? shows the shortcuts and the arrow plays a song', async ({ page }) => {
