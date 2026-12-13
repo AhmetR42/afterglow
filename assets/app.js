@@ -78,7 +78,13 @@ const M=16,store={get(){try{return JSON.parse(localStorage.getItem('afterglow-do
 let corner=store.get().corner||'bl';
 if(store.get().mini)setMini(true);
 function cornerXY(c){const w=dock.offsetWidth,h=dock.offsetHeight,x=c[1]=='l'?M:innerWidth-w-M,y=c[0]=='t'?76:innerHeight-h-(c[1]=='r'&&innerWidth>600?72:20);return[x,y];}
-function place(c){const[x,y]=cornerXY(c);dock.style.setProperty('--x',x+'px');dock.style.setProperty('--y',y+'px');}
+/* the player steps aside instead of covering buttons on the screen (hero buttons, "Make your own", footer links):
+   it tries the chosen corner first, then the other side, then the top; the chosen corner stays remembered */
+const AVOID='.btnwrap,.mkbtns,.ofoot,.stage .col.on';
+function hits(c){const[x,y]=cornerXY(c),w=dock.offsetWidth,h=dock.offsetHeight;return [...document.querySelectorAll(AVOID)].some(el=>{const r=el.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight&&x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top;});}
+function free(c){if(innerWidth<=760)return c;const o=c[0]+(c[1]=='l'?'r':'l'),t=(c[0]=='t'?'b':'t')+c[1];for(const k of [c,o,t[0]+o[1],t])if(!hits(k))return k;return c;}
+let shown='';
+function place(c){c=free(c);shown=c;const[x,y]=cornerXY(c);dock.style.setProperty('--x',x+'px');dock.style.setProperty('--y',y+'px');}
 function setMini(on){dock.classList.toggle('mini',on);const b=$('#dockmin');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Make the player bigger':'Make the player smaller');
  setTimeout(()=>place(corner),20);setTimeout(()=>place(corner),720);store.set({corner,mini:on});}
 $('#dockmin').addEventListener('click',e=>{e.stopPropagation();setMini(!dock.classList.contains('mini'));});
@@ -94,6 +100,7 @@ grip.addEventListener('dblclick',e=>{if(!e.target.closest('button'))setMini(!doc
 grip.tabIndex=0;grip.setAttribute('role','group');grip.setAttribute('aria-label','Player position: use arrow keys to move it');
 grip.addEventListener('keydown',e=>{const m={ArrowUp:['t',0],ArrowDown:['b',0],ArrowLeft:[0,'l'],ArrowRight:[0,'r']}[e.key];if(!m)return;e.preventDefault();corner=(m[0]||corner[0])+(m[1]||corner[1]);place(corner);store.set({corner,mini:dock.classList.contains('mini')});});
 addEventListener('resize',()=>place(nowOpen||parked?'tr':corner));
+let avT=0;addEventListener('scroll',()=>{if(nowOpen||parked||drag||avT)return;avT=setTimeout(()=>{avT=0;if(free(corner)!==shown)place(corner);},180);},{passive:true});
 place(corner);
 /* while the studio is open the player waits at the top right (compact on phones), and goes back after */
 let parked=null;
@@ -153,6 +160,11 @@ $('#map').insertAdjacentHTML('beforeend',A.map((a,i)=>`<div class="lane"><span c
 $('#grid').innerHTML=Array.from({length:Math.floor(BMAX/20)-Math.ceil(BMIN/20)+1},(_,k)=>(Math.ceil(BMIN/20)+k)*20).map(b=>`<i style="left:${pos(b)}"><span>${b}</span></i>`).join('');
 $$('.lane').forEach(l=>{const d=[...l.querySelectorAll('.dot')].sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));let k=0;d.forEach((x,n)=>{if(n&&parseFloat(x.style.left)-parseFloat(d[n-1].style.left)<16){d[n-1].classList.remove('alt2');d[n-1].classList.add('alt');x.classList.add('alt2');}});});
 $$('.dot').forEach(b=>{if(parseFloat(b.style.left)>72&&!b.classList.contains('alt'))b.classList.add('rt');});
+/* songs with almost the same tempo would sit on top of each other: nudge them apart just enough to tap each one (28px) */
+function spreadDots(){$$('.lane').forEach(l=>{const W=l.getBoundingClientRect().width;if(!W)return;const d=[...l.querySelectorAll('.dot')];
+ d.forEach(x=>{if(x.dataset.l==null)x.dataset.l=parseFloat(x.style.left);x.style.left=x.dataset.l+'%';});
+ d.sort((a,b)=>a.dataset.l-b.dataset.l);const gap=28/W*100;for(let n=1;n<d.length;n++){const p=parseFloat(d[n-1].style.left),c=parseFloat(d[n].style.left);if(c-p<gap)d[n].style.left=Math.min(100,p+gap).toFixed(2)+'%';}});}
+spreadDots();addEventListener('resize',spreadDots);
 $$('.dot').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.a,+b.dataset.j)));
 /* keep every song label inside the map: on narrow screens a label near the edge is nudged back in */
 function fitLabels(){const m=$('#map');if(!m)return;const r=m.getBoundingClientRect(),g=10;$$('.dot .t').forEach(t=>{t.style.setProperty('--nx','0px');t.style.maxWidth=(r.width-2*g)+'px';const b=t.getBoundingClientRect();if(!b.width)return;let dx=0;if(b.left<r.left+g)dx=r.left+g-b.left;else if(b.right>r.right-g)dx=r.right-g-b.right;t.style.setProperty('--nx',Math.round(dx)+'px');});}

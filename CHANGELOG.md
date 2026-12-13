@@ -2,6 +2,15 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.18 (13 December 2026)
+
+- **Fixed for real: old files on phones.** Some phones kept running last version's scripts from the offline copy, so your own file still showed the wrong song and was not saved. Every file now carries the version in its address, and if a phone still mixes versions, the page clears its stored copy once and reloads by itself.
+- **Fixed: the file panel no longer shows on top of Now playing.**
+- **The player steps aside.** On a computer it no longer covers "Start listening", Radio, the "Make your own" buttons or the open artist: it moves to a free corner and goes back when there is room.
+- **Tempo map:** songs with almost the same tempo no longer sit on top of each other, so every dot can be tapped.
+- The title font is now loaded first, so the big title appears sooner.
+- A small release script now sets the version everywhere at once.
+
 ## v1.17 (13 December 2026)
 
 - **The music keeps going.** When a song (or a 30-second preview) ends by itself, the next song starts, with a short "Up next" note. Pausing still stops everything.

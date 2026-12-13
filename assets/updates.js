@@ -58,3 +58,12 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   else if(e.key==='ArrowRight'){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}else if(e.key==='?'){e.preventDefault();help();}});
  document.getElementById('keysbtn')?.addEventListener('click',help);
  window.AGKEYS={help};})();
+
+/* safety net: if this phone still runs files from an older release next to a newer page (an old offline copy),
+   clear the stored copies once and load everything fresh */
+addEventListener('load',()=>{const shown=(document.querySelector('[data-ver]')||{}).textContent||'',want='v'+(window.AG&&AG.VERSION);
+ const stale=shown&&want&&shown.trim()!==want||!(window.AGLOCAL&&'loaded' in AGLOCAL)||!window.AGSTATS;
+ let tried=false;try{tried=sessionStorage.getItem('afterglow-fresh')==='1';}catch(e){}
+ if(!stale||tried)return;try{sessionStorage.setItem('afterglow-fresh','1');}catch(e){}
+ Promise.all([window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):0,
+  navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))):0]).finally(()=>location.reload());});

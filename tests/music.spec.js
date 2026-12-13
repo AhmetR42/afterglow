@@ -155,3 +155,13 @@ test('when a song ends by itself, the next song starts', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => AGAPP.sp.cur.id), { timeout: 8000 }).not.toBe(first);
   await expect(page.locator('#agtoast.in')).toContainText('Up next');
 });
+
+test('on a computer the player does not cover the hero buttons', async ({ page }) => {
+  test.skip(page.viewportSize().width <= 760, 'phones keep the player in Now playing');
+  await open(page);
+  await page.click('#sound');
+  await page.waitForTimeout(1500);
+  const overlap = await page.evaluate(() => { const a = document.getElementById('dock').getBoundingClientRect(), b = document.querySelector('.btnwrap').getBoundingClientRect();
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; });
+  expect(overlap).toBe(false);
+});
