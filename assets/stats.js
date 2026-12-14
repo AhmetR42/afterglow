@@ -14,7 +14,7 @@ let last=null,n=0;setInterval(()=>{const s=A.sp.cur;if(!s||A.sp.paused||A.sp.pre
 const ctl=document.querySelector('.npctl');let heart=null;
 if(ctl){heart=document.createElement('button');heart.type='button';heart.className='npc npfav';heart.innerHTML='<span aria-hidden="true">♡</span>';ctl.insertBefore(heart,document.getElementById('npnext').nextSibling);
  heart.addEventListener('click',()=>{const s=A.sp.cur;if(!s)return;const i=D.f.indexOf(s.id);if(i<0)D.f.unshift(s.id);else D.f.splice(i,1);save();sync();heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop');});}
-function sync(){if(!heart)return;const s=A.sp.cur,on=!!s&&D.f.includes(s.id);heart.hidden=!s;heart.setAttribute('aria-pressed',on);heart.setAttribute('aria-label',on?t('unfav'):t('fav'));heart.querySelector('span').textContent=on?'♥':'♡';heart.classList.toggle('on',on);}
+function sync(){if(!heart)return;const s=A.sp.cur,on=!!s&&D.f.includes(s.id);heart.disabled=!s||!!(window.AGLOCAL&&AGLOCAL.loaded);heart.setAttribute('aria-pressed',on);heart.setAttribute('aria-label',on?t('unfav'):t('fav'));heart.querySelector('span').textContent=on?'♥':'♡';heart.classList.toggle('on',on);}
 setInterval(sync,500);sync();
 /* the summary panel */
 function open(){let box=document.getElementById('listenbox');if(box)box.remove();

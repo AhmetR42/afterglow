@@ -11,7 +11,10 @@ let toastT;function toast(html,ms=3200){let n=document.getElementById('agtoast')
  n.innerHTML=html;n.classList.add('in');clearTimeout(toastT);if(ms)toastT=setTimeout(()=>n.classList.remove('in'),ms);return n;}
 /* ---- radio */
 let LEN=30;let order=[],at=-1,on=false;const btns=[...document.querySelectorAll('[data-radio]')];
-function label(left){btns.forEach(b=>{b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);const l=b.querySelector('.rlbl');l.textContent=on?t('radioon')+(left!=null?' · '+t('next',{s:left}):''):t('radio');b.setAttribute('aria-label',on?t('stop'):t('radio'));});}
+function label(left){btns.forEach(b=>{b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);const l=b.querySelector('.rlbl');l.textContent=on?t('radioon'):t('radio');
+ /* the seconds sit in their own fixed-width badge, so counting down never moves the buttons */
+ let c=b.querySelector('.rcount');if(!c){c=document.createElement('span');c.className='rcount';c.setAttribute('aria-hidden','true');b.appendChild(c);}
+ c.hidden=!on;c.textContent=on?(left!=null?left+'s':'··'):'';b.title=on&&left!=null?t('next',{s:left}):'';b.setAttribute('aria-label',on?t('stop'):t('radio'));});}
 function shuffle(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function start(len){LEN=len||30;order=shuffle(songs().map(o=>o.s));const c=order.indexOf(A.sp.cur);if(c>0)[order[0],order[c]]=[order[c],order[0]];at=0;on=true;A.playSong(order[0]);label(LEN);}
 function stop(){on=false;label();}
@@ -26,8 +29,8 @@ function momentLink(){const s=A.sp.cur;if(!s)return null;const sec=Math.max(0,Ma
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-moment]');if(!b)return;const url=momentLink();if(!url)return;
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({url});return;}catch(err){if(err&&err.name==='AbortError')return;}}
  try{await navigator.clipboard.writeText(url);toast(esc(t('copied')));}catch(err){toast(`<input readonly value="${esc(url)}" aria-label="${esc(t('moment'))}">`,8000).querySelector('input').select();}});
-/* show the moment button only while something plays */
-setInterval(()=>{document.querySelectorAll('[data-moment]').forEach(b=>b.hidden=!A.sp.cur);const n=document.querySelector('#agtoast.wide.in');if(n&&A.sp.cur)n.classList.remove('in');},500);
+/* the moment button keeps its place; it is only switched off while no Spotify song is chosen */
+setInterval(()=>{const off=!A.sp.cur||!!(window.AGLOCAL&&AGLOCAL.loaded);document.querySelectorAll('[data-moment]').forEach(b=>{b.hidden=false;b.disabled=off;});const n=document.querySelector('#agtoast.wide.in');if(n&&A.sp.cur)n.classList.remove('in');},500);
 const m=/[#&]s=([A-Za-z0-9]{22})\.(\d+)/.exec(location.hash);
 if(m){const hit=songs().find(o=>o.s.id===m[1]);if(hit){const sec=Math.min(+m[2],3600),mm=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
  const n=toast(`<span>${esc(t('shared'))} <b>${esc(hit.s.t)}</b> · ${esc(hit.a.name)} · ${mm}</span><button type="button" class="btn" data-go>${esc(t('play'))}</button><button type="button" class="stico" data-x aria-label="${esc(t('close'))}">×</button>`,0);

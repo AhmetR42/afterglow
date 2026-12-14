@@ -192,3 +192,22 @@ test('your own file gets a beat grid, and the meter style can be changed and is 
  await page.evaluate(()=>document.querySelector('#toggle [data-l=nl]').click());
  await expect(page.locator('#npmeter .mlbl')).toHaveText('Balken');
 });
+
+test('the Now playing buttons keep their places when songs change and while the radio counts down',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>document.querySelector('[data-now]').click());
+ await page.waitForTimeout(1500);
+ const spots=()=>page.evaluate(()=>[...document.querySelectorAll('.npctl > *')].filter(b=>b.offsetParent).map(b=>{const r=b.getBoundingClientRect();return b.className+'@'+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width);}).join(' '));
+ await page.click('#npplay');
+ await expect.poll(()=>page.evaluate(()=>!!AGAPP.sp.cur&&!AGAPP.sp.paused),{timeout:8000}).toBe(true);
+ await page.waitForTimeout(400);
+ const a=await spots();
+ await page.click('#npnext');await page.waitForTimeout(150);expect(await spots()).toBe(a);
+ await expect.poll(()=>page.evaluate(()=>!AGAPP.sp.paused),{timeout:8000}).toBe(true);
+ expect(await spots()).toBe(a);
+ /* radio on: one change when it starts, then nothing moves while it counts */
+ await page.evaluate(()=>AGRADIO.start(3));
+ await expect.poll(()=>page.evaluate(()=>document.querySelector('.npctl [data-radio] .rcount')?.textContent||''),{timeout:8000}).toMatch(/s$/);
+ const b=await spots();
+ for(let i=0;i<14;i++){await page.waitForTimeout(400);expect(await spots()).toBe(b);}
+});

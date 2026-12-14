@@ -2,6 +2,11 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.20 (14 December 2026)
+
+- **Fixed: the Now playing buttons no longer jump around.** They used to move when a song changed (a long title pushed them to another line, and the heart and "Share this moment" disappeared for a moment) and every second while the radio counted down. Now every button keeps its place: buttons that cannot be used right now are dimmed instead of hidden, and the radio countdown sits in a small badge of fixed width.
+- Long song titles in Now playing are cut after two lines.
+
 ## v1.19 (13 December 2026)
 
 - **Your own file is now on the beat.** The page listens to the whole file once, right on your device, finds the tempo and every beat, and pulses exactly when you hear them. It also waits for the delay of your speakers or headphones (Bluetooth included). The file panel shows the tempo, for example "On the beat · 124 BPM".

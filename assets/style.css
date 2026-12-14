@@ -723,3 +723,11 @@ html.calm .tring,html.calm .tbox{transition:none}@media(prefers-reduced-motion:r
 .npmeter:hover{background:var(--capsule);border-color:rgba(245,245,247,.28)}.npmeter svg{width:15px;height:15px;color:var(--song)}
 .npmeter svg>g>*{display:none}.npmeter[data-m=rays] .mi-rays,.npmeter[data-m=bars] .mi-bars,.npmeter[data-m=wave] .mi-wave,.npmeter[data-m=rings] .mi-rings{display:inline}
 .npmeter:focus-visible{outline:2px solid var(--song);outline-offset:2px}
+/* buttons keep their place: switched off instead of hidden, and the radio countdown has a fixed width */
+.npown:disabled,.npc.npfav:disabled{opacity:.38;cursor:default;pointer-events:none}
+.rcount{display:inline-block;box-sizing:content-box;width:3.3ch;overflow:hidden;white-space:nowrap;padding:3px 7px;border-radius:9999px;background:rgba(11,10,15,.22);font:500 12px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:center}.rcount[hidden]{display:none}
+/* the title no longer decides where the controls go: on a computer they always sit on the right, and a long title wraps or is cut short */
+@media(min-width:761px) and (min-height:501px){.npfoot{flex-wrap:nowrap}.npmeta{flex:1 1 auto}.npctl{flex:0 0 auto;margin-left:auto;flex-wrap:nowrap}
+ .npt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media(min-width:761px) and (max-width:1180px) and (min-height:501px){.npfoot{flex-wrap:wrap}.npmeta{flex-basis:100%}.npctl{width:100%;justify-content:flex-end}}
+.npt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
