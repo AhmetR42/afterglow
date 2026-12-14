@@ -2,6 +2,15 @@
 
 The version shown on the site (intro screen and footer) comes from `VERSION` in `assets/portfolio.js`. Bump it with every release and add a section here.
 
+## v1.21 (14 December 2026)
+
+- **Your files, one after another.** "Play all" in the list of your files plays them in a row, and when a file ends the next one starts. In Now playing, previous and next move through your files.
+- **Drop to play.** Drag one or more music files onto the page to play them. They are kept on this device like picked files, and nothing is uploaded.
+- **Lock screen controls.** While your own file plays, the phone's lock screen and the media keys show its name and can play, pause, skip and seek.
+- **Full screen in Now playing.** One button (or the F key) hides the words and buttons, so only the record and the meter remain. Move the mouse or tap to find the way out. The Spotify player stays visible, as Spotify asks.
+- **Faster, steadier start.** The page no longer shifts while it loads (performance score 83 → 93).
+- **Accessibility:** song rows in Liner notes have a real button for the title, the Spotify player is a named region, and the headings in Your listening are in order.
+
 ## v1.20 (14 December 2026)
 
 - **Fixed: the Now playing buttons no longer jump around.** They used to move when a song changed (a long title pushed them to another line, and the heart and "Share this moment" disappeared for a moment) and every second while the radio counted down. Now every button keeps its place: buttons that cannot be used right now are dimmed instead of hidden, and the radio countdown sits in a small badge of fixed width.

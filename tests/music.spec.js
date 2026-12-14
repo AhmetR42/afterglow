@@ -60,7 +60,7 @@ test('your own file plays, drives the page and pauses Spotify',async({page})=>{
  await page.click('#npplay');
  await expect.poll(()=>page.evaluate(()=>AGLOCAL.on)).toBe(true);
  /* picking a Spotify song stops the file and Now playing shows that song */
- await page.click('#npnext');
+ await page.evaluate(()=>AGAPP.playSong(AGAPP.A[1].songs[0]));
  await expect.poll(()=>page.evaluate(()=>AGLOCAL.loaded)).toBe(false);
  await expect.poll(()=>page.evaluate(()=>document.getElementById('npt').textContent===AGAPP.sp.cur.t),{timeout:5000}).toBe(true);
 });
@@ -210,4 +210,62 @@ test('the Now playing buttons keep their places when songs change and while the 
  await expect.poll(()=>page.evaluate(()=>document.querySelector('.npctl [data-radio] .rcount')?.textContent||''),{timeout:8000}).toMatch(/s$/);
  const b=await spots();
  for(let i=0;i<14;i++){await page.waitForTimeout(400);expect(await spots()).toBe(b);}
+});
+
+test('your files play one after another, from the list, by dropping them, and from the lock screen',async({page})=>{
+ await open(page);
+ /* two files dropped on the page are kept and the first one plays */
+ const wav=require('fs').readFileSync(path.join(__dirname,'fixtures','beat.wav')).toString('base64');
+ const dt=await page.evaluateHandle(b64=>{const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),d=new DataTransfer();
+  d.items.add(new File([bin],'one.wav',{type:'audio/wav'}));d.items.add(new File([bin.slice(0)],'two.wav',{type:'audio/wav'}));return d;},wav);
+ await page.dispatchEvent('body','dragenter',{dataTransfer:dt});
+ await expect(page.locator('.owndrop.in')).toHaveCount(1);
+ await page.dispatchEvent('body','drop',{dataTransfer:dt});
+ await expect(page.locator('.owndrop.in')).toHaveCount(0);
+ await expect.poll(()=>page.evaluate(()=>[AGLOCAL.on,AGLOCAL.name]),{timeout:8000}).toEqual([true,'one']);
+ /* the lock screen knows the file */
+ expect(await page.evaluate(()=>navigator.mediaSession.metadata&&navigator.mediaSession.metadata.title)).toBe('one');
+ /* next and previous in Now playing move through the files */
+ await page.evaluate(()=>document.querySelector('[data-now]').click());
+ await page.click('#npnext');
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.name)).toBe('two');
+ await expect(page.locator('#npt')).toHaveText('two');
+ await page.click('#npprev');
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.name)).toBe('one');
+ /* when a file ends, the next one starts by itself */
+ await page.click('#npx');
+ const bar=await page.locator('.ownp .ownbar').boundingBox();
+ await page.mouse.click(bar.x+bar.width*.97,bar.y+bar.height/2);
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.name),{timeout:8000}).toBe('two');
+ await page.evaluate(()=>AGLOCAL.stop());
+ /* the list offers play all */
+ await page.evaluate(()=>document.querySelector('[data-own]').click());
+ await page.locator('#ownmenu [data-all]').click();
+ await expect.poll(()=>page.evaluate(()=>AGLOCAL.on),{timeout:8000}).toBe(true);
+ expect(await page.evaluate(()=>AGLOCAL.queue.length)).toBe(2);
+});
+
+test('full screen in Now playing keeps only the record and the meter, and gives a way out',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>document.querySelector('[data-now]').click());
+ await page.click('#npplay');
+ await expect.poll(()=>page.evaluate(()=>!AGAPP.sp.paused),{timeout:8000}).toBe(true);
+ await page.waitForTimeout(800);
+ await page.click('#npzen');
+ await expect(page.locator('html')).toHaveClass(/npzen/);
+ await page.waitForTimeout(3200);
+ /* words and buttons are gone, the Spotify player stays visible */
+ expect(await page.evaluate(()=>getComputedStyle(document.querySelector('.np .npfoot')).opacity)).toBe('0');
+ await expect(page.locator('#dock')).toBeVisible();
+ await page.screenshot({path:'/tmp/agwork/zen-'+(page.viewportSize().width)+'.png'});
+ /* a move shows the way out */
+ await page.mouse.move(200,200);await page.mouse.move(220,240);
+ await expect(page.locator('#npzenx')).toHaveCSS('opacity','1');
+ await page.click('#npzenx');
+ await expect(page.locator('html')).not.toHaveClass(/npzen/);
+ await page.keyboard.press('f');
+ await expect(page.locator('html')).toHaveClass(/npzen/);
+ await page.keyboard.press('Escape');
+ await expect(page.locator('html')).not.toHaveClass(/npzen/);
+ await expect(page.locator('#np')).toBeVisible();
 });

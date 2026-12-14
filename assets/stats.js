@@ -25,8 +25,8 @@ function open(){let box=document.getElementById('listenbox');if(box)box.remove()
  box=document.createElement('div');box.id='listenbox';box.className='keyhelp';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',t('title'));
  box.innerHTML=`<div class="keybox listenbox"><div class="stpickhead"><b>${esc(t('title'))}</b><button type="button" class="stico" data-x aria-label="${esc(t('close'))}">×</button></div>
  ${rows.length?`<div class="lstats"><div><b>${Math.round(secs/60)}</b><span>${esc(t('mins'))}</span></div><div><b>${rows.length}</b><span>${esc(t('songs'))}</span></div><div><b>${esc(topA?topA[0]:'–')}</b><span>${esc(t('artist'))}</span></div></div>
- <h4>${esc(t('top'))}</h4><ol class="matchsongs">${rows.slice(0,5).map(x=>item(x.o)).join('')}</ol>`:`<p>${esc(t('empty'))}</p>`}
- <h4>${esc(t('favs'))}</h4>${favs.length?`<ul class="matchsongs">${favs.map(item).join('')}</ul>`:`<p class="lnote">${esc(t('none'))}</p>`}
+ <h3 class="lh">${esc(t('top'))}</h3><ol class="matchsongs">${rows.slice(0,5).map(x=>item(x.o)).join('')}</ol>`:`<p>${esc(t('empty'))}</p>`}
+ <h3 class="lh">${esc(t('favs'))}</h3>${favs.length?`<ul class="matchsongs">${favs.map(item).join('')}</ul>`:`<p class="lnote">${esc(t('none'))}</p>`}
  <p class="lnote">${esc(t('note'))} ${rows.length||favs.length?`<button type="button" class="tskip" data-reset>${esc(t('reset'))}</button>`:''}</p></div>`;
  document.body.appendChild(box);const shut=()=>{box.remove();removeEventListener('keydown',k);},k=e=>{if(e.key==='Escape')shut();};addEventListener('keydown',k);
  box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-x]'))return shut();const p=e.target.closest('[data-play]');if(p){const o=find(p.dataset.play);if(o){A.playSong(o.s);shut();}}

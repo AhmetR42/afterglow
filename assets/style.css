@@ -713,7 +713,7 @@ html.calm .tring,html.calm .tbox{transition:none}@media(prefers-reduced-motion:r
 @media(max-width:760px){.npctl{grid-template-columns:auto 1fr auto auto!important}.npctl>*{order:4}.npctl #npprev{order:0}.npctl .npplay{order:1}.npctl .npfav{order:2;grid-column:auto!important;width:auto}.npctl #npnext{order:3}
  .npctl .npown,.npctl .nptap,.npctl .npown[data-own]{grid-column:span 4}
  .npctl:has(.npown[data-moment]:not([hidden])) .npown[data-radio]{grid-column:span 1}.npctl:has(.npown[data-moment]:not([hidden])) .npown[data-moment]{grid-column:span 3}}
-.listenbox h4{margin:16px 0 8px;font:400 13px/1 "Space Mono",monospace;color:var(--song);letter-spacing:.06em;text-transform:uppercase}
+.listenbox h4,.listenbox h3.lh{margin:16px 0 8px;font:400 13px/1 "Space Mono",monospace;color:var(--song);letter-spacing:.06em;text-transform:uppercase}
 .lstats{grid-template-columns:1fr 1fr}.lstats div:last-child{grid-column:span 2}
 /* phones: the example pages sit side by side and are swiped, instead of six tall cards in a column */
 @media(max-width:760px){.exgrid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-16px;padding:0 16px 8px;scroll-padding-inline:16px}
@@ -731,3 +731,18 @@ html.calm .tring,html.calm .tbox{transition:none}@media(prefers-reduced-motion:r
  .npt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 @media(min-width:761px) and (max-width:1180px) and (min-height:501px){.npfoot{flex-wrap:wrap}.npmeta{flex-basis:100%}.npctl{width:100%;justify-content:flex-end}}
 .npt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* dropping music files on the page */
+.owndrop{position:fixed;inset:12px;z-index:90;display:grid;place-items:center;border:2px dashed var(--song);border-radius:28px;background:rgba(0,0,0,.62);color:var(--ink);font:500 18px/1.3 Inter,sans-serif;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s}
+.owndrop.in{opacity:1}
+.ownmenu .ownall{color:var(--song)}
+/* full screen visualiser */
+.npzen{margin:0 auto 0 -4px;width:32px;padding:0;justify-content:center}.npmeter:not(.npzen){margin-right:10px}
+.npzenx{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom,0px));z-index:3;display:none;align-items:center;gap:8px;height:42px;padding:0 18px;border:1px solid rgba(245,245,247,.16);border-radius:9999px;background:rgba(18,17,20,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);font:500 14px/1 Inter,sans-serif;cursor:pointer;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+.npzenx svg{width:15px;height:15px;color:var(--song)}
+html.npzen .npzenx{display:inline-flex}html.npzen.zenpeek .npzenx,html.npzen .npzenx:focus-visible{opacity:1}
+html.npzen .np .nptop,html.npzen .np .npfoot{opacity:0!important;pointer-events:none;transition:opacity .5s!important}
+html.npzen:not(.zenpeek) .np{cursor:none}
+.stage.boot .col,.stage.boot .col *{transition:none!important}
+/* each track row's title is a real button (the row can hold a link, so the row itself is not one) */
+.trk button.ti{display:block;background:none;border:0;padding:0;margin:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;min-width:0}
+.trk.on button.ti{color:var(--c)}.trk button.ti:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:4px}

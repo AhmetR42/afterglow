@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml/badge.svg)](https://github.com/AhmetR42/afterglow/actions/workflows/test.yml)
 
-**Version:** v1.20 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
+**Version:** v1.21 (see [CHANGELOG.md](CHANGELOG.md)). The studio is in beta.
 
 **Live:** https://ahmetr42.github.io/afterglow/
 
@@ -32,7 +32,7 @@
 - **EN / NL** language toggle.
 - **Logo:** a vinyl record setting on the horizon like a sun, its afterglow reflected below. The label takes the colour of the song that is playing, the reflection pulses on the beat and a light glint circles the grooves.
 - **Background:** slow waves of light over a horizon, drawn on a canvas in the colours of the current song, with a striped reflection like the logo. They only move while a song plays, settle and stop when it ends (the canvas stops redrawing) and glide into the next song's colours. Spotify gives web pages no access to its audio, so the background breathes with the music instead of pretending to be a beat meter.
-- **Meters:** a drum pattern (kick, bass, snare, hi-hat, shimmer) on the song's tempo, locked to the player position, drives every meter. Real audio analysis was removed in v1.1: Spotify's developer policy does not allow analysing its content. Files you play from your own device are different: they are analysed locally (a Web Worker finds the tempo and beat grid, an AnalyserNode gives the live spectrum, delayed by the output latency so it lines up with what you hear). Now playing has four meter styles: Rays, Bars, Wave and Rings.
+- **Meters:** a drum pattern (kick, bass, snare, hi-hat, shimmer) on the song's tempo, locked to the player position, drives every meter. Real audio analysis was removed in v1.1: Spotify's developer policy does not allow analysing its content. Files you play from your own device are different: they are analysed locally (a Web Worker finds the tempo and beat grid, an AnalyserNode gives the live spectrum, delayed by the output latency so it lines up with what you hear). Now playing has four meter styles: Rays, Bars, Wave and Rings. Your own files can play as a list (also by dropping them on the page), show on the phone's lock screen (Media Session API), and Now playing has a full-screen mode.
 - **Title:** an afterimage. Three echoes of each letter trail below in the song colour and breathe gently once a bar while a song plays; a slow colour wave drifts through, and letters near the pointer lift a little. Nothing pulses while no song plays.
 - **Previews:** when Spotify plays 30-second previews (visitor not signed in), the player shows a line linking to Spotify's own sign-in page. Sign-in happens on spotify.com; the site never sees the account. Browsers that block third-party cookies may still get previews.
 - **Now playing:** a full-screen stage for the current song (menu link, the record button in the header, or `#playing`): a spinning record in the song colour inside an 80-bar rhythm ring drawn from the drum pattern, a light ring that answers each kick, and previous / play / next controls. Songs from a shared page get a "Tap the beat" button. The Spotify player stays visible: on top on computers, as part of the stage on phones.
